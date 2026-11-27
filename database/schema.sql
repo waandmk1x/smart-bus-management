@@ -1,0 +1,383 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Nov 27, 2026 at 05:23 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `smart-bus-db`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `bus`
+--
+
+CREATE TABLE `bus` (
+  `bus_id` int(11) NOT NULL,
+  `license_plate` varchar(20) DEFAULT NULL,
+  `bus_type` varchar(50) DEFAULT NULL,
+  `seating_capacity` int(11) DEFAULT NULL,
+  `standing_capacity` int(11) DEFAULT NULL,
+  `manufacturer` varchar(100) DEFAULT NULL,
+  `manufacture_year` int(11) DEFAULT NULL,
+  `fuel_type` varchar(30) DEFAULT NULL,
+  `registration_expiry_date` date DEFAULT NULL,
+  `operational_status` varchar(30) DEFAULT NULL,
+  `validator_device_id` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `bus_stop`
+--
+
+CREATE TABLE `bus_stop` (
+  `stop_id` int(11) NOT NULL,
+  `stop_name` varchar(100) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `latitude` decimal(10,7) DEFAULT NULL,
+  `longitude` decimal(10,7) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `driver`
+--
+
+CREATE TABLE `driver` (
+  `driver_id` int(11) NOT NULL,
+  `full_name` varchar(100) DEFAULT NULL,
+  `phone_number` varchar(15) DEFAULT NULL,
+  `driving_license_number` varchar(30) DEFAULT NULL,
+  `driving_license_expiry_date` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `gps_record`
+--
+
+CREATE TABLE `gps_record` (
+  `gps_id` bigint(20) NOT NULL,
+  `bus_id` int(11) DEFAULT NULL,
+  `timestamp` datetime DEFAULT NULL,
+  `latitude` decimal(10,7) DEFAULT NULL,
+  `longitude` decimal(10,7) DEFAULT NULL,
+  `speed` decimal(6,2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `maintenance_log`
+--
+
+CREATE TABLE `maintenance_log` (
+  `log_id` int(11) NOT NULL,
+  `bus_id` int(11) DEFAULT NULL,
+  `inspection_date` date DEFAULT NULL,
+  `reported_issue` text DEFAULT NULL,
+  `maintenance_type` varchar(50) DEFAULT NULL,
+  `resolution_status` varchar(30) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `operational_incident`
+--
+
+CREATE TABLE `operational_incident` (
+  `incident_id` int(11) NOT NULL,
+  `route_id` int(11) DEFAULT NULL,
+  `timestamp` datetime DEFAULT NULL,
+  `location_description` varchar(255) DEFAULT NULL,
+  `incident_type` varchar(50) DEFAULT NULL,
+  `severity_level` varchar(30) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `passenger`
+--
+
+CREATE TABLE `passenger` (
+  `passenger_id` int(11) NOT NULL,
+  `full_name` varchar(100) DEFAULT NULL,
+  `phone_number` varchar(15) DEFAULT NULL,
+  `email_address` varchar(100) DEFAULT NULL,
+  `passenger_type` varchar(30) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `review`
+--
+
+CREATE TABLE `review` (
+  `review_id` int(11) NOT NULL,
+  `passenger_id` int(11) DEFAULT NULL,
+  `trip_id` int(11) DEFAULT NULL,
+  `rating` int(11) DEFAULT NULL,
+  `comments` text DEFAULT NULL,
+  `submission_date` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `route`
+--
+
+CREATE TABLE `route` (
+  `route_id` int(11) NOT NULL,
+  `route_name` varchar(100) DEFAULT NULL,
+  `starting_point` varchar(150) DEFAULT NULL,
+  `ending_point` varchar(150) DEFAULT NULL,
+  `distance_km` decimal(8,2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `route_stop`
+--
+
+CREATE TABLE `route_stop` (
+  `route_id` int(11) NOT NULL,
+  `stop_id` int(11) NOT NULL,
+  `stop_order` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `ticket`
+--
+
+CREATE TABLE `ticket` (
+  `ticket_id` int(11) NOT NULL,
+  `passenger_id` int(11) DEFAULT NULL,
+  `trip_id` int(11) DEFAULT NULL,
+  `ticket_type` varchar(30) DEFAULT NULL,
+  `original_price` decimal(12,2) DEFAULT NULL,
+  `discount_rate` decimal(5,2) DEFAULT NULL,
+  `final_price` decimal(12,2) DEFAULT NULL,
+  `purchase_date` datetime DEFAULT NULL,
+  `validity_status` varchar(30) DEFAULT NULL,
+  `payment_method` varchar(30) DEFAULT NULL,
+  `payment_amount` decimal(12,2) DEFAULT NULL,
+  `payment_time` datetime DEFAULT NULL,
+  `payment_status` varchar(30) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `ticket_scan_record`
+--
+
+CREATE TABLE `ticket_scan_record` (
+  `scan_id` int(11) NOT NULL,
+  `ticket_id` int(11) DEFAULT NULL,
+  `bus_id` int(11) DEFAULT NULL,
+  `scan_timestamp` datetime DEFAULT NULL,
+  `validation_result` varchar(30) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `trip`
+--
+
+CREATE TABLE `trip` (
+  `trip_id` int(11) NOT NULL,
+  `route_id` int(11) DEFAULT NULL,
+  `bus_id` int(11) DEFAULT NULL,
+  `driver_id` int(11) DEFAULT NULL,
+  `scheduled_departure_time` datetime DEFAULT NULL,
+  `scheduled_arrival_time` datetime DEFAULT NULL,
+  `actual_departure_time` datetime DEFAULT NULL,
+  `actual_arrival_time` datetime DEFAULT NULL,
+  `delay_minutes` int(11) DEFAULT NULL,
+  `trip_status` varchar(30) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `bus`
+--
+ALTER TABLE `bus`
+  ADD PRIMARY KEY (`bus_id`);
+
+--
+-- Indexes for table `bus_stop`
+--
+ALTER TABLE `bus_stop`
+  ADD PRIMARY KEY (`stop_id`);
+
+--
+-- Indexes for table `driver`
+--
+ALTER TABLE `driver`
+  ADD PRIMARY KEY (`driver_id`);
+
+--
+-- Indexes for table `gps_record`
+--
+ALTER TABLE `gps_record`
+  ADD PRIMARY KEY (`gps_id`),
+  ADD KEY `bus_id` (`bus_id`);
+
+--
+-- Indexes for table `maintenance_log`
+--
+ALTER TABLE `maintenance_log`
+  ADD PRIMARY KEY (`log_id`),
+  ADD KEY `bus_id` (`bus_id`);
+
+--
+-- Indexes for table `operational_incident`
+--
+ALTER TABLE `operational_incident`
+  ADD PRIMARY KEY (`incident_id`),
+  ADD KEY `route_id` (`route_id`);
+
+--
+-- Indexes for table `passenger`
+--
+ALTER TABLE `passenger`
+  ADD PRIMARY KEY (`passenger_id`);
+
+--
+-- Indexes for table `review`
+--
+ALTER TABLE `review`
+  ADD PRIMARY KEY (`review_id`),
+  ADD KEY `passenger_id` (`passenger_id`),
+  ADD KEY `trip_id` (`trip_id`);
+
+--
+-- Indexes for table `route`
+--
+ALTER TABLE `route`
+  ADD PRIMARY KEY (`route_id`);
+
+--
+-- Indexes for table `route_stop`
+--
+ALTER TABLE `route_stop`
+  ADD PRIMARY KEY (`route_id`,`stop_id`),
+  ADD KEY `stop_id` (`stop_id`);
+
+--
+-- Indexes for table `ticket`
+--
+ALTER TABLE `ticket`
+  ADD PRIMARY KEY (`ticket_id`),
+  ADD KEY `passenger_id` (`passenger_id`),
+  ADD KEY `trip_id` (`trip_id`);
+
+--
+-- Indexes for table `ticket_scan_record`
+--
+ALTER TABLE `ticket_scan_record`
+  ADD PRIMARY KEY (`scan_id`),
+  ADD KEY `ticket_id` (`ticket_id`),
+  ADD KEY `bus_id` (`bus_id`);
+
+--
+-- Indexes for table `trip`
+--
+ALTER TABLE `trip`
+  ADD PRIMARY KEY (`trip_id`),
+  ADD KEY `route_id` (`route_id`),
+  ADD KEY `bus_id` (`bus_id`),
+  ADD KEY `driver_id` (`driver_id`);
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `gps_record`
+--
+ALTER TABLE `gps_record`
+  ADD CONSTRAINT `gps_record_ibfk_1` FOREIGN KEY (`bus_id`) REFERENCES `bus` (`bus_id`);
+
+--
+-- Constraints for table `maintenance_log`
+--
+ALTER TABLE `maintenance_log`
+  ADD CONSTRAINT `maintenance_log_ibfk_1` FOREIGN KEY (`bus_id`) REFERENCES `bus` (`bus_id`);
+
+--
+-- Constraints for table `operational_incident`
+--
+ALTER TABLE `operational_incident`
+  ADD CONSTRAINT `operational_incident_ibfk_1` FOREIGN KEY (`route_id`) REFERENCES `route` (`route_id`);
+
+--
+-- Constraints for table `review`
+--
+ALTER TABLE `review`
+  ADD CONSTRAINT `review_ibfk_1` FOREIGN KEY (`passenger_id`) REFERENCES `passenger` (`passenger_id`),
+  ADD CONSTRAINT `review_ibfk_2` FOREIGN KEY (`trip_id`) REFERENCES `trip` (`trip_id`);
+
+--
+-- Constraints for table `route_stop`
+--
+ALTER TABLE `route_stop`
+  ADD CONSTRAINT `route_stop_ibfk_1` FOREIGN KEY (`route_id`) REFERENCES `route` (`route_id`),
+  ADD CONSTRAINT `route_stop_ibfk_2` FOREIGN KEY (`stop_id`) REFERENCES `bus_stop` (`stop_id`);
+
+--
+-- Constraints for table `ticket`
+--
+ALTER TABLE `ticket`
+  ADD CONSTRAINT `ticket_ibfk_1` FOREIGN KEY (`passenger_id`) REFERENCES `passenger` (`passenger_id`),
+  ADD CONSTRAINT `ticket_ibfk_2` FOREIGN KEY (`trip_id`) REFERENCES `trip` (`trip_id`);
+
+--
+-- Constraints for table `ticket_scan_record`
+--
+ALTER TABLE `ticket_scan_record`
+  ADD CONSTRAINT `ticket_scan_record_ibfk_1` FOREIGN KEY (`ticket_id`) REFERENCES `ticket` (`ticket_id`),
+  ADD CONSTRAINT `ticket_scan_record_ibfk_2` FOREIGN KEY (`bus_id`) REFERENCES `bus` (`bus_id`);
+
+--
+-- Constraints for table `trip`
+--
+ALTER TABLE `trip`
+  ADD CONSTRAINT `trip_ibfk_1` FOREIGN KEY (`route_id`) REFERENCES `route` (`route_id`),
+  ADD CONSTRAINT `trip_ibfk_2` FOREIGN KEY (`bus_id`) REFERENCES `bus` (`bus_id`),
+  ADD CONSTRAINT `trip_ibfk_3` FOREIGN KEY (`driver_id`) REFERENCES `driver` (`driver_id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
