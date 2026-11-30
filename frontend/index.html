@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng điều khiển - Smart Bus Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Thư viện bản đồ Leaflet (OpenStreetMap) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <style>
+    .gps-map-card {
+      margin-bottom: 18px;
+    }
+    .gps-map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    #gpsMap {
+      width: 100%;
+      height: 360px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+      z-index: 1;
+    }
+    .fallback-canvas {
+      width: 100%;
+      height: 360px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Thanh điều hướng bên trái -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Smart Bus</h2>
+        <span>Quản lý &amp; Điều hành</span>
+      </div>
+
+      <ul class="nav-list" id="menuList">
+        <li class="nav-item"><button class="nav-btn active" data-tab="buses">Xe buýt</button></li>
+        <li class="nav-item"><button class="nav-btn" data-tab="routes">Tuyến đường</button></li>
+        <li class="nav-item"><button class="nav-btn" data-tab="stops">Trạm dừng</button></li>
+        <li class="nav-item"><button class="nav-btn" data-tab="drivers">Tài xế</button></li>
+        <li class="nav-item"><button class="nav-btn" data-tab="schedules">Lịch trình</button></li>
+        <li class="nav-item"><button class="nav-btn" data-tab="trips">Chuyến xe</button></li>
+        <li class="nav-item"><button class="nav-btn" data-tab="tickets">Vé điện tử</button></li>
+        <li class="nav-item"><button class="nav-btn" data-tab="gps">Giám sát GPS</button></li>
+        <li class="nav-item"><button class="nav-btn" data-tab="reviews">Đánh giá</button></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div id="apiModeText">Chế độ: Đang kiểm tra API...</div>
+      </div>
+    </aside>
+
+    <!-- Khu vực nội dung chính -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="pageTitle">Quản lý Xe buýt</h1>
+          <p id="pageSubtitle">Danh sách phương tiện, sức chứa và trạng thái hoạt động</p>
+        </div>
+
+        <div class="user-panel">
+          <span id="currentUserName">Người dùng</span>
+          <span id="currentUserRole" class="role-badge">role</span>
+          <button id="logoutBtn" class="btn btn-secondary btn-sm">Đăng xuất</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="mainAlert" class="alert"></div>
+
+        <!-- Thống kê nhanh -->
+        <section class="stats-grid" id="statsGrid"></section>
+
+        <!-- Khung bản đồ GPS (chỉ hiện ở tab Giám sát GPS) -->
+        <section class="card gps-map-card" id="gpsMapSection" style="display: none;">
+          <div class="card-header">
+            <h3>Bản đồ theo dõi GPS</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="fitMapBtn">Căn chỉnh toàn bộ điểm</button>
+          </div>
+          <div class="gps-map-toolbar">
+            <span>Click vào bản đồ để lấy tọa độ nhanh vào form. Đường nối thể hiện quỹ đạo các bản ghi GPS.</span>
+            <span id="mapStatusHint">Đang sẵn sàng</span>
+          </div>
+          <div id="gpsMap"></div>
+          <canvas id="gpsFallbackCanvas" class="fallback-canvas" width="900" height="360"></canvas>
+        </section>
+
+        <!-- Form nhập/sửa + Bảng dữ liệu -->
+        <section class="panel-grid">
+          <div class="card" id="formCard">
+            <div class="card-header">
+              <h3 id="formTitle">Thêm mới</h3>
+            </div>
+            <form id="dynamicForm">
+              <div id="formFields"></div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitFormBtn">Lưu dữ liệu</button>
+                <button type="button" class="btn btn-secondary" id="resetFormBtn">Hủy / Làm mới</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 id="tableTitle">Danh sách dữ liệu</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="reloadBtn">Tải lại</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = "http://localhost:8888/api";
+
+    // Kiểm tra phiên đăng nhập
+    const savedUser = JSON.parse(localStorage.getItem("smartBusUser") || "null");
+    if (!savedUser) {
+      window.location.href = "login.html";
+    }
+
+    const user = savedUser || { full_name: "Khách", role: "passenger" };
+    const role = (user.role || "passenger").toLowerCase();
+    const canWrite = role === "admin" || role === "moderator";
+    const canDelete = role === "admin";
+
+    document.getElementById("currentUserName").textContent = user.full_name || user.username;
+    document.getElementById("currentUserRole").textContent = role.toUpperCase();
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("smartBusUser");
+      window.location.href = "login.html";
+    });
+
+    // Dữ liệu mẫu tạm thời để test giao diện trước khi nối Backend thật
+    const mockStore = {
+      buses: [
+        { id: 1, bus_code: "BUS-01", license_plate: "29B-101.22", capacity: 45, status: "active" },
+        { id: 2, bus_code: "BUS-02", license_plate: "29B-204.88", capacity: 36, status: "maintenance" },
+      ],
+      routes: [
+        { id: 1, route_code: "R01", route_name: "Mỹ Đình - Giáp Bát", start_point: "Mỹ Đình", end_point: "Giáp Bát", distance_km: 15.2 },
+        { id: 2, route_code: "R02", route_name: "Cầu Giấy - Long Biên", start_point: "Cầu Giấy", end_point: "Long Biên", distance_km: 11.8 },
+      ],
+      stops: [
+        { id: 1, stop_name: "Trạm Bến xe Mỹ Đình", address: "20 Phạm Hùng", latitude: 21.0285, longitude: 105.7812 },
+        { id: 2, stop_name: "Trạm Đại học Quốc gia", address: "144 Xuân Thủy", latitude: 21.0381, longitude: 105.7826 },
+      ],
+      drivers: [
+        { id: 1, full_name: "Nguyễn Văn An", phone: "0912345678", license_number: "FC-889911", status: "active" },
+        { id: 2, full_name: "Trần Minh Bình", phone: "0987654321", license_number: "FC-445522", status: "active" },
+      ],
+      schedules: [
+        { id: 1, route_id: 1, bus_id: 1, driver_id: 1, departure_time: "06:30:00", arrival_time: "07:25:00" },
+      ],
+      trips: [
+        { id: 1, route_id: 1, bus_id: 1, driver_id: 1, departure_time: "2026-11-30 07:00", arrival_time: "2026-11-30 08:00", status: "running" },
+      ],
+      tickets: [
+        { id: 1, passenger_id: 1, trip_id: 1, seat_number: "A05", price: 15000, status: "paid" },
+        { id: 2, passenger_id: 2, trip_id: 1, seat_number: "A06", price: 15000, status: "unpaid" },
+      ],
+      gps: [
+        { id: 1, bus_id: 1, trip_id: 1, latitude: 21.0285, longitude: 105.7812, speed: 32 },
+        { id: 2, bus_id: 1, trip_id: 1, latitude: 21.0342, longitude: 105.7865, speed: 38 },
+        { id: 3, bus_id: 1, trip_id: 1, latitude: 21.0215, longitude: 105.7980, speed: 29 },
+        { id: 4, bus_id: 2, trip_id: 1, latitude: 21.0072, longitude: 105.8220, speed: 24 },
+      ],
+      reviews: [
+        { id: 1, passenger_id: 1, trip_id: 1, rating: 5, comment: "Xe sạch sẽ, chạy đúng giờ." },
+      ],
+    };
+
+    const tabConfig = {
+      buses: {
+        title: "Quản lý Xe buýt",
+        subtitle: "Danh sách phương tiện, sức chứa và trạng thái hoạt động",
+        fields: [
+          { name: "bus_code", label: "Mã xe", type: "text", required: true, placeholder: "VD: BUS-03" },
+          { name: "license_plate", label: "Biển số", type: "text", required: true, placeholder: "VD: 29B-333.99" },
+          { name: "capacity", label: "Sức chứa (ghế)", type: "number", required: true, placeholder: "45" },
+          { name: "status", label: "Trạng thái", type: "select", options: ["active", "maintenance", "inactive"] },
+        ],
+        columns: [
+          { key: "id", label: "ID" },
+          { key: "bus_code", label: "Mã xe" },
+          { key: "license_plate", label: "Biển số" },
+          { key: "capacity", label: "Sức chứa" },
+          { key: "status", label: "Trạng thái", badge: true },
+        ],
+      },
+      routes: {
+        title: "Quản lý Tuyến đường",
+        subtitle: "Thông tin tuyến, điểm đầu, điểm cuối và quãng đường",
+        fields: [
+          { name: "route_code", label: "Mã tuyến", type: "text", required: true, placeholder: "VD: R03" },
+          { name: "route_name", label: "Tên tuyến", type: "text", required: true, placeholder: "VD: Giáp Bát - Gia Lâm" },
+          { name: "start_point", label: "Điểm đầu", type: "text", required: true, placeholder: "Giáp Bát" },
+          { name: "end_point", label: "Điểm cuối", type: "text", required: true, placeholder: "Gia Lâm" },
+          { name: "distance_km", label: "Độ dài (km)", type: "number", step: "0.1", placeholder: "14.5" },
+        ],
+        columns: [
+          { key: "id", label: "ID" },
+          { key: "route_code", label: "Mã tuyến" },
+          { key: "route_name", label: "Tên tuyến" },
+          { key: "start_point", label: "Điểm đầu" },
+          { key: "end_point", label: "Điểm cuối" },
+          { key: "distance_km", label: "Km" },
+        ],
+      },
+      stops: {
+        title: "Quản lý Trạm dừng",
+        subtitle: "Danh sách điểm đón/trả khách và tọa độ địa lý",
+        fields: [
+          { name: "stop_name", label: "Tên trạm", type: "text", required: true, placeholder: "VD: Trạm Ngã Tư Sở" },
+          { name: "address", label: "Địa chỉ", type: "text", placeholder: "Đống Đa, Hà Nội" },
+          { name: "latitude", label: "Vĩ độ (Lat)", type: "number", step: "0.0001", placeholder: "21.0021" },
+          { name: "longitude", label: "Kinh độ (Lng)", type: "number", step: "0.0001", placeholder: "105.8194" },
+        ],
+        columns: [
+          { key: "id", label: "ID" },
+          { key: "stop_name", label: "Tên trạm" },
+          { key: "address", label: "Địa chỉ" },
+          { key: "latitude", label: "Vĩ độ" },
+          { key: "longitude", label: "Kinh độ" },
+        ],
+      },
+      drivers: {
+        title: "Quản lý Tài xế",
+        subtitle: "Hồ sơ lái xe, bằng lái và tình trạng làm việc",
+        fields: [
+          { name: "full_name", label: "Họ và tên", type: "text", required: true, placeholder: "Lê Văn Cường" },
+          { name: "phone", label: "Số điện thoại", type: "text", placeholder: "0901234567" },
+          { name: "license_number", label: "Số GPLX", type: "text", required: true, placeholder: "FC-778899" },
+          { name: "status", label: "Trạng thái", type: "select", options: ["active", "inactive"] },
+        ],
+        columns: [
+          { key: "id", label: "ID" },
+          { key: "full_name", label: "Họ tên" },
+          { key: "phone", label: "Điện thoại" },
+          { key: "license_number", label: "GPLX" },
+          { key: "status", label: "Trạng thái", badge: true },
+        ],
+      },
+      schedules: {
+        title: "Quản lý Lịch trình",
+        subtitle: "Khung giờ xuất bến và phân công mẫu",
+        fields: [
+          { name: "route_id", label: "ID Tuyến", type: "number", required: true, placeholder: "1" },
+          { name: "bus_id", label: "ID Xe buýt", type: "number", placeholder: "1" },
+          { name: "driver_id", label: "ID Tài xế", type: "number", placeholder: "1" },
+          { name: "departure_time", label: "Giờ xuất bến", type: "text", required: true, placeholder: "06:30:00" },
+          { name: "arrival_time", label: "Giờ đến dự kiến", type: "text", placeholder: "07:30:00" },
+        ],
+        columns: [
+          { key: "id", label: "ID" },
+          { key: "route_id", label: "Tuyến" },
+          { key: "bus_id", label: "Xe" },
+          { key: "driver_id", label: "Tài xế" },
+          { key: "departure_time", label: "Khởi hành" },
+          { key: "arrival_time", label: "Dự kiến đến" },
+        ],
+      },
+      trips: {
+        title: "Quản lý Chuyến xe",
+        subtitle: "Điều hành chuyến xe thực tế theo ngày",
+        fields: [
+          { name: "route_id", label: "ID Tuyến", type: "number", required: true, placeholder: "1" },
+          { name: "bus_id", label: "ID Xe buýt", type: "number", required: true, placeholder: "1" },
+          { name: "driver_id", label: "ID Tài xế", type: "number", placeholder: "1" },
+          { name: "departure_time", label: "Thời gian khởi hành", type: "text", required: true, placeholder: "2026-11-30 08:00" },
+          { name: "status", label: "Trạng thái", type: "select", options: ["scheduled", "running", "cancelled"] },
+        ],
+        columns: [
+          { key: "id", label: "ID" },
+          { key: "route_id", label: "Tuyến" },
+          { key: "bus_id", label: "Xe" },
+          { key: "driver_id", label: "Tài xế" },
+          { key: "departure_time", label: "Khởi hành" },
+          { key: "status", label: "Trạng thái", badge: true },
+        ],
+      },
+      tickets: {
+        title: "Quản lý Vé điện tử",
+        subtitle: "Đặt vé, mã ghế và trạng thái thanh toán",
+        fields: [
+          { name: "passenger_id", label: "ID Hành khách", type: "number", required: true, placeholder: "1" },
+          { name: "trip_id", label: "ID Chuyến xe", type: "number", required: true, placeholder: "1" },
+          { name: "seat_number", label: "Số ghế", type: "text", placeholder: "B02" },
+          { name: "price", label: "Giá vé (VNĐ)", type: "number", required: true, placeholder: "15000" },
+          { name: "status", label: "Trạng thái", type: "select", options: ["unpaid", "paid"] },
+        ],
+        columns: [
+          { key: "id", label: "ID" },
+          { key: "passenger_id", label: "Khách" },
+          { key: "trip_id", label: "Chuyến" },
+          { key: "seat_number", label: "Ghế" },
+          { key: "price", label: "Giá vé" },
+          { key: "status", label: "Trạng thái", badge: true },
+        ],
+      },
+      gps: {
+        title: "Giám sát GPS",
+        subtitle: "Tọa độ định vị, quỹ đạo và tốc độ xe buýt trên bản đồ",
+        fields: [
+          { name: "bus_id", label: "ID Xe buýt", type: "number", required: true, placeholder: "1" },
+          { name: "trip_id", label: "ID Chuyến xe", type: "number", placeholder: "1" },
+          { name: "latitude", label: "Vĩ độ (Lat)", type: "number", step: "0.0001", required: true, placeholder: "21.0285" },
+          { name: "longitude", label: "Kinh độ (Lng)", type: "number", step: "0.0001", required: true, placeholder: "105.7812" },
+          { name: "speed", label: "Tốc độ (km/h)", type: "number", placeholder: "35" },
+        ],
+        columns: [
+          { key: "id", label: "ID" },
+          { key: "bus_id", label: "Xe" },
+          { key: "trip_id", label: "Chuyến" },
+          { key: "latitude", label: "Vĩ độ" },
+          { key: "longitude", label: "Kinh độ" },
+          { key: "speed", label: "Tốc độ" },
+        ],
+      },
+      reviews: {
+        title: "Đánh giá dịch vụ",
+        subtitle: "Phản hồi và xếp hạng từ hành khách",
+        fields: [
+          { name: "passenger_id", label: "ID Hành khách", type: "number", required: true, placeholder: "1" },
+          { name: "trip_id", label: "ID Chuyến xe", type: "number", placeholder: "1" },
+          { name: "rating", label: "Điểm đánh giá (1-5)", type: "number", required: true, placeholder: "5" },
+          { name: "comment", label: "Nhận xét", type: "text", placeholder: "Tài xế thân thiện" },
+        ],
+        columns: [
+          { key: "id", label: "ID" },
+          { key: "passenger_id", label: "Khách" },
+          { key: "trip_id", label: "Chuyến" },
+          { key: "rating", label: "Sao" },
+          { key: "comment", label: "Nhận xét" },
+        ],
+      },
+    };
+
+    let currentTab = "buses";
+    let editingId = null;
+    let currentRows = [];
+
+    // Quản lý bản đồ GPS
+    let leafletMap = null;
+    let gpsLayerGroup = null;
+    const markersById = {};
+
+    function setCoordInputs(lat, lng) {
+      const latInput = document.querySelector('#dynamicForm [name="latitude"]');
+      const lngInput = document.querySelector('#dynamicForm [name="longitude"]');
+      if (latInput) latInput.value = Number(lat).toFixed(4);
+      if (lngInput) lngInput.value = Number(lng).toFixed(4);
+    }
+
+    function ensureLeafletMap() {
+      const mapEl = document.getElementById("gpsMap");
+      const fallbackEl = document.getElementById("gpsFallbackCanvas");
+      const hintEl = document.getElementById("mapStatusHint");
+
+      if (typeof L === "undefined") {
+        mapEl.style.display = "none";
+        fallbackEl.style.display = "block";
+        hintEl.textContent = "Đang dùng bản đồ tọa độ nội bộ (offline)";
+        return null;
+      }
+
+      mapEl.style.display = "block";
+      fallbackEl.style.display = "none";
+      hintEl.textContent = "OpenStreetMap / Leaflet sẵn sàng";
+
+      if (!leafletMap) {
+        leafletMap = L.map("gpsMap").setView([21.0285, 105.7812], 13);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: "&copy; OpenStreetMap",
+        }).addTo(leafletMap);
+        gpsLayerGroup = L.layerGroup().addTo(leafletMap);
+
+        leafletMap.on("click", (e) => {
+          setCoordInputs(e.latlng.lat, e.latlng.lng);
+          showToast(`Đã chọn tọa độ: ${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}`);
+        });
+      }
+
+      setTimeout(() => leafletMap.invalidateSize(), 60);
+      return leafletMap;
+    }
+
+    function drawFallbackCanvas(points) {
+      const canvas = document.getElementById("gpsFallbackCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Vẽ lưới tọa độ
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= canvas.width; x += 60) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y <= canvas.height; y += 60) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+
+      if (!points.length) {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "14px sans-serif";
+        ctx.fillText("Chưa có dữ liệu GPS để vẽ bản đồ", 24, 36);
+        return;
+      }
+
+      const lats = points.map((p) => p.lat);
+      const lngs = points.map((p) => p.lng);
+      const minLat = Math.min(...lats) - 0.005;
+      const maxLat = Math.max(...lats) + 0.005;
+      const minLng = Math.min(...lngs) - 0.005;
+      const maxLng = Math.max(...lngs) + 0.005;
+
+      const pad = 40;
+      const toXY = (lat, lng) => {
+        const x = pad + ((lng - minLng) / (maxLng - minLng || 1)) * (canvas.width - pad * 2);
+        const y = canvas.height - pad - ((lat - minLat) / (maxLat - minLat || 1)) * (canvas.height - pad * 2);
+        return { x, y };
+      };
+
+      const coords = points.map((p) => ({ ...p, ...toXY(p.lat, p.lng) }));
+
+      ctx.strokeStyle = "#0284c7";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      coords.forEach((c, idx) => (idx === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y)));
+      ctx.stroke();
+
+      coords.forEach((c) => {
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 12px sans-serif";
+        ctx.fillText(`Xe #${c.bus_id} (${c.speed ?? 0} km/h)`, c.x + 10, c.y + 4);
+      });
+    }
+
+    function renderGpsMap(rows) {
+      const section = document.getElementById("gpsMapSection");
+      if (currentTab !== "gps") {
+        section.style.display = "none";
+        return;
+      }
+      section.style.display = "block";
+
+      const validPoints = rows
+        .map((r) => ({
+          id: r.id,
+          bus_id: r.bus_id,
+          trip_id: r.trip_id,
+          lat: parseFloat(r.latitude),
+          lng: parseFloat(r.longitude),
+          speed: r.speed,
+        }))
+        .filter((p) => !Number.isNaN(p.lat) && !Number.isNaN(p.lng));
+
+      const map = ensureLeafletMap();
+      if (!map) {
+        drawFallbackCanvas(validPoints);
+        return;
+      }
+
+      gpsLayerGroup.clearLayers();
+      Object.keys(markersById).forEach((k) => delete markersById[k]);
+
+      if (!validPoints.length) return;
+
+      const latLngs = [];
+      validPoints.forEach((pt, idx) => {
+        const latlng = [pt.lat, pt.lng];
+        latLngs.push(latlng);
+        const marker = L.circleMarker(latlng, {
+          radius: 8,
+          color: "#0369a1",
+          weight: 2,
+          fillColor: idx === validPoints.length - 1 ? "#10b981" : "#ef4444",
+          fillOpacity: 0.9,
+        })
+          .bindPopup(
+            `<strong>Bản ghi GPS #${pt.id}</strong><br/>Xe ID: ${pt.bus_id} | Chuyến ID: ${pt.trip_id ?? "-"}<br/>Tốc độ: ${pt.speed ?? 0} km/h<br/>Tọa độ: ${pt.lat.toFixed(4)}, ${pt.lng.toFixed(4)}`
+          )
+          .addTo(gpsLayerGroup);
+
+        markersById[pt.id] = marker;
+      });
+
+      if (latLngs.length >= 2) {
+        L.polyline(latLngs, { color: "#0284c7", weight: 4, dashArray: "6, 6" }).addTo(gpsLayerGroup);
+      }
+
+      map.fitBounds(latLngs, { padding: [30, 30], maxZoom: 15 });
+    }
+
+    window.focusGpsPoint = (id) => {
+      const row = currentRows.find((r) => r.id === id);
+      if (!row) return;
+      const lat = parseFloat(row.latitude);
+      const lng = parseFloat(row.longitude);
+      if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+
+      if (leafletMap && markersById[id]) {
+        leafletMap.setView([lat, lng], 16);
+        markersById[id].openPopup();
+      } else {
+        drawFallbackCanvas(
+          currentRows
+            .map((r) => ({
+              id: r.id,
+              bus_id: r.bus_id,
+              trip_id: r.trip_id,
+              lat: parseFloat(r.latitude),
+              lng: parseFloat(r.longitude),
+              speed: r.speed,
+            }))
+            .filter((p) => !Number.isNaN(p.lat) && !Number.isNaN(p.lng))
+        );
+      }
+    };
+
+    document.getElementById("fitMapBtn").addEventListener("click", () => {
+      renderGpsMap(currentRows);
+    });
+
+    function showToast(msg, type = "success") {
+      const el = document.getElementById("mainAlert");
+      el.className = `alert alert-${type} show`;
+      el.textContent = msg;
+      setTimeout(() => {
+        el.className = "alert";
+      }, 3000);
+    }
+
+    function renderStats() {
+      const statsGrid = document.getElementById("statsGrid");
+      statsGrid.innerHTML = `
+        <div class="stat-card"><div class="label">Tổng xe buýt</div><div class="value">${mockStore.buses.length}</div></div>
+        <div class="stat-card"><div class="label">Tuyến đường</div><div class="value">${mockStore.routes.length}</div></div>
+        <div class="stat-card"><div class="label">Điểm GPS</div><div class="value">${mockStore.gps.length}</div></div>
+        <div class="stat-card"><div class="label">Vé đã phát hành</div><div class="value">${mockStore.tickets.length}</div></div>
+      `;
+    }
+
+    function renderForm() {
+      const cfg = tabConfig[currentTab];
+      const formCard = document.getElementById("formCard");
+      const allowForm = canWrite || currentTab === "reviews" || currentTab === "tickets";
+      formCard.style.display = allowForm ? "block" : "none";
+
+      document.getElementById("formTitle").textContent = editingId ? `Cập nhật #${editingId}` : "Thêm mới";
+      const container = document.getElementById("formFields");
+      container.innerHTML = cfg.fields
+        .map((f) => {
+          if (f.type === "select") {
+            const opts = f.options.map((o) => `<option value="${o}">${o}</option>`).join("");
+            return `<div class="form-group"><label>${f.label}</label><select name="${f.name}" class="form-control">${opts}</select></div>`;
+          }
+          return `<div class="form-group"><label>${f.label}</label><input type="${f.type || "text"}" name="${f.name}" ${f.step ? `step="${f.step}"` : ""} ${f.required ? "required" : ""} placeholder="${f.placeholder || ""}" class="form-control" /></div>`;
+        })
+        .join("");
+    }
+
+    function fillForm(row) {
+      editingId = row.id;
+      renderForm();
+      const cfg = tabConfig[currentTab];
+      cfg.fields.forEach((f) => {
+        const input = document.querySelector(`#dynamicForm [name="${f.name}"]`);
+        if (input && row[f.name] !== undefined && row[f.name] !== null) {
+          input.value = row[f.name];
+        }
+      });
+    }
+
+    async function fetchRows() {
+      const apiModeEl = document.getElementById("apiModeText");
+      try {
+        const res = await fetch(`${API_BASE_URL}/${currentTab}`);
+        const json = await res.json();
+        if (res.ok && json.success && Array.isArray(json.data)) {
+          currentRows = json.data;
+          apiModeEl.textContent = "Chế độ: Kết nối API thật (:8888)";
+          renderTable();
+          renderGpsMap(currentRows);
+          return;
+        }
+      } catch (_) {}
+
+      currentRows = mockStore[currentTab] || [];
+      apiModeEl.textContent = "Chế độ: Dữ liệu mẫu (chưa bật Backend)";
+      renderTable();
+      renderGpsMap(currentRows);
+    }
+
+    function renderTable() {
+      const cfg = tabConfig[currentTab];
+      document.getElementById("pageTitle").textContent = cfg.title;
+      document.getElementById("pageSubtitle").textContent = cfg.subtitle;
+      document.getElementById("tableTitle").textContent = `Danh sách (${currentRows.length})`;
+
+      const showActions = canWrite || canDelete || currentTab === "gps";
+      document.getElementById("tableHead").innerHTML = `
+        <tr>
+          ${cfg.columns.map((c) => `<th>${c.label}</th>`).join("")}
+          ${showActions ? "<th>Thao tác</th>" : ""}
+        </tr>
+      `;
+
+      const tbody = document.getElementById("tableBody");
+      if (!currentRows.length) {
+        tbody.innerHTML = `<tr><td colspan="${cfg.columns.length + (showActions ? 1 : 0)}" class="empty-state">Chưa có dữ liệu</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = currentRows
+        .map((row) => {
+          const cells = cfg.columns
+            .map((c) => {
+              const val = row[c.key] ?? "";
+              if (c.badge) {
+                return `<td><span class="status-pill status-${val}">${val}</span></td>`;
+              }
+              return `<td>${val}</td>`;
+            })
+            .join("");
+
+          let actionsHtml = "";
+          if (showActions) {
+            actionsHtml = `
+              <td>
+                <div class="action-btns">
+                  ${currentTab === "gps" ? `<button class="btn btn-primary btn-sm" onclick="focusGpsPoint(${row.id})">Bản đồ</button>` : ""}
+                  ${canWrite ? `<button class="btn btn-secondary btn-sm" onclick="onEditRow(${row.id})">Sửa</button>` : ""}
+                  ${canDelete ? `<button class="btn btn-danger btn-sm" onclick="onDeleteRow(${row.id})">Xóa</button>` : ""}
+                </div>
+              </td>
+            `;
+          }
+          return `<tr>${cells}${actionsHtml}</tr>`;
+        })
+        .join("");
+    }
+
+    window.onEditRow = (id) => {
+      const row = currentRows.find((r) => r.id === id);
+      if (row) fillForm(row);
+    };
+
+    window.onDeleteRow = async (id) => {
+      if (!confirm(`Xác nhận xóa bản ghi #${id}?`)) return;
+      try {
+        const res = await fetch(`${API_BASE_URL}/${currentTab}/${id}`, { method: "DELETE" });
+        if (res.ok) {
+          showToast("Đã xóa bản ghi thành công.");
+          fetchRows();
+          return;
+        }
+      } catch (_) {}
+
+      mockStore[currentTab] = (mockStore[currentTab] || []).filter((r) => r.id !== id);
+      showToast("Đã xóa bản ghi (dữ liệu mẫu).");
+      renderStats();
+      fetchRows();
+    };
+
+    document.getElementById("dynamicForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const url = editingId ? `${API_BASE_URL}/${currentTab}/${editingId}` : `${API_BASE_URL}/${currentTab}`;
+        const method = editingId ? "PUT" : "POST";
+        const res = await fetch(url, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast(editingId ? "Cập nhật thành công." : "Thêm mới thành công.");
+          editingId = null;
+          renderForm();
+          fetchRows();
+          return;
+        }
+      } catch (_) {}
+
+      const list = mockStore[currentTab] || [];
+      if (editingId) {
+        const idx = list.findIndex((r) => r.id === editingId);
+        if (idx !== -1) list[idx] = { ...list[idx], ...payload };
+        showToast("Đã cập nhật (dữ liệu mẫu).");
+      } else {
+        const nextId = list.length ? Math.max(...list.map((r) => r.id)) + 1 : 1;
+        list.push({ id: nextId, ...payload });
+        showToast("Đã thêm mới (dữ liệu mẫu).");
+      }
+      editingId = null;
+      renderStats();
+      renderForm();
+      fetchRows();
+    });
+
+    document.getElementById("resetFormBtn").addEventListener("click", () => {
+      editingId = null;
+      renderForm();
+    });
+
+    document.getElementById("reloadBtn").addEventListener("click", () => {
+      renderStats();
+      fetchRows();
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        editingId = null;
+        renderForm();
+        fetchRows();
+      });
+    });
+
+    // Khởi tạo ban đầu
+    renderStats();
+    renderForm();
+    fetchRows();
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - Smart Bus Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="brand-box">
+      <div class="brand-badge">SB</div>
+      <div>
+        <div class="brand-title">Smart Bus Management</div>
+        <div class="brand-sub">Hệ thống quản lý &amp; điều hành xe buýt</div>
+      </div>
+    </div>
+
+    <div id="loginAlert" class="alert alert-error"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Tên đăng nhập</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-control"
+          placeholder="Ví dụ: admin, mod1, passenger1"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mật khẩu</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-control"
+          placeholder="Nhập mật khẩu"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Đăng nhập</button>
+    </form>
+
+    <div style="margin-top: 10px; text-align: center;">
+      <button type="button" id="guestDemoBtn" class="btn btn-secondary btn-sm">
+        Vào xem nhanh (Chế độ hành khách demo)
+      </button>
+    </div>
+
+    <div class="demo-hint">
+      <strong>Gợi ý khi test giao diện (chưa bật Backend):</strong><br />
+      Nhập <code>admin</code> / bất kỳ mật khẩu nào để vào quyền <strong>Admin</strong>,
+      <code>mod1</code> để vào quyền <strong>Moderator</strong>, hoặc bấm nút xem nhanh ở trên.
+      Khi bật Backend (<code>http://localhost:8888/api/login</code>), hệ thống sẽ tự kiểm tra qua API.
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = "http://localhost:8888/api";
+    const loginForm = document.getElementById("loginForm");
+    const alertBox = document.getElementById("loginAlert");
+    const guestDemoBtn = document.getElementById("guestDemoBtn");
+
+    function showAlert(message, type = "error") {
+      alertBox.className = `alert alert-${type} show`;
+      alertBox.textContent = message;
+    }
+
+    function saveSessionAndGo(user) {
+      localStorage.setItem("smartBusUser", JSON.stringify(user));
+      window.location.href = "index.html";
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!username || !password) {
+        showAlert("Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success && data.user) {
+          saveSessionAndGo(data.user);
+        } else {
+          showAlert(data.message || "Sai tên đăng nhập hoặc mật khẩu.");
+        }
+      } catch (err) {
+        // Fallback khi chưa bật Backend để test giao diện Frontend trước
+        let role = "passenger";
+        let fullName = `Người dùng (${username})`;
+        if (username.toLowerCase().includes("admin")) {
+          role = "admin";
+          fullName = "Quản trị viên hệ thống";
+        } else if (username.toLowerCase().includes("mod")) {
+          role = "moderator";
+          fullName = "Điều hành viên tuyến";
+        }
+        saveSessionAndGo({ id: 1, username, full_name: fullName, role, demo: true });
+      }
+    });
+
+    guestDemoBtn.addEventListener("click", () => {
+      saveSessionAndGo({
+        id: 99,
+        username: "passenger1",
+        full_name: "Hành khách trải nghiệm",
+        role: "passenger",
+        demo: true,
+      });
+    });
+  </script>
+</body>
+</html>
