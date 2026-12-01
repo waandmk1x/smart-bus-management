@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giao thông và xe buýt thời gian thực - Cầu Giấy, Xuân Thủy</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <header><h1>Giao thông và xe buýt thời gian thực</h1><span id="status">Đang tải...</span></header>
+  <main>
+    <div id="map"></div>
+    <aside>
+      <div class="kpis">
+        <div class="kpi"><b id="k-veh">-</b><span>Xe trên mạng đường</span></div>
+        <div class="kpi"><b id="k-speed">-</b><span>Tốc độ TB (km/h)</span></div>
+        <div class="kpi"><b id="k-ef">-</b><span>Đoạn tắc (LOS E/F)</span></div>
+        <div class="kpi"><b id="k-bus">-</b><span>Xe buýt trực tuyến</span></div>
+        <div class="kpi"><b id="k-board">-</b><span>Lượt lên xe 5 phút</span></div>
+        <div class="kpi"><b id="k-lag">-</b><span>Độ trễ dữ liệu (s)</span></div>
+      </div>
+      <h2>Chú giải mức phục vụ (LOS)</h2>
+      <div class="legend" id="legend"></div>
+      <h2>5 đoạn tắc nhất</h2><ol id="top-congested"></ol>
+      <h2>Tuyến nhiều lượt lên nhất (5 phút)</h2><ul id="top-routes"></ul>
+    </aside>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-01T00:02:41.886556+07:00 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="/tmp/tmp2hhpwlmo/caugiay.osm.xml"/>
+    </input>
+
+    <output>
+        <output-file value="/app/scenario/net.net.xml.gz"/>
+        <output.street-names value="true"/>
+        <ptstop-output value="/app/scenario/bus-stops.add.xml"/>
+        <ptline-output value="/tmp/tmp2hhpwlmo/ptlines.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <processing>
+        <geometry.remove value="true"/>
+        <roundabouts.guess value="true"/>
+        <edges.join value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.discard-simple value="true"/>
+        <tls.join value="true"/>
+        <tls.guess-signals value="true"/>
+        <tls.default-type value="actuated"/>
+    </tls_building>
+
+    <ramp_guessing>
+        <ramps.guess value="true"/>
+    </ramp_guessing>
+
+    <edge_removal>
+        <keep-edges.by-type value="highway.motorway,highway.motorway_link,highway.trunk,highway.trunk_link,highway.primary,highway.primary_link,highway.secondary,highway.secondary_link,highway.tertiary,highway.tertiary_link,highway.residential,highway.unclassified,highway.living_street"/>
+        <keep-edges.components value="1"/>
+        <remove-edges.isolated value="true"/>
+    </edge_removal>
+
+    <junctions>
+        <junctions.join value="true"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="-10047445271" name="Công viên Cầu Giấy" lane="-1205147387#1_0" startPos="13.79" endPos="28.79" friendlyPos="true" lines="61"/>
+    <busStop id="-11522073219" name="33-35 Trần Đăng Ninh" lane="-615426398#3_0" startPos="18.08" endPos="33.08" friendlyPos="true" lines="07 85 E11">
+        <access lane="-156898447#1_0" pos="51.45" length="53.11" friendlyPos="1"/>
+        <access lane="-156898466#1_0" pos="0.00" length="53.06" friendlyPos="1"/>
+        <access lane="156898447#0_0" pos="3.60" length="48.31" friendlyPos="1"/>
+        <access lane="156898466#0_0" pos="57.29" length="48.26" friendlyPos="1"/>
+        <access lane="181564349#0_0" pos="68.88" length="62.01" friendlyPos="1"/>
+    </busStop>
+    <busStop id="-11536511312" name="Đối diện nhà số 5 N08A KĐT Dịch Vọng" lane="-1205146902#2_0" startPos="38.97" endPos="53.97" friendlyPos="true" lines="85"/>
+    <busStop id="-11536511330" name="Trường Mầm non VietKid - KĐT Dịch Vọng" lane="-106049739#4_0" startPos="64.53" endPos="79.53" friendlyPos="true" lines="85">
+        <access lane="-156898472#1_0" pos="0.00" length="116.39" friendlyPos="1"/>
+        <access lane="-156898474#1_0" pos="100.06" length="122.97" friendlyPos="1"/>
+        <access lane="-791279943#1_0" pos="0.00" length="178.55" friendlyPos="1"/>
+        <access lane="156898472#0_0" pos="86.57" length="121.19" friendlyPos="1"/>
+        <access lane="156898474#0_0" pos="11.04" length="127.77" friendlyPos="1"/>
+    </busStop>
+    <busStop id="-12082634697" name="12 Khúc Thừa Dụ" lane="-601578052#13_0" startPos="65.89" endPos="80.89" friendlyPos="true"/>
+    <busStop id="-12082634705" name="Trước ngõ 11 Duy Tân 50m" lane="-1563954637#0_0" startPos="17.87" endPos="32.87" friendlyPos="true">
+        <access lane="-1565452853#0_0" pos="57.33" length="27.96" friendlyPos="1"/>
+        <access lane="-1571234663#0_0" pos="53.43" length="46.59" friendlyPos="1"/>
+        <access lane="-1571237449#1_0" pos="0.00" length="33.20" friendlyPos="1"/>
+        <access lane="1571256566_0" pos="0.00" length="23.71" friendlyPos="1"/>
+        <access lane="683883230#3_0" pos="33.53" length="29.81" friendlyPos="1"/>
+    </busStop>
+    <busStop id="-8838269688" name="Trường Trung học cơ sở-Trung học phổ thông Trần Quốc Tuấn" lane="-1218677283#4_0" startPos="155.17" endPos="170.17" friendlyPos="true" lines="84"/>
+    <busStop id="-8865361293" name="Đối diện Chi cục Thi hành án quận Cầu Giấy" lane="-1563954645#0_0" startPos="30.09" endPos="45.09" friendlyPos="true" lines="97">
+        <access lane="-399346724#1_0" pos="52.30" length="78.73" friendlyPos="1"/>
+        <access lane="-399346760#2_0" pos="36.55" length="123.44" friendlyPos="1"/>
+        <access lane="-601578053#1_0" pos="51.98" length="46.99" friendlyPos="1"/>
+        <access lane="1571253225_0" pos="0.00" length="74.54" friendlyPos="1"/>
+        <access lane="1571253231_0" pos="0.00" length="50.03" friendlyPos="1"/>
+    </busStop>
+    <busStop id="-8865361294" name="Đối diện Trường Trung học cơ sở Cầu Giấy" lane="-958138882_0" startPos="28.12" endPos="43.12" friendlyPos="true" lines="97"/>
+    <busStop id="-8865361295" name="Trước nhà 29 Trương Công Giai" lane="-157394824#5_0" startPos="29.01" endPos="44.01" friendlyPos="true" lines="97 85">
+        <access lane="-600597521#2_0" pos="57.25" length="36.13" friendlyPos="1"/>
+        <access lane="-607823943#5_0" pos="0.00" length="71.97" friendlyPos="1"/>
+        <access lane="570591937#0_0" pos="0.00" length="68.60" friendlyPos="1"/>
+        <access lane="600597521#0_0" pos="33.07" length="31.33" friendlyPos="1"/>
+        <access lane="607823943#4_0" pos="40.29" length="67.32" friendlyPos="1"/>
+    </busStop>
+    <busStop id="-8865361300" name="Giữa nhà 181 Tô Hiệu (Đối diện Trung học cơ sở Nghĩa Tân)" lane="-157338919#0_0" startPos="14.61" endPos="29.61" friendlyPos="true" lines="97 13">
+        <access lane="-136572164#3_0" pos="131.81" length="96.66" friendlyPos="1"/>
+        <access lane="-157338933#3_0" pos="101.05" length="49.52" friendlyPos="1"/>
+        <access lane="136572164#0_0" pos="0.00" length="91.86" friendlyPos="1"/>
+        <access lane="157338933#0_0" pos="0.00" length="45.07" friendlyPos="1"/>
+        <access lane="157339302#3_0" pos="69.13" length="99.81" friendlyPos="1"/>
+    </busStop>
+    <busStop id="-8865361302" name="Trung tâm thể dục thể thao quận Cầu Giấy" lane="-37863217#8_0" startPos="47.11" endPos="62.11" friendlyPos="true" lines="97"/>
+    <busStop id="-8934749250" name="81 Trần Quốc Hoàn" lane="-810684489#9_0" startPos="229.10" endPos="244.10" friendlyPos="true" lines="13">
+        <access lane="-1120555120#9_0" pos="147.38" length="194.88" friendlyPos="1"/>
+        <access lane="-1292780148#4_0" pos="0.00" length="137.35" friendlyPos="1"/>
+        <access lane="-776692700#9_0" pos="3.56" length="82.06" friendlyPos="1"/>
+        <access lane="1292780148#3_0" pos="38.44" length="137.99" friendlyPos="1"/>
+        <access lane="776692700#0_0" pos="119.19" length="86.86" friendlyPos="1"/>
+    </busStop>
+    <busStop id="-8934749256" name="Cột điện giữa nhà 19-21 Trần Quốc Hoàn" lane="-1292780147#5_0" startPos="4.02" endPos="19.02" friendlyPos="true" lines="13">
+        <access lane="-162640320#3_0" pos="128.20" length="52.47" friendlyPos="1"/>
+        <access lane="-599521491#3_0" pos="101.06" length="39.76" friendlyPos="1"/>
+        <access lane="157339311#0_0" pos="195.04" length="147.23" friendlyPos="1"/>
+        <access lane="162640320#0_0" pos="0.00" length="51.83" friendlyPos="1"/>
+        <access lane="599521491#0_0" pos="0.00" length="42.19" friendlyPos="1"/>
+    </busStop>
+    <busStop id="-8954351032" name="Đối diện Ký túc xá trường Đảng Nguyễn Ái Quốc" lane="-221158908#0_0" startPos="29.44" endPos="44.44" friendlyPos="true" lines="28"/>
+    <busStop id="-8954351045" name="Bãi đỗ xe Dịch Vọng" lane="-221158908#11_0" startPos="116.37" endPos="131.37" friendlyPos="true" lines="28"/>
+    <busStop id="-9342635852" name="Qua UBND phường Mỹ Đình 1" lane="-954882996#1_0" startPos="143.35" endPos="158.35" friendlyPos="true" lines="84"/>
+    <busStop id="-9342635853" name="Trường Tiểu học Mỹ Đình 2" lane="-600552173#0_0" startPos="70.79" endPos="85.79" friendlyPos="true" lines="84"/>
+    <busStop id="10047445271" name="Công viên Cầu Giấy" lane="1205147387#0_0" startPos="0.00" endPos="15.00" friendlyPos="true" lines="61"/>
+    <busStop id="11515782291" name="Chợ Xanh" lane="1572145629_0" startPos="339.50" endPos="354.50" friendlyPos="true" lines="26 09B 39 51 71 09BCT">
+        <access lane="-1507600822#2_0" pos="49.07" length="104.96" friendlyPos="1"/>
+        <access lane="-1572167484_0" pos="0.00" length="25.31" friendlyPos="1"/>
+        <access lane="1148378821#0_0" pos="540.64" length="30.09" friendlyPos="1"/>
+        <access lane="1507600822#0_0" pos="0.00" length="100.67" friendlyPos="1"/>
+        <access lane="157394815#0_0" pos="0.00" length="148.28" friendlyPos="1"/>
+    </busStop>
+    <busStop id="11515782291@17038654" name="Chợ Xanh" lane="1572147127#2_0" startPos="0.00" endPos="15.00" friendlyPos="true" lines="34">
+        <access lane="-1507600822#2_0" pos="49.07" length="104.96" friendlyPos="1"/>
+        <access lane="-1572167484_0" pos="0.00" length="25.31" friendlyPos="1"/>
+        <access lane="1148378821#0_0" pos="540.64" length="30.09" friendlyPos="1"/>
+        <access lane="1507600822#0_0" pos="0.00" length="100.67" friendlyPos="1"/>
+        <access lane="157394815#0_0" pos="0.00" length="148.28" friendlyPos="1"/>
+    </busStop>
+    <busStop id="11518476666" name="Đối diện tòa nhà Discovery Complex" lane="615426402#2_0" startPos="71.00" endPos="86.00" friendlyPos="true" lines="26 07 09B 49 E05 34 71 E11 09BCT"/>
+    <busStop id="11522073217" name="32-34 Trần Đăng Ninh" lane="615426398#3_0" startPos="34.99" endPos="49.99" friendlyPos="true" lines="28 85">
+        <access lane="-156898466#1_0" pos="0.00" length="36.85" friendlyPos="1"/>
+        <access lane="156898447#0_0" pos="0.00" length="76.11" friendlyPos="1"/>
+        <access lane="156898466#0_0" pos="57.29" length="33.85" friendlyPos="1"/>
+        <access lane="181564349#0_0" pos="68.88" length="40.16" friendlyPos="1"/>
+        <access lane="37447734#0_0" pos="0.00" length="36.22" friendlyPos="1"/>
+    </busStop>
+    <busStop id="11522073219" name="33-35 Trần Đăng Ninh" lane="615426398#3_0" startPos="18.80" endPos="33.80" friendlyPos="true" lines="07 28">
+        <access lane="-156898447#1_0" pos="51.45" length="53.11" friendlyPos="1"/>
+        <access lane="-156898466#1_0" pos="0.00" length="53.06" friendlyPos="1"/>
+        <access lane="156898447#0_0" pos="3.60" length="48.31" friendlyPos="1"/>
+        <access lane="156898466#0_0" pos="57.29" length="48.26" friendlyPos="1"/>
+        <access lane="181564349#0_0" pos="68.88" length="62.01" friendlyPos="1"/>
+    </busStop>
+    <busStop id="11524039235" name="Cổng vào KTX Học viện Báo chí tuyên truyền" lane="1572351283#2_0" startPos="137.79" endPos="152.79" friendlyPos="true" lines="39">
+        <access lane="-157339310#0_0" pos="35.62" length="110.22" friendlyPos="1"/>
+        <access lane="157339304#0_0" pos="77.51" length="158.13" friendlyPos="1"/>
+        <access lane="157339310#1_0" pos="0.00" length="158.74" friendlyPos="1"/>
+        <access lane="1573599999_0" pos="0.00" length="61.17" friendlyPos="1"/>
+        <access lane="1573600014_0" pos="0.00" length="106.21" friendlyPos="1"/>
+    </busStop>
+    <busStop id="11524139305" name="Nhà văn hóa quận Cầu Giấy" lane="1572351270#0_0" startPos="135.28" endPos="150.28" friendlyPos="true" lines="39">
+        <access lane="-675318585_0" pos="0.00" length="194.41" friendlyPos="1"/>
+        <access lane="1226381525#1_0" pos="0.00" length="194.07" friendlyPos="1"/>
+        <access lane="157339310#1_0" pos="68.88" length="190.86" friendlyPos="1"/>
+        <access lane="1573599999_0" pos="0.00" length="130.97" friendlyPos="1"/>
+        <access lane="1573600014_0" pos="0.00" length="192.44" friendlyPos="1"/>
+    </busStop>
+    <busStop id="11527354915" name="58 Trần Vỹ" lane="1567488939_0" startPos="217.89" endPos="232.89" friendlyPos="true" lines="51"/>
+    <busStop id="11527354916" name="Học viện Tư pháp - Tuyến 51" lane="1240683350_0" startPos="10.83" endPos="25.83" friendlyPos="true" lines="51"/>
+    <busStop id="11527354916@17044792" name="Học viện Tư pháp - Tuyến 51" lane="1240683350_0" startPos="10.83" endPos="25.83" friendlyPos="true" lines="51"/>
+    <busStop id="11527354917" name="Cạnh nhà tang lễ Cầu Giấy" lane="1567491155#2_0" startPos="225.25" endPos="240.25" friendlyPos="true" lines="51"/>
+    <busStop id="11536511313" name="Đối diện trường Mầm non VietKids - KĐT Dịch Vọng" lane="106049739#4_0" startPos="79.71" endPos="94.71" friendlyPos="true" lines="85">
+        <access lane="-156898472#1_0" pos="0.00" length="139.96" friendlyPos="1"/>
+        <access lane="-156898474#1_0" pos="111.09" length="137.65" friendlyPos="1"/>
+        <access lane="-791279943#1_0" pos="0.00" length="165.70" friendlyPos="1"/>
+        <access lane="156898472#0_0" pos="86.57" length="144.67" friendlyPos="1"/>
+        <access lane="156898474#0_0" pos="0.00" length="142.44" friendlyPos="1"/>
+    </busStop>
+    <busStop id="11536511331" name="Nhà NƠ.04B1 Đường Thành Thái" lane="1205146902#0_0" startPos="75.04" endPos="90.04" friendlyPos="true" lines="85"/>
+    <busStop id="11672588051" name="Siêu thị điện máy PiCo - 173 Xuân Thủy" lane="1572140481#1_0" startPos="162.95" endPos="177.95" friendlyPos="true" lines="26 09B 49 E05 39 51 71">
+        <access lane="-1567909833#1_0" pos="273.87" length="198.21" friendlyPos="1"/>
+        <access lane="-1572167484_0" pos="0.00" length="119.95" friendlyPos="1"/>
+        <access lane="1148378821#0_0" pos="540.64" length="115.19" friendlyPos="1"/>
+        <access lane="157394815#0_0" pos="100.00" length="193.41" friendlyPos="1"/>
+    </busStop>
+    <busStop id="11680376019" name="Trường Cao đẳng Điện tử - Điện lạnh Hà Nội" lane="1187539398#2_0" startPos="25.99" endPos="40.99" friendlyPos="true" lines="71"/>
+    <busStop id="11846781674" lane="1563945039#1_0" startPos="305.08" endPos="320.08" friendlyPos="true"/>
+    <busStop id="11846802869" lane="399421784#5_0" startPos="49.95" endPos="64.95" friendlyPos="true"/>
+    <busStop id="12025267400" name="9 Khúc Thừa Dụ" lane="601578052#7_0" startPos="168.16" endPos="183.16" friendlyPos="true"/>
+    <busStop id="12025267401" name="1 Thành Thái" lane="1573336020#0_0" startPos="65.59" endPos="80.59" friendlyPos="true"/>
+    <busStop id="13254325489" name="32 Hồ Tùng Mậu" lane="965882632_0" startPos="71.05" endPos="86.05" friendlyPos="true" lines="29 51">
+        <access lane="-37770858#8_0" pos="322.79" length="62.47" friendlyPos="1"/>
+        <access lane="1325575738_0" pos="0.00" length="285.50" friendlyPos="1"/>
+        <access lane="37770858#0_0" pos="0.00" length="61.18" friendlyPos="1"/>
+    </busStop>
+    <busStop id="2545040560" name="Số 9 Hồ Tùng Mậu" lane="640034004#1_0" startPos="457.93" endPos="472.93" friendlyPos="true" lines="26 29 49 32 13 51 70A 70B">
+        <access lane="-37770858#8_0" pos="322.79" length="87.96" friendlyPos="1"/>
+        <access lane="37770858#0_0" pos="0.00" length="83.16" friendlyPos="1"/>
+    </busStop>
+    <busStop id="2545040669" name="Ga Lê Đức Thọ" lane="709290677#0_0" startPos="41.95" endPos="56.95" friendlyPos="true" lines="26 29 49 56A 32 70A 70B">
+        <access lane="-408834544#12_0" pos="0.00" length="139.80" friendlyPos="1"/>
+        <access lane="1422771464_0" pos="0.00" length="123.41" friendlyPos="1"/>
+        <access lane="1567488939_0" pos="0.00" length="132.44" friendlyPos="1"/>
+        <access lane="37765386#0_0" pos="459.03" length="135.73" friendlyPos="1"/>
+        <access lane="709290676#0_0" pos="28.26" length="132.46" friendlyPos="1"/>
+    </busStop>
+    <busStop id="4699035099" name="Công viên Nghĩa Đô - 64 Nguyễn Văn Huyên" lane="954183038#0_0" startPos="209.15" endPos="224.15" friendlyPos="true" lines="07 E08 38 142 E11"/>
+    <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy" lane="1585836465#2_0" startPos="114.61" endPos="129.61" friendlyPos="true" lines="26 16 07 09B 27 49 E05 32 34 71 E11 09BCT">
+        <access lane="-37765328#8_0" pos="0.00" length="103.94" friendlyPos="1"/>
+        <access lane="1210672712#0_0" pos="51.42" length="192.19" friendlyPos="1"/>
+        <access lane="1256457624#0_0" pos="0.00" length="211.87" friendlyPos="1"/>
+        <access lane="37765328#0_0" pos="542.91" length="108.14" friendlyPos="1"/>
+        <access lane="420754272#0_0" pos="0.00" length="212.56" friendlyPos="1"/>
+    </busStop>
+    <busStop id="4914822621" name="Qua vòng xuyến ngã tư Trần Thái Tông - Tôn Thất Thuyết 70m" lane="116432102#2_0" startPos="93.00" endPos="108.00" friendlyPos="true" lines="51 61"/>
+    <busStop id="5485775798" name="Ga Lê Đức Thọ" lane="408822902#14_0" startPos="68.39" endPos="83.39" friendlyPos="true" lines="29 32 70A 70B">
+        <access lane="-37765386#8_0" pos="0.00" length="127.30" friendlyPos="1"/>
+        <access lane="1422771464_0" pos="0.00" length="131.70" friendlyPos="1"/>
+        <access lane="1567488939_0" pos="0.00" length="124.45" friendlyPos="1"/>
+        <access lane="37765386#0_0" pos="459.03" length="122.52" friendlyPos="1"/>
+        <access lane="709290676#0_0" pos="28.26" length="145.35" friendlyPos="1"/>
+    </busStop>
+    <busStop id="5485775799" name="Đối diện Đại học Thương mại - 6 Hồ Tùng Mậu (cột sau)" lane="408822902#11_0" startPos="42.15" endPos="57.15" friendlyPos="true" lines="26 49 13 56A 51">
+        <access lane="-161404144#1_0" pos="0.00" length="87.91" friendlyPos="1"/>
+        <access lane="-37967002#2_0" pos="25.45" length="57.54" friendlyPos="1"/>
+        <access lane="1422771465_0" pos="16.53" length="91.31" friendlyPos="1"/>
+        <access lane="161404144#0_0" pos="14.63" length="83.11" friendlyPos="1"/>
+        <access lane="37967002#0_0" pos="279.24" length="52.68" friendlyPos="1"/>
+    </busStop>
+    <busStop id="6695986187" name="Bến xe Mỹ Đình" lane="1563948630_0" startPos="71.94" endPos="86.94" friendlyPos="true" lines="157 16 09B 109 21B 88 103A 74 E01 103B 34 46 53B 87 30CT 70A 70B 78 212 215A 215B 157TC 09BCT"/>
+    <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình" lane="1563948630_0" startPos="71.94" endPos="86.94" friendlyPos="true" lines="157 09B 109 21B 88 103A 74 84 E01 30 34 46 53B 64 103B 30CT 70A 70B 71 78 212 215A 215B 157TC 09BCT"/>
+    <busStop id="6695986187@17059216" name="Bến xe Mỹ Đình" lane="703521534_0" startPos="301.36" endPos="316.36" friendlyPos="true" lines="87"/>
+    <busStop id="7294698386" name="247-249 Hoàng Quốc Việt" lane="842935947#0_0" startPos="0.00" endPos="15.00" friendlyPos="true" lines="38"/>
+    <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng" lane="1563727878_0" startPos="79.41" endPos="94.41" friendlyPos="true" lines="60B 60A 97 09B 29 109 E05 34 39 70B 71 09BCT"/>
+    <busStop id="7298159285@17038652" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng" lane="1361646387_0" startPos="506.21" endPos="521.21" friendlyPos="true" lines="33 35A 46 53B 61 64">
+        <access lane="-1567891488#1_0" pos="0.00" length="96.84" friendlyPos="1"/>
+        <access lane="1563727878_0" pos="86.91" length="9.07" friendlyPos="1"/>
+        <access lane="1563737768_0" pos="117.94" length="79.65" friendlyPos="1"/>
+        <access lane="1563737771_0" pos="0.00" length="95.96" friendlyPos="1"/>
+        <access lane="1567909833#4_0" pos="269.12" length="99.09" friendlyPos="1"/>
+    </busStop>
+    <busStop id="738813535" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội" lane="1572140477_0" startPos="28.39" endPos="43.39" friendlyPos="true" lines="26 16 09B 27 49 E05 39 51 71 09BCT">
+        <access lane="1239581822#1_0" pos="21.78" length="85.32" friendlyPos="1"/>
+        <access lane="1240182990_0" pos="0.00" length="95.65" friendlyPos="1"/>
+        <access lane="1267662001_0" pos="9.00" length="128.34" friendlyPos="1"/>
+        <access lane="1568403654_0" pos="0.00" length="98.61" friendlyPos="1"/>
+        <access lane="221160174_0" pos="153.77" length="79.36" friendlyPos="1"/>
+    </busStop>
+    <busStop id="738813535@14745594" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội" lane="1239581822#1_0" startPos="6.78" endPos="21.78" friendlyPos="true" lines="32"/>
+    <busStop id="738813535@17038653" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội" lane="221160174_0" startPos="138.77" endPos="153.77" friendlyPos="true" lines="34"/>
+    <busStop id="738813610" name="Trạm Xe Bus Số 28" lane="399416502#9_0" startPos="30.03" endPos="45.03" friendlyPos="true"/>
+    <busStop id="738813730" name="Hè gần hầm chui cho người đi bộ qua đường khu vực cầu Mai Dịch (trước cổng trường ĐHNN 70m)" lane="1240344626_0" startPos="131.33" endPos="146.33" friendlyPos="true" lines="60B 60A 109 56A 13 35A 46 53B 61 64"/>
+    <busStop id="738815378" name="Đại học Thương Mại - Hồ Tùng Mậu (cột sau)" lane="640034004#1_0" startPos="63.96" endPos="78.96" friendlyPos="true" lines="13 51">
+        <access lane="-161404144#1_0" pos="0.00" length="68.09" friendlyPos="1"/>
+        <access lane="-37967002#2_0" pos="12.54" length="92.90" friendlyPos="1"/>
+        <access lane="161404144#0_0" pos="14.63" length="65.55" friendlyPos="1"/>
+        <access lane="37967002#0_0" pos="294.54" length="88.10" friendlyPos="1"/>
+        <access lane="600483414#0_0" pos="0.00" length="98.12" friendlyPos="1"/>
+    </busStop>
+    <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)" lane="1572140491#1_0" startPos="97.79" endPos="112.79" friendlyPos="true" lines="26 16 09B 27 49 E05 39 51 71 09BCT">
+        <access lane="-1507600822#2_0" pos="39.93" length="166.02" friendlyPos="1"/>
+        <access lane="-1567909833#1_0" pos="374.79" length="181.94" friendlyPos="1"/>
+        <access lane="1507600822#0_0" pos="9.28" length="170.82" friendlyPos="1"/>
+        <access lane="1572345745_0" pos="0.00" length="224.10" friendlyPos="1"/>
+        <access lane="157394815#0_0" pos="0.00" length="184.13" friendlyPos="1"/>
+    </busStop>
+    <busStop id="738815754" name="Bảo tàng Dân tộc học Việt Nam - Nguyễn Văn Huyên" lane="957062225#0_0" startPos="29.89" endPos="44.89" friendlyPos="true" lines="07 E08 38 142 E11"/>
+    <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)" lane="703521534_0" startPos="204.58" endPos="219.58" friendlyPos="true" lines="157 16 60B 60A 09B 29 109 21B 88 103A 74 84 E01 30 33 34 39 46 53B 64 103B 30CT 70A 70B 71 78 157TC 09BCT"/>
+    <busStop id="8218246202" name="Đối diện Trường Cao đẳng Điện tử - Điện lạnh Hà Nội" lane="36082532#0_0" startPos="301.34" endPos="316.34" friendlyPos="true" lines="07 71"/>
+    <busStop id="8218246214" name="148-150 Cầu Giấy" lane="1325575769#0_0" startPos="389.56" endPos="404.56" friendlyPos="true" lines="26 07 09B 27 49 28 E05 32 34 09BCT">
+        <access lane="-37765328#8_0" pos="0.00" length="41.90" friendlyPos="1"/>
+        <access lane="1210672712#0_0" pos="51.42" length="144.25" friendlyPos="1"/>
+        <access lane="1256457624#0_0" pos="0.00" length="157.39" friendlyPos="1"/>
+        <access lane="37765328#0_0" pos="542.91" length="46.56" friendlyPos="1"/>
+        <access lane="420754272#0_0" pos="0.00" length="157.09" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8236303281" name="Qua đối diện Viện Huyết học và truyền máu Trung ương 20m - Phạm Văn Bạch" lane="1558988760#0_0" startPos="85.11" endPos="100.11" friendlyPos="true" lines="05 104 51"/>
+    <busStop id="8236303297" name="Sân bóng Đồng Bông - Tôn Thất Thuyết (gần ĐH FPT)" lane="1563950534#1_0" startPos="100.34" endPos="115.34" friendlyPos="true" lines="05 104 61"/>
+    <busStop id="8236303305" name="Trường ĐH FPT - đường Tôn Thất Thuyết" lane="1563950536#1_0" startPos="162.62" endPos="177.62" friendlyPos="true" lines="05 104 61"/>
+    <busStop id="8236303317" name="Cục Đăng Kiểm Việt Nam - đường Nguyễn Hoàng" lane="1563945039#1_0" startPos="65.47" endPos="80.47" friendlyPos="true" lines="05 104 97 E03 84"/>
+    <busStop id="8237141705" name="36 Nguyễn Hoàng" lane="1568403939#0_0" startPos="108.66" endPos="123.66" friendlyPos="true" lines="05 104 97 E03"/>
+    <busStop id="8755733276" name="Vịnh xén hè xe buýt đối diện tòa nhà PT2 - KĐT Phú Mỹ - đường Nguyễn Hoàng" lane="1298330237#3_0" startPos="59.59" endPos="74.59" friendlyPos="true" lines="05 104 97 E03"/>
+    <busStop id="8755733277" name="Trước 100m ngã 4 Nguyễn Hoàng - Phạm Hùng (đối diện công ty CP Sông Đà 9)" lane="1563945052_0" startPos="76.32" endPos="91.32" friendlyPos="true" lines="05 104 97 E03 84"/>
+    <busStop id="8755733278" name="Bộ Nội vụ, Bộ Tài nguyên Môi trường - 10 Tôn Thất Thuyết" lane="1563949826#0_0" startPos="232.80" endPos="247.80" friendlyPos="true" lines="05 104 61"/>
+    <busStop id="8755733279" name="9-11 Phạm Văn Bạch" lane="1568122064#1_0" startPos="62.68" endPos="77.68" friendlyPos="true" lines="05 104 51"/>
+    <busStop id="8766627151" name="Ga Chùa Hà" lane="701844725#0_0" startPos="55.47" endPos="70.47" friendlyPos="true" lines="26 09B 27 49 28 E05 32 34 71 09BCT">
+        <access lane="-1271092750_0" pos="349.73" length="50.51" friendlyPos="1"/>
+        <access lane="148202925#0_0" pos="22.34" length="95.29" friendlyPos="1"/>
+        <access lane="157394830#0_0" pos="0.00" length="49.49" friendlyPos="1"/>
+        <access lane="615426402#2_0" pos="86.00" length="40.91" friendlyPos="1"/>
+        <access lane="615426402#4_0" pos="0.00" length="44.64" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8766627152" name="370 Cầu Giấy" lane="615426395#2_0" startPos="161.64" endPos="176.64" friendlyPos="true" lines="26 09B 27 49 E05 32 34 71 09BCT">
+        <access lane="-37863217#1_0" pos="22.49" length="43.37" friendlyPos="1"/>
+        <access lane="-600597497#0_0" pos="41.40" length="48.75" friendlyPos="1"/>
+        <access lane="37863217#0_0" pos="0.00" length="38.57" friendlyPos="1"/>
+        <access lane="600597497#0_0" pos="18.92" length="43.95" friendlyPos="1"/>
+        <access lane="776703518#0_0" pos="20.17" length="31.39" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy" lane="1572145629_0" startPos="94.63" endPos="109.63" friendlyPos="true" lines="26 09B 27 49 E05 39 51 71 09BCT">
+        <access lane="1240683351#0_0" pos="0.00" length="124.67" friendlyPos="1"/>
+        <access lane="1572345745_0" pos="0.00" length="124.00" friendlyPos="1"/>
+        <access lane="1572351900#0_0" pos="5.24" length="154.97" friendlyPos="1"/>
+        <access lane="709804808#0_0" pos="184.77" length="194.20" friendlyPos="1"/>
+        <access lane="709804809#0_0" pos="0.00" length="158.60" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8766627154" name="144 Xuân Thủy" lane="1572147127#2_0" startPos="305.87" endPos="320.87" friendlyPos="true" lines="26 09B 27 49 E05 32 34 39 51 71 09BCT">
+        <access lane="-1565452856#1_0" pos="238.97" length="118.16" friendlyPos="1"/>
+        <access lane="1240182990_0" pos="0.00" length="213.59" friendlyPos="1"/>
+        <access lane="1568403654_0" pos="0.00" length="209.17" friendlyPos="1"/>
+        <access lane="1572103028_0" pos="0.00" length="113.72" friendlyPos="1"/>
+        <access lane="221160174_0" pos="153.77" length="212.58" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8766627162" name="331 Cầu Giấy" lane="776703518#0_0" startPos="15.80" endPos="30.80" friendlyPos="true" lines="26 16 09B 27 49 E05 32 34 71 09BCT"/>
+    <busStop id="8813408786" name="Đối diện Bến xe khách Mỹ Đình (cột sau)" lane="703521534_0" startPos="265.13" endPos="280.13" friendlyPos="true" lines="E05 35A 87"/>
+    <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng" lane="1563737768_0" startPos="110.31" endPos="125.31" friendlyPos="true" lines="16 60B 60A 97 09B 29 109 E05 33 34 35A 39 46 53B 61 64 70A 70B 71 09BCT"/>
+    <busStop id="8813408788" name="Cầu Yên Hòa - Đối diện 1166 đường Láng" lane="704938983#0_0" startPos="0.00" endPos="15.00" friendlyPos="true" lines="16 105"/>
+    <busStop id="8813408802" name="1178 Đường Láng" lane="1213248858#0_0" startPos="100.78" endPos="115.78" friendlyPos="true" lines="24"/>
+    <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long" lane="1563727885_0" startPos="116.96" endPos="131.96" friendlyPos="true" lines="60B 60A 97 09B 29 109 E05 33 34 35A 39 46 53B 61 64 70A 09BCT"/>
+    <busStop id="8829926852" name="9 Phạm Văn Đồng" lane="1240344627#3_0" startPos="46.94" endPos="61.94" friendlyPos="true" lines="60B 60A 27 109 13 56A 33 35A 46 53B 61 64"/>
+    <busStop id="8856191317" name="Công viên Nghĩa Đô" lane="956690100_0" startPos="42.74" endPos="57.74" friendlyPos="true" lines="12 97 39 71"/>
+    <busStop id="8856191317@12872025" name="Công viên Nghĩa Đô" lane="956690100_0" startPos="42.74" endPos="57.74" friendlyPos="true" lines="12 97 39 85 71"/>
+    <busStop id="8865361296" name="Qua ngõ 38 Trần Quý Kiên 30m" lane="37863217#8_0" startPos="27.96" endPos="42.96" friendlyPos="true" lines="97"/>
+    <busStop id="8865361297" name="171-173 Trần Đăng Ninh" lane="221159061#0_0" startPos="103.50" endPos="118.50" friendlyPos="true" lines="97 39"/>
+    <busStop id="8865361298" name="B5 Làng Quốc tế Thăng Long" lane="184919490#3_0" startPos="24.25" endPos="39.25" friendlyPos="true" lines="97 39"/>
+    <busStop id="8865361299" name="Trường Trung học cơ sở Nghĩa Tân - Đối diện 179 Tô Hiệu" lane="157338919#0_0" startPos="37.57" endPos="52.57" friendlyPos="true" lines="97 13 28">
+        <access lane="-136572164#3_0" pos="131.81" length="84.34" friendlyPos="1"/>
+        <access lane="-157338933#3_0" pos="99.82" length="62.17" friendlyPos="1"/>
+        <access lane="136572164#0_0" pos="0.00" length="79.76" friendlyPos="1"/>
+        <access lane="157338933#0_0" pos="1.23" length="57.37" friendlyPos="1"/>
+        <access lane="157339302#3_0" pos="69.13" length="117.96" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8865361300" name="Giữa nhà 181 Tô Hiệu (Đối diện Trung học cơ sở Nghĩa Tân)" lane="157338919#0_0" startPos="48.05" endPos="63.05" friendlyPos="true" lines="97 28">
+        <access lane="-136572164#3_0" pos="131.81" length="96.66" friendlyPos="1"/>
+        <access lane="-157338933#3_0" pos="101.05" length="49.52" friendlyPos="1"/>
+        <access lane="136572164#0_0" pos="0.00" length="91.86" friendlyPos="1"/>
+        <access lane="157338933#0_0" pos="0.00" length="45.07" friendlyPos="1"/>
+        <access lane="157339302#3_0" pos="69.13" length="99.81" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8865361303" name="Trước nhà 20 Trương Công Giai" lane="157394824#0_0" startPos="74.54" endPos="89.54" friendlyPos="true" lines="97">
+        <access lane="-37863217#1_0" pos="22.49" length="165.34" friendlyPos="1"/>
+        <access lane="-600597521#2_0" pos="91.81" length="70.16" friendlyPos="1"/>
+        <access lane="37863217#0_0" pos="0.00" length="165.87" friendlyPos="1"/>
+        <access lane="600597521#0_0" pos="0.00" length="73.20" friendlyPos="1"/>
+        <access lane="776703518#0_0" pos="0.00" length="134.44" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8865361304" name="Qua trường Trung học cơ sở Cầu Giấy 50m" lane="157394824#16_0" startPos="91.48" endPos="106.48" friendlyPos="true" lines="97">
+        <access lane="-156898469#2_0" pos="0.00" length="92.01" friendlyPos="1"/>
+        <access lane="-958138882_0" pos="80.42" length="96.90" friendlyPos="1"/>
+        <access lane="156898469#0_0" pos="141.84" length="87.23" friendlyPos="1"/>
+        <access lane="1573336020#0_0" pos="0.00" length="82.57" friendlyPos="1"/>
+        <access lane="687669333_0" pos="0.00" length="178.64" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8865361305" name="Chi cục Thi hành án quận Cầu Giấy" lane="1563958083#0_0" startPos="4.12" endPos="19.12" friendlyPos="true" lines="97">
+        <access lane="-1254507006#3_0" pos="83.96" length="92.96" friendlyPos="1"/>
+        <access lane="-1571237485_0" pos="0.00" length="50.05" friendlyPos="1"/>
+        <access lane="-399346724#1_0" pos="52.30" length="44.15" friendlyPos="1"/>
+        <access lane="1571253225_0" pos="0.00" length="48.91" friendlyPos="1"/>
+        <access lane="601900559#0_0" pos="222.13" length="46.03" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8865361306" name="Qua ngõ 86 Duy Tân 30m" lane="1563954634#1_0" startPos="19.91" endPos="34.91" friendlyPos="true" lines="97">
+        <access lane="-570591930#2_0" pos="0.00" length="55.27" friendlyPos="1"/>
+        <access lane="-570591931#4_0" pos="184.74" length="144.03" friendlyPos="1"/>
+        <access lane="-704890519#5_0" pos="109.34" length="62.19" friendlyPos="1"/>
+        <access lane="1571228533_0" pos="0.00" length="58.01" friendlyPos="1"/>
+        <access lane="570591930#0_0" pos="162.49" length="50.48" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8895529060" name="70 Trần Thái Tông" lane="157394825#0_0" startPos="45.40" endPos="60.40" friendlyPos="true" lines="51"/>
+    <busStop id="8895529061" name="79 Trần Thái Tông" lane="157394825#8_0" startPos="40.81" endPos="55.81" friendlyPos="true" lines="51"/>
+    <busStop id="8895529062" name="Qua ngã tư Duy Tân - Trần Thái Tông 200m" lane="1573506782#1_0" startPos="36.21" endPos="51.21" friendlyPos="true" lines="51 61"/>
+    <busStop id="8895739838" name="Đối diện 89 Trần Thái Tông" lane="1573510759_0" startPos="93.88" endPos="108.88" friendlyPos="true" lines="51"/>
+    <busStop id="8895739839" name="Đối diện 64 Trần Thái Tông" lane="1131469493#4_0" startPos="101.80" endPos="116.80" friendlyPos="true" lines="51"/>
+    <busStop id="8898755901" name="Tòa nhà Bắc Hà" lane="965521318#0_0" startPos="7.99" endPos="22.99" friendlyPos="true" lines="60B 27 109 56A 33 35A 46 53B 61 64"/>
+    <busStop id="8900644425" name="126 Phạm Văn Đồng" lane="721496143#0_0" startPos="141.50" endPos="156.50" friendlyPos="true" lines="60B 27 109 56A 33 35A 46 53B 61 64"/>
+    <busStop id="8934749280" name="Câu lạc bộ rèn luyện sức khỏe Công đoàn Bộ ngoại Giao - Đối diện 77 Trần Quốc Hoàn" lane="810684489#2_0" startPos="17.28" endPos="32.28" friendlyPos="true" lines="13">
+        <access lane="-1120555120#9_0" pos="147.38" length="152.32" friendlyPos="1"/>
+        <access lane="-1292780148#4_0" pos="0.00" length="101.16" friendlyPos="1"/>
+        <access lane="-776692700#9_0" pos="0.00" length="51.44" friendlyPos="1"/>
+        <access lane="1292780148#3_0" pos="38.44" length="100.61" friendlyPos="1"/>
+        <access lane="776692700#0_0" pos="122.72" length="55.75" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8934749282" name="Trường Trung cấp Tư thục Kinh tế Công nghệ Nguyễn Bình Khiêm - Số 6 Trần Quốc Hoàn" lane="1292780147#6_0" startPos="49.22" endPos="64.22" friendlyPos="true" lines="13">
+        <access lane="-157339311#12_0" pos="0.00" length="33.62" friendlyPos="1"/>
+        <access lane="-162640320#3_0" pos="81.79" length="61.81" friendlyPos="1"/>
+        <access lane="1119291005#0_0" pos="1.39" length="117.88" friendlyPos="1"/>
+        <access lane="157339311#0_0" pos="206.60" length="30.36" friendlyPos="1"/>
+        <access lane="162640320#0_0" pos="47.05" length="66.61" friendlyPos="1"/>
+    </busStop>
+    <busStop id="8950695178" name="Đối diện 369 Nguyễn Khang" lane="163053434#0_0" startPos="6.99" endPos="21.99" friendlyPos="true" lines="105"/>
+    <busStop id="9342635877" name="Qua UBND phường Mỹ Đình 1" lane="600552173#1_0" startPos="27.85" endPos="42.85" friendlyPos="true" lines="84"/>
+</additional>
