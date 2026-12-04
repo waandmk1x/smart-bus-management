@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 02, 2026 at 07:30 AM
+-- Generation Time: Dec 04, 2026 at 08:59 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `smart_bus_db`
 --
+CREATE DATABASE IF NOT EXISTS `smart_bus_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `smart_bus_db`;
 
 -- --------------------------------------------------------
 
@@ -65,7 +67,7 @@ CREATE TABLE `bus` (
 --
 
 CREATE TABLE `bus_live_location` (
-  `gps_id` bigint(20) NOT NULL,
+  `gps_id` bigint(20) UNSIGNED NOT NULL,
   `bus_id` int(11) DEFAULT NULL,
   `trip_id` int(11) DEFAULT NULL,
   `recorded_at` datetime DEFAULT NULL,
@@ -101,7 +103,7 @@ CREATE TABLE `driver` (
   `phone_number` varchar(15) DEFAULT NULL,
   `driving_license_number` varchar(30) DEFAULT NULL,
   `driving_license_expiry_date` date DEFAULT NULL,
-  `status` varchar(20) DEFAULT NULL
+  `status` enum('active','inactive') NOT NULL DEFAULT 'active'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -111,12 +113,12 @@ CREATE TABLE `driver` (
 --
 
 CREATE TABLE `gps_record` (
-  `gps_id` bigint(20) NOT NULL,
-  `bus_id` int(11) DEFAULT NULL,
+  `gps_id` bigint(20) UNSIGNED NOT NULL,
+  `bus_id` int(11) NOT NULL,
   `trip_id` int(11) DEFAULT NULL,
-  `recorded_at` datetime DEFAULT NULL,
-  `latitude` decimal(9,6) DEFAULT NULL,
-  `longitude` decimal(9,6) DEFAULT NULL,
+  `recorded_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `latitude` decimal(9,6) NOT NULL,
+  `longitude` decimal(9,6) NOT NULL,
   `speed_kmh` decimal(5,1) DEFAULT NULL,
   `heading` smallint(6) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -167,7 +169,7 @@ CREATE TABLE `passenger` (
   `phone_number` varchar(15) DEFAULT NULL,
   `email_address` varchar(100) DEFAULT NULL,
   `passenger_type` varchar(30) DEFAULT NULL,
-  `created_at` datetime DEFAULT NULL
+  `created_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -226,7 +228,7 @@ CREATE TABLE `route` (
   `starting_point` varchar(150) DEFAULT NULL,
   `ending_point` varchar(150) DEFAULT NULL,
   `distance_km` decimal(8,2) DEFAULT NULL,
-  `status` varchar(20) DEFAULT NULL
+  `status` enum('active','inactive') NOT NULL DEFAULT 'active'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -237,7 +239,7 @@ CREATE TABLE `route` (
 
 CREATE TABLE `route_stop` (
   `route_id` int(11) NOT NULL,
-  `direction` varchar(20) NOT NULL,
+  `direction` enum('outbound','inbound') NOT NULL DEFAULT 'outbound',
   `stop_id` int(11) NOT NULL,
   `stop_order` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -400,8 +402,8 @@ ALTER TABLE `driver`
 -- Indexes for table `gps_record`
 --
 ALTER TABLE `gps_record`
-  ADD PRIMARY KEY (`gps_id`),
-  ADD KEY `bus_id` (`bus_id`),
+  ADD PRIMARY KEY (`bus_id`,`recorded_at`),
+  ADD UNIQUE KEY `gps_id` (`gps_id`),
   ADD KEY `trip_id` (`trip_id`);
 
 --
@@ -507,9 +509,101 @@ ALTER TABLE `trip`
   ADD PRIMARY KEY (`trip_id`),
   ADD KEY `route_id` (`route_id`),
   ADD KEY `bus_id` (`bus_id`),
-  ADD KEY `driver_id` (`driver_id`),
-  ADD KEY `running_bus_id` (`running_bus_id`),
-  ADD KEY `running_driver_id` (`running_driver_id`);
+  ADD KEY `driver_id` (`driver_id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `app_user`
+--
+ALTER TABLE `app_user`
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `bus`
+--
+ALTER TABLE `bus`
+  MODIFY `bus_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `bus_stop`
+--
+ALTER TABLE `bus_stop`
+  MODIFY `stop_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `driver`
+--
+ALTER TABLE `driver`
+  MODIFY `driver_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `gps_record`
+--
+ALTER TABLE `gps_record`
+  MODIFY `gps_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `maintenance_log`
+--
+ALTER TABLE `maintenance_log`
+  MODIFY `log_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `operational_incident`
+--
+ALTER TABLE `operational_incident`
+  MODIFY `incident_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `passenger`
+--
+ALTER TABLE `passenger`
+  MODIFY `passenger_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `review`
+--
+ALTER TABLE `review`
+  MODIFY `review_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `road_segment`
+--
+ALTER TABLE `road_segment`
+  MODIFY `segment_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `route`
+--
+ALTER TABLE `route`
+  MODIFY `route_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `schedule`
+--
+ALTER TABLE `schedule`
+  MODIFY `schedule_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `ticket`
+--
+ALTER TABLE `ticket`
+  MODIFY `ticket_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `ticket_scan_record`
+--
+ALTER TABLE `ticket_scan_record`
+  MODIFY `scan_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `trip`
+--
+ALTER TABLE `trip`
+  MODIFY `trip_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Constraints for dumped tables
@@ -607,9 +701,7 @@ ALTER TABLE `traffic_segment_stats`
 ALTER TABLE `trip`
   ADD CONSTRAINT `trip_ibfk_1` FOREIGN KEY (`route_id`) REFERENCES `route` (`route_id`),
   ADD CONSTRAINT `trip_ibfk_2` FOREIGN KEY (`bus_id`) REFERENCES `bus` (`bus_id`),
-  ADD CONSTRAINT `trip_ibfk_3` FOREIGN KEY (`driver_id`) REFERENCES `driver` (`driver_id`),
-  ADD CONSTRAINT `trip_ibfk_4` FOREIGN KEY (`running_bus_id`) REFERENCES `bus` (`bus_id`),
-  ADD CONSTRAINT `trip_ibfk_5` FOREIGN KEY (`running_driver_id`) REFERENCES `driver` (`driver_id`);
+  ADD CONSTRAINT `trip_ibfk_3` FOREIGN KEY (`driver_id`) REFERENCES `driver` (`driver_id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
