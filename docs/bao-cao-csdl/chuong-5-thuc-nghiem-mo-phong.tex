@@ -1,0 +1,72 @@
+\section{Thực nghiệm mô phỏng thời gian thực}\label{sec:thucnghiem}
+Kiểm thử ở các mục trên chạy trên dữ liệu tĩnh. Để biết cơ sở dữ liệu có chịu được dòng dữ liệu liên tục như khi vận hành thật hay không,
+nhóm chạy toàn bộ hệ thống ở Mục~\ref{sec:realtime} (SUMO, Kafka, Spark, MariaDB, dashboard) nhiều lần, mỗi lần từ 30 phút trở lên, và đo bằng một kịch bản cố định.
+
+\subsection{Kịch bản mô phỏng}
+\begin{itemize}
+  \item \textbf{Khu vực:} hành lang Cầu Giấy -- Xuân Thủy và các trục cắt ngang (Phạm Văn Đồng, Hồ Tùng Mậu, Phạm Hùng, Nguyễn Phong Sắc, Trần Đăng Ninh, Nguyễn Văn Huyên).
+        Mạng đường cắt từ OpenStreetMap được 1\,262 cạnh (thành 1\,262 dòng \tb{SEGMENT}, gom thành 172 dòng \tb{ROAD}).
+  \item \textbf{Nhu cầu giao thông:} 16 luồng xe vào/ra theo từng trục. Mỗi luồng có một lưu lượng tham chiếu lấy từ tài liệu
+        (Xuân Thủy chiều vào khoảng 14\,000 xe/giờ theo số đếm giờ cao điểm sáng năm 2014; các trục khác là ước lượng 50--70\% mức này),
+        nhân với hệ số hiệu chỉnh $k$ (Mục~\ref{sec:khokhan}). Cơ cấu xe tư nhân: xe máy 85\%, ô tô 12\%, xe tải 1,2\%, loại khác 1,1\%.
+  \item \textbf{Ba hồ sơ giờ:} cao điểm sáng (\tb{peak-am}), cao điểm chiều (\tb{peak-pm}) và thấp điểm (\tb{offpeak}, nhu cầu nhân 0,6).
+        Mọi số liệu nghiệm thu dưới đây chạy hồ sơ cao điểm sáng, là trường hợp nặng nhất.
+  \item \textbf{Xe buýt:} 48 tuyến có trong OpenStreetMap (105 trạm, 403 dòng \tb{ROUTE_STOP}), 250 xe và 250 tài xế; giãn cách 10 phút giờ cao điểm, 15 phút thấp điểm.
+        Chuyến được lập trước giờ xuất bến 30 phút (\tb{active}), xe về bến cuối 30 giây thì chuyển \tb{completed}.
+  \item \textbf{Hành khách và vé:} 200 hành khách, 10\,560 vé (vé lượt, vé tháng liên tuyến và theo tuyến, cùng vé hết hạn, hết lượt để sinh lượt bị từ chối).
+        Khách lên tại mỗi trạm theo phân phối Poisson (trung bình 3 khách/trạm giờ cao điểm sáng); ở mỗi trạm khoảng 25\% khách trên xe xuống, trạm cuối xuống hết;
+        3\% khách quên quẹt khi xuống.
+  \item \textbf{Nhịp dữ liệu:} mỗi phương tiện một bản tin vị trí mỗi giây (khoảng 2\,300 tin/giây), mỗi xe buýt một gói GPS mỗi 5 giây, mỗi lượt quẹt vé một tin.
+        Thời gian trong tin là giờ thật của máy, nên mô phỏng luôn chạy đúng tốc độ thực (1 giây mô phỏng = 1 giây thật).
+\end{itemize}
+
+\subsection{Quy trình chạy và đo}
+\begin{enumerate}[nosep]
+  \item Xóa sạch và dựng lại toàn bộ (\tb{docker compose down -v}, rồi \tb{up -d --build}); cơ sở dữ liệu nạp \tb{schema.sql}, simulator tự nạp danh mục, xe, tài xế, vé.
+  \item Chạy làm nóng 900 giây mô phỏng (khoảng 35 giây thật, SUMO chạy nhanh không phát tin) để mạng đường có xe trước khi phát dữ liệu.
+  \item Để hệ thống chạy liên tục tối thiểu 30 phút.
+  \item Chạy \tb{realtime/tools/verify-acceptance.py}: lấy mẫu \tb{TRAFFIC_STATUS}, \tb{BUS_STATE} nhiều lần để đo độ trễ, đọc lại Kafka để đếm tin,
+        đọc nhật ký Spark để lấy thời gian từng lô, gọi dashboard liên tiếp để đo thời gian phản hồi, và chạy các câu truy vấn kiểm tra toàn vẹn.
+  \item Đếm số dòng 20 bảng, thống kê lượt quẹt theo loại và kết quả, đo RAM từng container (\tb{docker stats}).
+\end{enumerate}
+\begin{table}[H]\centering\small
+\caption{Tiêu chí nghiệm thu của thực nghiệm}\label{tab:tieuchi}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.6cm}X@{}}
+\toprule \textbf{Tiêu chí} & \textbf{Ngưỡng đạt}\\ \midrule
+Tốc độ giờ cao điểm trên Xuân Thủy và Cầu Giấy & 6--16 km/h (từ mức 6--8 km/h ước tính cho Xuân Thủy đến tốc độ trung bình nội đô giờ cao điểm khoảng 15,5 km/h)\\
+Lưu lượng đoạn bận nhất Xuân Thủy & 14\,000 xe/giờ $\pm$25\% (số đếm 2014)\\
+Tỷ lệ xe máy & 85\% $\pm$3\%\\
+Độ trễ giao thông (\tb{NOW() - MAX(measured_at)}) & p50 $\leq$ 3 s, p95 $\leq$ 5 s\\
+Độ trễ GPS (\tb{NOW() - BUS_STATE.updated_at}) & p50 $\leq$ 6 s, p95 $\leq$ 10 s (đã gồm chu kỳ phát 5 s)\\
+Thông lượng Kafka & $\geq$ 0,95 $\times$ số xe đang chạy (tin/giây)\\
+Thời gian một lô Spark & p95 $<$ 2\,000 ms (bằng chu kỳ kích hoạt 2 s)\\
+Dashboard & dữ liệu đổi trong 4 s, phản hồi $<$ 100 ms\\
+Ràng buộc toàn vẹn (6 truy vấn) & 0 vi phạm\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Các lần chạy nghiệm thu}
+Hệ thống được nghiệm thu ba lần: hai lần đầu trên máy tính xách tay của nhóm (16 GB RAM, Docker chạy trong máy ảo), lần cuối trên máy chủ riêng
+(Proxmox LXC, 4 nhân, 6 GB RAM) sau khi cơ sở dữ liệu hoàn thiện. Bảng~\ref{tab:cacnghiemthu} tóm tắt các chỉ số chính.
+\begin{table}[H]\centering\small
+\caption{Kết quả ba lần nghiệm thu (hồ sơ cao điểm sáng)}\label{tab:cacnghiemthu}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X rrr@{}}
+\toprule \textbf{Chỉ số} & \textbf{Lần 1} & \textbf{Lần 2} & \textbf{Lần 3}\\ \midrule
+Máy chạy & laptop & laptop & máy chủ LXC\\
+Thời gian chạy & 30 phút & 35 phút & 33 phút\\
+Tốc độ Xuân Thủy + Cầu Giấy (km/h) & 6,4 & 6,4 & 2,3\\
+Lưu lượng đoạn bận nhất Xuân Thủy (xe/giờ) & khoảng 1\,100 & 3\,329 & 485\\
+Tỷ lệ xe máy & 81,9\% & 80,9\% & 80,9\%\\
+Độ trễ giao thông p50 / p95 (s) & 4 / 4 & 2 / 3 & 2 / 2\\
+Độ trễ GPS p95 (s) & 3 & 6 & 5\\
+Thời gian lô Spark p95 (s) & 0,65--1,13 & 0,75--1,2 & 0,52--0,71\\
+Dashboard (ms) & $<$ 25 & 19 & 26\\
+RAM cả hệ thống & 1,65 GB & 1,5 GB & 1,6 GB\\
+Vi phạm toàn vẹn & 0 & 0 & 0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Qua ba lần, các chỉ số của cơ sở dữ liệu và đường ống dữ liệu (độ trễ, thời gian lô, toàn vẹn) luôn đạt và ổn định dần.
+Ngược lại, tốc độ và lưu lượng giao thông dao động mạnh giữa các lần dù cùng kịch bản: đây là dấu hiệu mạng mô phỏng chạy sát ngưỡng bão hòa,
+được phân tích ở Mục~\ref{sec:khokhan}. Chi tiết lần chạy cuối ở mục tiếp theo.

@@ -1,0 +1,99 @@
+\section{Hàm, thủ tục lưu trữ và trigger}\label{sec:routine}
+Nghiệp vụ cốt lõi nằm ngay trong cơ sở dữ liệu để mọi nơi gọi (Spark, ứng dụng web, tay) đều đi qua cùng một logic và cùng một cơ chế khóa.
+Bảng~\ref{tab:routine} liệt kê 2 hàm, 4 thủ tục và 1 trigger; mã nguồn ở Phần 3 và Phần 4 của \tb{schema.sql}.
+\begin{table}[H]\centering\small
+\caption{Hàm, thủ tục lưu trữ và trigger}\label{tab:routine}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule \textbf{Tên} & \textbf{Việc làm} & \textbf{Bảng tác động}\\ \midrule
+\tb{fn_calc_final_ticket_price} (hàm) & Tính giá vé sau giảm: làm tròn (giá gốc $\times$ (1 $-$ tỷ lệ giảm)); tỷ lệ NULL coi là 0. & Không đọc bảng (tính thuần).\\
+\tb{fn_get_crowd_level} (hàm) & Đổi số khách trên xe thành nhãn mức đông theo tỷ số số khách trên tổng sức chứa (ngồi cộng đứng): dưới 0,4 \tb{low}; dưới 0,75 \tb{medium}; đến 1,0 \tb{high}; trên 1,0 \tb{full}; thiếu sức chứa thì \tb{unknown}. & Đọc \tb{BUS}.\\
+\tb{sp_ingest_gps_signal} & Nhận một tín hiệu GPS: ghi vào lịch sử, rồi cập nhật trạng thái tức thời của xe. & Ghi \tb{GPS_LOG}, \tb{BUS_STATE}.\\
+\tb{sp_validate_and_scan_ticket} & Soát vé khi khách quẹt lên (\tb{tap_in}) hoặc quẹt xuống (\tb{tap_out}) trong một giao dịch: kiểm tra vé, đối chiếu tuyến, tính cước chặng, cộng/trừ số khách, ghi lịch sử; trả kết quả và cước qua tham số \tb{OUT}. & Đọc \tb{TRIP}, \tb{ROUTE_STOP}; đọc/ghi \tb{TICKET}, \tb{TICKET_SCAN}, \tb{BUS_STATE}.\\
+\tb{sp_close_unclosed_tap_ins} & Chốt các vé còn \tb{in_transit} của một chuyến vừa kết thúc: sinh lượt \tb{tap_out} cưỡng bức tại trạm cuối, mở khóa vé, đưa số khách về 0. & Đọc \tb{TRIP}, \tb{ROUTE_STOP}; ghi \tb{TICKET_SCAN}, \tb{TICKET}, \tb{BUS_STATE}.\\
+\tb{sp_generate_crowd_predictions} & Dự báo số khách trên xe sau từng trạm cho mọi chuyến của một ngày, học từ lịch sử quẹt vé. & Xóa/ghi \tb{CROWD_FORECAST}; đọc \tb{TRIP}, \tb{ROUTE_STOP}, \tb{TICKET_SCAN}.\\
+\tb{trg_trip_completed_reset_bus} (trigger) & \tb{AFTER UPDATE} trên \tb{TRIP}: khi \tb{status} chuyển sang \tb{completed} thì gọi \tb{sp_close_unclosed_tap_ins}. & Như thủ tục được gọi.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Thủ tục nhận tín hiệu GPS}
+\tb{sp_ingest_gps_signal} nhận xe, chuyến, đoạn đường, trạm kế tiếp, toạ độ, tốc độ, hướng, ETA và thời điểm đo. Hai bước:
+(1) \tb{INSERT} vào \tb{GPS_LOG}; nếu cặp (xe, thời điểm) đã có thì bỏ qua nhờ \tb{ON DUPLICATE KEY};
+(2) \tb{UPSERT} vào \tb{BUS_STATE}, trong đó từng cột chỉ được ghi đè khi \tb{p_recorded_at} $\geq$ \tb{updated_at} hiện có.
+Nhờ vậy gói tin đến muộn hoặc đến lại (mạng chập chờn, gửi bù) vẫn nằm đủ trong lịch sử nhưng không kéo vị trí hiện tại lùi về quá khứ.
+
+\subsection{Thủ tục soát vé lên/xuống}\label{sec:spscan}
+Chữ ký: \tb{sp_validate_and_scan_ticket(p_ticket_code, p_bus_id, p_trip_id, p_stop_id, p_scan_type, p_scanned_at, OUT p_scan_result, OUT p_fare)}.
+\tb{p_scan_type} khác \tb{tap_in}/\tb{tap_out} bị từ chối ngay bằng \tb{SIGNAL SQLSTATE '45000'}. Phần còn lại chạy trong \textbf{một giao dịch}:
+\begin{enumerate}[nosep]
+  \item Khóa dòng vé bằng \tb{SELECT ... FOR UPDATE}: hai đầu đọc quẹt cùng một vé phải xếp hàng, không cùng đọc trạng thái cũ.
+  \item Nếu đã có lượt quẹt giống hệt (cùng mã, xe, loại quẹt, thời điểm): trả lại kết quả cũ, không ghi thêm, không cộng/trừ khách lần hai.
+  \item Tra \tb{TRIP} theo \tb{p_trip_id} lấy \tb{v_actual_route_id} (tuyến thực tế của chuyến) và trạng thái chuyến. Không có vé theo mã: \tb{INVALID_CODE}.
+  \item \textbf{tap\_in}: chuyến phải tồn tại và còn \tb{active}; vé phải \tb{active}, trong hạn, còn lượt, và \tb{TICKET.route_id IS NULL OR TICKET.route_id = v_actual_route_id}.
+        Đạt: \tb{VALID}, \tb{rides_used} + 1, vé chuyển \tb{in_transit}, \tb{BUS_STATE.passenger_count} + 1.
+  \item \textbf{tap\_out}: vé phải \tb{in_transit} và lượt \tb{tap_in} hợp lệ gần nhất của vé phải có \tb{trip_id = p_trip_id}.
+        Đạt: \tb{VALID}, tính cước chặng (dưới đây), vé về \tb{active} (hoặc \tb{inactive} nếu đã hết lượt hoặc hết hạn), \tb{passenger_count = GREATEST(0, passenger_count - 1)}.
+  \item Ghi một dòng vào \tb{TICKET_SCAN} (trừ lượt gửi lại). Chuyến không tồn tại thì dòng lịch sử ghi \tb{trip_id} NULL để không vướng khóa ngoại.
+\end{enumerate}
+
+\begin{table}[H]\centering\small
+\caption{Kết quả của thủ tục soát vé}\label{tab:mascan}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{1.8cm}X@{}}
+\toprule \textbf{Kết quả} & \textbf{Loại quẹt} & \textbf{Ý nghĩa}\\ \midrule
+\tb{VALID} & cả hai & Hợp lệ, đã cập nhật vé và số khách.\\
+\tb{INVALID_CODE} & cả hai & Không có vé với mã này.\\
+\tb{TRIP_NOT_FOUND} & \tb{tap_in} & Chuyến không tồn tại.\\
+\tb{TRIP_CLOSED} & \tb{tap_in} & Chuyến đã \tb{completed} hoặc bị hủy: nhận lên xe thì vé sẽ kẹt \tb{in_transit} vì trigger chốt vé đã chạy.\\
+\tb{ALREADY_IN_TRANSIT} & \tb{tap_in} & Vé đang ở trên một xe khác (chưa quẹt xuống).\\
+\tb{TICKET_INACTIVE} & \tb{tap_in} & Vé bị khóa.\\
+\tb{EXPIRED} & \tb{tap_in} & Ngoài khoảng \tb{valid_from}--\tb{valid_to}.\\
+\tb{NO_RIDES_LEFT} & \tb{tap_in} & Đã dùng hết \tb{max_rides}.\\
+\tb{WRONG_ROUTE} & \tb{tap_in} & Vé theo tuyến nhưng \tb{TICKET.route_id} khác tuyến của chuyến.\\
+\tb{NOT_IN_TRANSIT} & \tb{tap_out} & Vé không ở trạng thái đang đi (chưa quẹt lên).\\
+\tb{TRIP_MISMATCH} & \tb{tap_out} & Quẹt xuống trên chuyến khác chuyến đã quẹt lên.\\
+\tb{AUTO_CLOSED} & \tb{tap_out} & Lượt xuống do hệ thống sinh khi chuyến kết thúc (không do đầu đọc gửi).\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Cước chặng} (\tb{p_fare}, đồng) chỉ tính cho lượt \tb{tap_out} \tb{VALID} của vé có giới hạn lượt:
+\[ \mbox{cước} = \min\Big(G,\ \Big\lceil \frac{G \times \mbox{số chặng đã đi}}{\mbox{tổng số chặng của chiều tuyến} \times 1000} \Big\rceil \times 1000\Big), \]
+trong đó $G$ = \tb{fn_calc_final_ticket_price}(giá gốc, tỷ lệ giảm) là giá vé sau giảm.
+Số chặng lấy từ \tb{ROUTE_STOP.stop_order} của trạm \tb{tap_in} và trạm \tb{p_stop_id} trên cùng một chiều tuyến. Không xác định được chặng thì thu đủ $G$.
+Vé không giới hạn lượt (vé tháng) đã trả trước nên cước bằng 0.
+
+\subsection{Thủ tục chốt vé quên quẹt xuống và trigger}
+Khách có thể quên quẹt xuống. Nếu không xử lý, vé kẹt ở \tb{in_transit} (lần sau quẹt lên bị \tb{ALREADY_IN_TRANSIT}) và số khách trên xe không về 0.
+Trigger \tb{trg_trip_completed_reset_bus} (\tb{AFTER UPDATE ON TRIP}) chạy khi \tb{NEW.status = 'completed'} và \tb{OLD.status <> 'completed'}, gọi \tb{sp_close_unclosed_tap_ins(NEW.trip_id)}:
+\begin{enumerate}[nosep]
+  \item Đọc xe, tuyến và giờ đến thực tế của chuyến (thiếu thì lấy \tb{NOW()}).
+  \item Bảng \tb{TRIP} không lưu chiều chạy, nên chiều được suy ra từ chiều chứa nhiều trạm \tb{tap_in} nhất của chuyến; trạm cuối là trạm có \tb{stop_order} lớn nhất của chiều đó.
+  \item Với mọi vé \tb{in_transit} có lượt \tb{tap_in} hợp lệ \textit{gần nhất} thuộc chuyến này: ghi một lượt \tb{tap_out} kết quả \tb{AUTO_CLOSED} tại trạm cuối.
+  \item Mở khóa các vé đó (\tb{active}, hoặc \tb{inactive} nếu hết lượt/hết hạn).
+  \item \tb{BUS_STATE.passenger_count = 0} nếu xe chưa nhận chuyến khác (để không xóa số khách của chuyến kế tiếp).
+\end{enumerate}
+Thủ tục không mở giao dịch riêng (không có \tb{START TRANSACTION}/\tb{COMMIT}) vì được gọi từ trigger, nên chạy trong giao dịch của câu \tb{UPDATE TRIP}: cập nhật chuyến lỗi thì việc chốt vé cũng hoàn tác.
+Chuyến bị hủy (\tb{inactive}) không kích hoạt việc chốt.
+
+\subsection{Thủ tục dự báo độ đông}
+\tb{sp_generate_crowd_predictions(ngày)} xóa dự báo cũ của ngày đó rồi ghi lại cho mọi cặp (chuyến, trạm) trong ngày. Dự báo của một trạm là \textbf{trung bình số khách đang ở trên xe sau trạm đó}
+trong 30 ngày gần nhất, theo tuyến, trạm và giờ khởi hành. Nguồn là \tb{TICKET_SCAN} (kết quả \tb{VALID} và \tb{AUTO_CLOSED}); số khách sau mỗi trạm tính bằng hàm cửa sổ cộng dồn
+\tb{SUM(CASE WHEN scan_type = 'tap_in' THEN 1 ELSE -1 END) OVER (PARTITION BY trip_id ORDER BY scanned_at)} chạy trên các lượt quẹt đã gộp theo (chuyến, trạm), chặn dưới bằng 0.
+
+\section{Ràng buộc toàn vẹn và chỉ mục}
+\begin{table}[H]\centering\small
+\caption{Ràng buộc toàn vẹn của 20 bảng}\label{tab:rangbuoc}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{1.6cm}X@{}}
+\toprule \textbf{Loại} & \textbf{Số lượng} & \textbf{Ví dụ và tác dụng}\\ \midrule
+Khóa chính (PK) & 20 & Mỗi bảng một PK; \tb{ROUTE_STOP} dùng PK ghép ba cột; \tb{BUS_STATE}, \tb{TRAFFIC_STATUS} dùng PK là khóa ngoại để đảm bảo 1 dòng cho mỗi xe, mỗi đoạn.\\
+Khóa ngoại (FK) & 32 & Mọi tham chiếu đều được kiểm tra; không xóa được bản ghi cha khi còn bản ghi con (Bảng~\ref{tab:fk}).\\
+\tb{UNIQUE} & 9 & \tb{username}, \tb{license_number}, \tb{license_plate}, \tb{ticket_code}, \tb{PASSENGER.user_id}; \tb{external_ref} của \tb{SEGMENT} và \tb{STOP}; (\tb{bus_id}, \tb{recorded_at}) của \tb{GPS_LOG}; (\tb{ticket_id}, \tb{trip_id}, \tb{scan_type}, \tb{scanned_at}) của \tb{TICKET_SCAN}.\\
+\tb{CHECK} & 30 & Toạ độ trong miền địa lý, tốc độ và số lượng không âm, \tb{rating} từ 1 đến 5, giờ đến không sớm hơn giờ đi, \tb{rides_used} $\leq$ \tb{max_rides}\ldots\\
+\tb{ENUM} & --- & Vai trò, trạng thái (kể cả \tb{TRIP.completed}, \tb{TICKET.in_transit}), loại quẹt \tb{tap_in}/\tb{tap_out}, chiều tuyến, mức ùn tắc, tình trạng tín hiệu: chỉ nhận giá trị trong danh sách.\\
+Trigger & 1 & \tb{trg_trip_completed_reset_bus}: không để vé kẹt \tb{in_transit} khi chuyến kết thúc.\\
+Chỉ mục bổ sung & 2 & \tb{idx_scan_code_time}, \tb{idx_scan_time} (\tb{TICKET_SCAN}); ngoài ra mỗi \tb{UNIQUE} và \tb{FK} tự có chỉ mục.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Hai ràng buộc \tb{UNIQUE} trên \tb{GPS_LOG} và \tb{TICKET_SCAN} cùng việc tra lượt gửi lại trong các thủ tục tạo nên khả năng \textbf{chịu được gửi lại dữ liệu}:
+luồng Kafka và Spark giao tin ``ít nhất một lần'', nên một gói tin có thể đến hai lần mà cơ sở dữ liệu vẫn đúng (không cộng khách hai lần, không trừ hai lượt vé).

@@ -1,0 +1,122 @@
+% Từ điển dữ liệu phân hệ 4--6, khớp database/schema.sql.
+
+\section{Phân hệ 4: Bán vé và Kiểm soát Soát vé}
+
+\subsection{Bảng \tb{TICKET} --- Vé xe buýt điện tử}
+\begin{tudien}
+\cotbang{ticket\_\allowbreak{}id}{INT}{PK,\allowbreak{} AUTO\_\allowbreak{}INCREMENT}{Mã định danh vé.}
+\cotbang{ticket\_\allowbreak{}code}{VARCHAR(32)}{NOT NULL,\allowbreak{} UNIQUE}{Chuỗi mã QR duy nhất của vé.}
+\cotbang{passenger\_\allowbreak{}id}{INT}{FK $\rightarrow$ PASSENGER(passenger\_\allowbreak{}id),\allowbreak{} NULL}{Hành khách sở hữu vé.}
+\cotbang{ticket\_\allowbreak{}type}{VARCHAR(20)}{NOT NULL}{Loại vé (vé lượt,\allowbreak{} vé ngày,\allowbreak{} vé tháng).}
+\cotbang{route\_\allowbreak{}id}{INT}{FK $\rightarrow$ ROUTE(route\_\allowbreak{}id),\allowbreak{} NULL}{Tuyến áp dụng. NULL: vé liên tuyến; khác NULL: vé theo tuyến, khi quẹt lên phải trùng TRIP.route\_\allowbreak{}id của chuyến.}
+\cotbang{seat\_\allowbreak{}number}{VARCHAR(5)}{NULL}{Số ghế (nếu có đặt chỗ).}
+\cotbang{original\_\allowbreak{}price}{INT}{NOT NULL,\allowbreak{} CHECK $\geq$ 0}{Giá vé niêm yết (VNĐ).}
+\cotbang{discount\_\allowbreak{}rate}{FLOAT}{DEFAULT 0,\allowbreak{} CHECK BETWEEN 0 AND 1}{Tỷ lệ miễn giảm (từ 0.0 đến 1.0).}
+\cotbang{valid\_\allowbreak{}from}{DATETIME}{NULL}{Thời điểm bắt đầu hiệu lực.}
+\cotbang{valid\_\allowbreak{}to}{DATETIME}{NULL,\allowbreak{} CHECK $\geq$ valid\_\allowbreak{}from}{Thời điểm hết hiệu lực.}
+\cotbang{max\_\allowbreak{}rides}{INT}{NULL}{Số lượt quẹt tối đa (NULL = không giới hạn).}
+\cotbang{rides\_\allowbreak{}used}{INT}{DEFAULT 0,\allowbreak{} CHECK $\geq$ 0 AND $\leq$ max\_\allowbreak{}rides}{Số lượt đã sử dụng.}
+\cotbang{status}{ENUM('active',\allowbreak{} 'inactive',\allowbreak{} 'in\_\allowbreak{}transit')}{NOT NULL,\allowbreak{} DEFAULT 'active'}{active = dùng được; in\_\allowbreak{}transit = khách đang trên xe (đã tap\_\allowbreak{}in, chưa tap\_\allowbreak{}out); inactive = khóa, hết lượt hoặc hết hạn.}
+\cotbang{payment\_\allowbreak{}method}{VARCHAR(30)}{NULL}{Phương thức thanh toán (QR,\allowbreak{} Ví điện tử,\allowbreak{} Thẻ...).}
+\cotbang{paid\_\allowbreak{}at}{DATETIME}{NULL}{Thời điểm thanh toán thành công.}
+\cotbang{created\_\allowbreak{}at}{DATETIME}{DEFAULT CURRENT\_\allowbreak{}TIMESTAMP}{Thời điểm khởi tạo vé.}
+\end{tudien}
+
+\subsection{Bảng \tb{TICKET_SCAN} --- Lịch sử quẹt vé lên/xuống trên xe}
+\begin{tudien}
+\cotbang{scan\_\allowbreak{}id}{INT}{PK,\allowbreak{} AUTO\_\allowbreak{}INCREMENT}{Mã lượt quẹt vé.}
+\cotbang{ticket\_\allowbreak{}id}{INT}{FK $\rightarrow$ TICKET(ticket\_\allowbreak{}id),\allowbreak{} NULL}{Mã vé hợp lệ (NULL nếu mã giả hoặc không tồn tại).}
+\cotbang{scanned\_\allowbreak{}code}{VARCHAR(32)}{NOT NULL}{Chuỗi mã QR máy quét đọc được.}
+\cotbang{bus\_\allowbreak{}id}{INT}{FK $\rightarrow$ BUS(bus\_\allowbreak{}id),\allowbreak{} NOT NULL}{Xe buýt thực hiện quẹt vé.}
+\cotbang{trip\_\allowbreak{}id}{INT}{FK $\rightarrow$ TRIP(trip\_\allowbreak{}id),\allowbreak{} NULL}{Chuyến thực tế tại thời điểm quẹt (NULL nếu chuyến không tồn tại); tap\_\allowbreak{}in đối chiếu TRIP.route\_\allowbreak{}id với TICKET.route\_\allowbreak{}id.}
+\cotbang{stop\_\allowbreak{}id}{INT}{FK $\rightarrow$ STOP(stop\_\allowbreak{}id),\allowbreak{} NOT NULL}{Trạm nơi khách quẹt lên hoặc xuống; dùng tính cước chặng và dự báo độ đông.}
+\cotbang{scan\_\allowbreak{}type}{ENUM('tap\_\allowbreak{}in',\allowbreak{} 'tap\_\allowbreak{}out')}{NOT NULL}{Loại quẹt: lên xe hoặc xuống xe.}
+\cotbang{scanned\_\allowbreak{}at}{DATETIME}{NOT NULL}{Thời điểm quẹt vé.}
+\cotbang{result}{VARCHAR(30)}{NOT NULL}{VALID,\allowbreak{} AUTO\_\allowbreak{}CLOSED (tap\_\allowbreak{}out do hệ thống sinh) hoặc mã từ chối (Bảng~\ref{tab:mascan}).}
+\end{tudien}
+\noindent{\small Ràng buộc thêm: \tb{UNIQUE uq_scan_ticket_trip_type_time (ticket_id, trip_id, scan_type, scanned_at)} chống gửi lặp; chỉ mục \tb{idx_scan_code_time (scanned_code, scanned_at)} và \tb{idx_scan_time (scanned_at)}.}\par\medskip
+
+\section{Phân hệ 5: Giám sát Thời gian thực và Dự đoán Độ đông}
+
+\subsection{Bảng \tb{GPS_LOG} --- Nhật ký tọa độ GPS lịch sử}
+\begin{tudien}
+\cotbang{gps\_\allowbreak{}id}{BIGINT}{PK,\allowbreak{} AUTO\_\allowbreak{}INCREMENT}{Mã bản ghi định vị.}
+\cotbang{bus\_\allowbreak{}id}{INT}{FK $\rightarrow$ BUS(bus\_\allowbreak{}id),\allowbreak{} NOT NULL}{Mã xe buýt phát tín hiệu.}
+\cotbang{trip\_\allowbreak{}id}{INT}{FK $\rightarrow$ TRIP(trip\_\allowbreak{}id),\allowbreak{} NULL}{Chuyến xe đang chạy (nếu có).}
+\cotbang{recorded\_\allowbreak{}at}{DATETIME}{NOT NULL}{Thời điểm thiết bị ghi nhận tọa độ (Event Time).}
+\cotbang{lat}{FLOAT}{NOT NULL,\allowbreak{} CHECK BETWEEN -90 AND 90}{Vĩ độ ghi nhận.}
+\cotbang{lng}{FLOAT}{NOT NULL,\allowbreak{} CHECK BETWEEN -180 AND 180}{Kinh độ ghi nhận.}
+\cotbang{speed\_\allowbreak{}kmh}{FLOAT}{NULL,\allowbreak{} CHECK $\geq$ 0}{Vận tốc tức thời (km/h).}
+\cotbang{heading}{INT}{NULL,\allowbreak{} CHECK BETWEEN 0 AND 360}{Góc hướng di chuyển (0–360 độ).}
+\end{tudien}
+\noindent{\small Ràng buộc thêm: \tb{UNIQUE uq_gps_bus_time (bus_id, recorded_at)}, chống ghi trùng khi gói tin được gửi lại.}\par\medskip
+
+\subsection{Bảng \tb{BUS_STATE} --- Trạng thái tức thời của xe buýt}
+\begin{tudien}
+\cotbang{bus\_\allowbreak{}id}{INT}{PK,\allowbreak{} FK $\rightarrow$ BUS(bus\_\allowbreak{}id),\allowbreak{} NOT NULL}{Mã xe buýt (Mỗi xe duy trì đúng 1 dòng duy nhất).}
+\cotbang{trip\_\allowbreak{}id}{INT}{FK $\rightarrow$ TRIP(trip\_\allowbreak{}id),\allowbreak{} NULL}{Chuyến xe đang vận hành.}
+\cotbang{segment\_\allowbreak{}id}{INT}{FK $\rightarrow$ SEGMENT(segment\_\allowbreak{}id),\allowbreak{} NULL}{Phân đoạn đường xe đang đi qua.}
+\cotbang{next\_\allowbreak{}stop\_\allowbreak{}id}{INT}{FK $\rightarrow$ STOP(stop\_\allowbreak{}id),\allowbreak{} NULL}{Điểm dừng kế tiếp sắp tới.}
+\cotbang{lat}{DECIMAL(10,7)}{NOT NULL,\allowbreak{} CHECK BETWEEN -90 AND 90}{Vĩ độ hiện tại.}
+\cotbang{lng}{DECIMAL(10,7)}{NOT NULL,\allowbreak{} CHECK BETWEEN -180 AND 180}{Kinh độ hiện tại.}
+\cotbang{speed\_\allowbreak{}kmh}{FLOAT}{NULL,\allowbreak{} CHECK $\geq$ 0}{Vận tốc hiện tại (km/h).}
+\cotbang{passenger\_\allowbreak{}count}{INT}{DEFAULT 0,\allowbreak{} CHECK $\geq$ 0}{Số khách hiện đang có trên xe: +1 mỗi tap\_\allowbreak{}in hợp lệ, $-1$ mỗi tap\_\allowbreak{}out hợp lệ, về 0 khi chuyến completed.}
+\cotbang{eta\_\allowbreak{}seconds}{INT}{NULL,\allowbreak{} CHECK $\geq$ 0}{Thời gian dự kiến tới trạm kế tiếp (giây).}
+\cotbang{signal\_\allowbreak{}status}{ENUM('online',\allowbreak{} 'estimated',\allowbreak{} 'offline')}{NOT NULL,\allowbreak{} DEFAULT 'online'}{Trạng thái tín hiệu GPS (trực tuyến,\allowbreak{} ước tính trong hầm,\allowbreak{} mất kết nối).}
+\cotbang{updated\_\allowbreak{}at}{DATETIME}{NOT NULL}{Mốc thời gian cập nhật mới nhất.}
+\end{tudien}
+
+\subsection{Bảng \tb{TRAFFIC_STATUS} --- Tình trạng giao thông theo đoạn đường}
+\begin{tudien}
+\cotbang{segment\_\allowbreak{}id}{INT}{PK,\allowbreak{} FK $\rightarrow$ SEGMENT(segment\_\allowbreak{}id),\allowbreak{} NOT NULL}{Mã phân đoạn đường.}
+\cotbang{avg\_\allowbreak{}speed}{FLOAT}{NOT NULL,\allowbreak{} CHECK $\geq$ 0}{Tốc độ trung bình qua đoạn (km/h).}
+\cotbang{congestion\_\allowbreak{}level}{ENUM('smooth',\allowbreak{} 'moderate',\allowbreak{} 'heavy',\allowbreak{} 'blocked')}{NOT NULL}{Mức độ ùn tắc giao thông.}
+\cotbang{active\_\allowbreak{}buses}{INT}{DEFAULT 0,\allowbreak{} CHECK $\geq$ 0}{Số xe buýt đang lưu thông trên đoạn.}
+\cotbang{measured\_\allowbreak{}at}{DATETIME}{NOT NULL}{Thời điểm tổng hợp cửa sổ trượt.}
+\cotbang{vehicle\_\allowbreak{}count}{INT}{NULL,\allowbreak{} CHECK $\geq$ 0}{Tổng số phương tiện (mọi loại) trên đoạn ở lần đo; dùng tính mật độ.}
+\end{tudien}
+
+\subsection{Bảng \tb{CROWD_FORECAST} --- Dự đoán độ đông chuyến xe}
+\begin{tudien}
+\cotbang{forecast\_\allowbreak{}id}{INT}{PK,\allowbreak{} AUTO\_\allowbreak{}INCREMENT}{Mã bản ghi dự đoán.}
+\cotbang{trip\_\allowbreak{}id}{INT}{FK $\rightarrow$ TRIP(trip\_\allowbreak{}id),\allowbreak{} NOT NULL}{Chuyến xe được dự báo.}
+\cotbang{stop\_\allowbreak{}id}{INT}{FK $\rightarrow$ STOP(stop\_\allowbreak{}id),\allowbreak{} NOT NULL}{Điểm dừng dự báo.}
+\cotbang{predicted\_\allowbreak{}count}{INT}{NOT NULL,\allowbreak{} CHECK $\geq$ 0}{Số lượng khách dự đoán (do Procedure tính).}
+\cotbang{predicted\_\allowbreak{}at}{DATETIME}{NOT NULL}{Thời điểm chạy thủ tục dự đoán.}
+\end{tudien}
+
+\section{Phân hệ 6: Phản hồi,\allowbreak{} Bảo dưỡng và Sự cố}
+
+\subsection{Bảng \tb{REVIEW} --- Đánh giá chất lượng chuyến đi}
+\begin{tudien}
+\cotbang{review\_\allowbreak{}id}{INT}{PK,\allowbreak{} AUTO\_\allowbreak{}INCREMENT}{Mã đánh giá.}
+\cotbang{user\_\allowbreak{}id}{INT}{FK $\rightarrow$ APP\_\allowbreak{}USER(user\_\allowbreak{}id),\allowbreak{} NOT NULL}{Tài khoản gửi đánh giá.}
+\cotbang{trip\_\allowbreak{}id}{INT}{FK $\rightarrow$ TRIP(trip\_\allowbreak{}id),\allowbreak{} NOT NULL}{Chuyến xe được đánh giá.}
+\cotbang{rating}{INT}{NOT NULL,\allowbreak{} CHECK BETWEEN 1 AND 5}{Điểm hài lòng (1 đến 5 sao).}
+\cotbang{comments}{TEXT}{NULL}{Nội dung nhận xét chi tiết.}
+\cotbang{submitted\_\allowbreak{}at}{DATETIME}{DEFAULT CURRENT\_\allowbreak{}TIMESTAMP}{Thời điểm gửi đánh giá.}
+\end{tudien}
+
+\subsection{Bảng \tb{MAINTENANCE} --- Nhật ký bảo dưỡng phương tiện}
+\begin{tudien}
+\cotbang{log\_\allowbreak{}id}{INT}{PK,\allowbreak{} AUTO\_\allowbreak{}INCREMENT}{Mã phiếu bảo dưỡng.}
+\cotbang{bus\_\allowbreak{}id}{INT}{FK $\rightarrow$ BUS(bus\_\allowbreak{}id),\allowbreak{} NOT NULL}{Xe buýt được bảo dưỡng.}
+\cotbang{inspect\_\allowbreak{}date}{DATE}{NOT NULL}{Ngày kiểm tra / sửa chữa.}
+\cotbang{issue}{TEXT}{NULL}{Mô tả tình trạng hư hỏng / hạng mục bảo dưỡng.}
+\cotbang{maint\_\allowbreak{}type}{VARCHAR(30)}{NOT NULL}{Loại bảo dưỡng (định kỳ,\allowbreak{} đột xuất).}
+\cotbang{status}{ENUM('active',\allowbreak{} 'inactive')}{NOT NULL,\allowbreak{} DEFAULT 'active'}{Trạng thái xử lý (active = đang thực hiện,\allowbreak{} inactive = đã hoàn tất).}
+\cotbang{cost}{INT}{NULL,\allowbreak{} CHECK $\geq$ 0}{Chi phí bảo dưỡng (VNĐ).}
+\end{tudien}
+
+\subsection{Bảng \tb{INCIDENT} --- Sự cố vận hành giao thông}
+\begin{tudien}
+\cotbang{incident\_\allowbreak{}id}{INT}{PK,\allowbreak{} AUTO\_\allowbreak{}INCREMENT}{Mã sự cố.}
+\cotbang{route\_\allowbreak{}id}{INT}{FK $\rightarrow$ ROUTE(route\_\allowbreak{}id),\allowbreak{} NULL}{Tuyến buýt bị ảnh hưởng.}
+\cotbang{trip\_\allowbreak{}id}{INT}{FK $\rightarrow$ TRIP(trip\_\allowbreak{}id),\allowbreak{} NULL}{Chuyến xe gặp sự cố.}
+\cotbang{bus\_\allowbreak{}id}{INT}{FK $\rightarrow$ BUS(bus\_\allowbreak{}id),\allowbreak{} NULL}{Xe buýt liên quan.}
+\cotbang{occurred\_\allowbreak{}at}{DATETIME}{NOT NULL}{Thời điểm phát sinh sự cố.}
+\cotbang{location}{VARCHAR(255)}{NULL}{Mô tả vị trí xảy ra sự cố.}
+\cotbang{incident\_\allowbreak{}type}{VARCHAR(30)}{NOT NULL}{Phân loại sự cố (hỏng xe,\allowbreak{} tai nạn,\allowbreak{} ngập nước...).}
+\cotbang{severity}{VARCHAR(20)}{NOT NULL}{Mức độ nghiêm trọng (thấp,\allowbreak{} trung bình,\allowbreak{} cao).}
+\cotbang{status}{ENUM('active',\allowbreak{} 'inactive')}{NOT NULL,\allowbreak{} DEFAULT 'active'}{Trạng thái xử lý (active = chưa xong,\allowbreak{} inactive = đã khắc phục).}
+\end{tudien}

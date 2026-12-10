@@ -1,0 +1,74 @@
+\section{Dữ liệu thời gian thực đi vào các bảng}\label{sec:realtime}
+Để kiểm chứng cơ sở dữ liệu với nguồn vào liên tục, nhóm dựng một hệ mô phỏng giao thông khu vực Cầu Giấy -- Xuân Thủy (Hà Nội), nằm trong thư mục \tb{realtime/}.
+Hình~\ref{fig:luong} là đường đi của dữ liệu; cơ sở dữ liệu là điểm cuối, nên các thiết kế ở những mục trước đều phải chịu được luồng này.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth, font=\small,
+  nd/.style={draw, rounded corners=3pt, thick, align=center, minimum height=1.0cm, inner sep=4pt},
+  ar/.style={->, thick}]
+\node[nd, fill=blue!10]   (sumo)  {SUMO\\mô phỏng\\giao thông};
+\node[nd, fill=green!12, right=1.0cm of sumo]  (kafka) {Kafka\\3 topic};
+\node[nd, fill=orange!15, right=1.0cm of kafka] (spark) {Spark\\Structured\\Streaming};
+\node[nd, fill=red!10, right=1.0cm of spark]   (db)    {MariaDB\\20 bảng};
+\node[nd, fill=gray!15, right=1.0cm of db]     (dash)  {Dashboard\\bản đồ};
+\draw[ar] (sumo)--(kafka); \draw[ar] (kafka)--(spark); \draw[ar] (spark)--(db); \draw[ar] (db)--(dash);
+\node[font=\scriptsize, below=0.15cm of db, text width=3.2cm, align=center] {sự kiện CSDL: tín hiệu xe, dự báo;\\trigger: chốt vé};
+\end{tikzpicture}
+\caption{Luồng dữ liệu thời gian thực vào cơ sở dữ liệu}\label{fig:luong}
+\end{figure}
+\begin{itemize}
+  \item \textbf{SUMO} (thư viện \tb{libsumo}) mô phỏng khoảng 2\,300 phương tiện, trong đó có xe buýt chạy đúng tần suất thật, và phát ba loại thông điệp qua \textbf{Kafka}:
+        ảnh chụp phương tiện (giao thông), GPS xe buýt, lượt quẹt vé. Khi xe dừng ở trạm, khách xuống quẹt \tb{tap_out} trước (khoảng 25\% khách xuống ở mỗi trạm, tất cả xuống ở trạm cuối,
+        3\% quên quẹt), rồi khách lên quẹt \tb{tap_in}; số khách trên xe không gửi riêng mà suy ra từ chính các lượt quẹt.
+        Bộ lập chuyến đặt chuyến \tb{completed} sau khi xe về bến 30 giây, để các lượt \tb{tap_out} cuối kịp vào cơ sở dữ liệu trước khi trigger chốt vé.
+  \item \textbf{Spark} đọc từng topic, gom theo lô (\tb{foreachBatch}) rồi ghi vào MariaDB: giao thông $\rightarrow$ \tb{TRAFFIC_STATUS}; GPS $\rightarrow$ \tb{sp_ingest_gps_signal};
+        quẹt vé (kèm trạm và loại quẹt) $\rightarrow$ \tb{sp_validate_and_scan_ticket}. Topic quẹt vé có một phân vùng nên các lượt quẹt vào cơ sở dữ liệu đúng thứ tự phát. Cơ chế giao tin là ``ít nhất một lần'',
+        vì vậy các thủ tục ở Mục~\ref{sec:routine} được thiết kế để chạy lại không gây sai lệch.
+  \item \textbf{Các sự kiện của CSDL} (\tb{EVENT}): \tb{ev_bus_signal_status} chạy mỗi 10 giây, đổi \tb{BUS_STATE.signal_status} theo độ cũ của gói GPS cuối
+        (không quá 15 giây là \tb{online}, không quá 60 giây là \tb{estimated}, lâu hơn là \tb{offline}); \tb{ev_crowd_forecast} chạy mỗi 10 phút gọi \tb{sp_generate_crowd_predictions(CURDATE())}.
+        Hai sự kiện nằm trong \tb{realtime/db/realtime-events.sql}, không nằm trong \tb{schema.sql} vì chỉ cần khi chạy thời gian thực (cần \tb{--event-scheduler=ON}).
+        Sự kiện \tb{ev_retention} (\tb{retention-events.sql}) mỗi 10 phút xóa \tb{GPS_LOG} cũ hơn 3 ngày và \tb{TICKET_SCAN} cũ hơn 7 ngày để ổ đĩa không đầy khi chạy liên tục.
+  \item \textbf{Dashboard} chỉ đọc: \tb{BUS_STATE} cho vị trí và số khách tức thời của xe, \tb{TRAFFIC_STATUS} cho màu đoạn đường, \tb{CROWD_FORECAST} cùng hàm \tb{fn_get_crowd_level} cho nhãn độ đông,
+        \tb{TICKET_SCAN} cho thống kê lượt lên/xuống và kết quả quẹt 5 phút gần nhất.
+\end{itemize}
+
+\section{Phân quyền người dùng cơ sở dữ liệu}\label{sec:phanquyen}
+Ứng dụng không dùng tài khoản \tb{root}. Tập lệnh \tb{realtime/db/init-users.sh} tạo ba tài khoản với quyền tối thiểu; mật khẩu đọc từ tệp \tb{.env} (không ghi trong mã nguồn).
+\begin{table}[H]\centering\small
+\caption{Tài khoản cơ sở dữ liệu của các thành phần}\label{tab:users}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule \textbf{Tài khoản} & \textbf{Dùng bởi} & \textbf{Quyền}\\ \midrule
+\tb{sim_writer} & Simulator và Spark & \tb{SELECT}, \tb{INSERT}, \tb{UPDATE}, \tb{DELETE}, \tb{EXECUTE} trên toàn bộ cơ sở dữ liệu.\\
+\tb{dash_reader} & Dashboard & Chỉ \tb{SELECT} trên 10 bảng cần cho bản đồ (\tb{SEGMENT}, \tb{ROAD}, \tb{TRAFFIC_STATUS}, \tb{BUS_STATE}, \tb{BUS}, \tb{TRIP}, \tb{ROUTE}, \tb{STOP}, \tb{CROWD_FORECAST}, \tb{TICKET_SCAN}) và \tb{EXECUTE} trên hai hàm. Không ghi được, không gọi được thủ tục, không đọc được \tb{APP_USER} (băm mật khẩu), \tb{PASSENGER} (điện thoại, email), \tb{TICKET} (mã vé).\\
+\tb{app_admin} & Ứng dụng web quản lý & \tb{SELECT}, \tb{INSERT}, \tb{UPDATE}, \tb{DELETE} trên 9 bảng nghiệp vụ (\tb{BUS}, \tb{ROUTE}, \tb{STOP}, \tb{DRIVER}, \tb{SCHEDULE}, \tb{TRIP}, \tb{TICKET}, \tb{GPS_LOG}, \tb{REVIEW}); \tb{SELECT}, \tb{INSERT}, \tb{UPDATE} trên \tb{APP_USER} (đăng nhập, tạo tài khoản; không xóa); \tb{SELECT} trên \tb{TICKET_SCAN}, \tb{ROUTE_STOP}; \tb{EXECUTE} riêng thủ tục \tb{sp_validate_and_scan_ticket}. Không ghi thẳng được \tb{TICKET_SCAN}: lượt quẹt chỉ vào qua thủ tục.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Đã thử thật: \tb{dash_reader} gọi \tb{fn_get_crowd_level} được, nhưng \tb{INSERT}, \tb{UPDATE} bị từ chối (lỗi 1142), \tb{CALL sp_ingest_gps_signal} bị từ chối (lỗi 1370), \tb{SELECT} từ \tb{APP_USER} bị từ chối.
+
+\section{Dữ liệu mẫu và kiểm thử}\label{sec:kiemthu}
+\subsection{Dữ liệu mẫu}
+Tệp \tb{database/data.sql} nạp ngay sau \tb{schema.sql}, dành cho người dùng chỉ có XAMPP và phpMyAdmin: 2 tuyến (32 và 34, mô phỏng theo khu vực, không phải lộ trình chính thức), 22 trạm, 10 đoạn đường,
+lịch sử 10 ngày gần nhất tính tương đối theo ngày nạp và các chuyến trong ngày (60 chuyến \tb{completed}, 8 chuyến \tb{active}).
+Vé mẫu gồm 6 vé minh họa từng trường hợp (vé lượt đang đi, vé lượt chưa dùng, vé ngày liên tuyến, vé tháng theo tuyến, vé tháng hết hạn, vé đã khóa) và 240 vé tháng (một nửa theo tuyến, một nửa liên tuyến).
+Lịch sử quẹt có 1\,521 lượt \tb{tap_in} hợp lệ, 1\,423 lượt \tb{tap_out} hợp lệ, 66 lượt \tb{AUTO_CLOSED} (khách quên quẹt xuống, đã được chốt) và mỗi mã từ chối một lượt minh họa.
+Hai chuyến đang chạy có 20 và 12 khách trên xe, khớp đúng số vé \tb{in_transit} của từng chuyến.
+Cuối tệp gọi \tb{sp_generate_crowd_predictions(CURDATE())} sinh 96 dòng \tb{CROWD_FORECAST}, trong đó 34 dòng khác 0.
+
+\subsection{Bộ kiểm thử trong cơ sở dữ liệu}
+Tệp \tb{database/realtime-load-test.sql} gồm \textbf{99 phép thử} viết bằng SQL thuần, tự dựng dữ liệu riêng (tuyến, trạm, chuyến mã 9001 trở lên) nên chạy được trên cơ sở dữ liệu rỗng:
+\begin{itemize}[nosep]
+  \item hàm tính giá và độ đông; GPS ghi lịch sử, gói đến muộn không kéo vị trí lùi, gửi lại không tạo dòng trùng;
+  \item \tb{tap_in}: từng mã từ chối, vé theo tuyến đúng/sai tuyến, vé liên tuyến, chuyến không tồn tại, chuyến đã kết thúc;
+  \item \tb{tap_out}: cước chặng (7\,000 đ đủ tuyến, 3\,000 đ nửa tuyến), sai chuyến, chưa quẹt lên, vé hết lượt chuyển \tb{inactive}, số khách không âm;
+  \item gửi lại gói tin trả kết quả cũ; lỗi giữa giao dịch hoàn tác toàn bộ; loại quẹt sai bị \tb{SIGNAL};
+  \item trigger: chuyến \tb{completed} sinh \tb{AUTO_CLOSED} tại trạm cuối, mở khóa vé, đưa số khách về 0; xe đã sang chuyến khác thì không xóa số khách; chuyến bị hủy không chốt;
+  \item dự báo độ đông tính từ \tb{TICKET_SCAN}; đủ 20 bảng, không còn \tb{TICKET.trip_id}; \tb{ENUM}, \tb{CHECK}, \tb{UNIQUE}, khóa ngoại chặn dữ liệu sai;
+  \item ba phép đo tốc độ: 20\,000 lần gọi \tb{sp_ingest_gps_signal}, 5\,000 lượt \tb{tap_in} và 5\,000 lượt \tb{tap_out}.
+\end{itemize}
+Bộ này được chạy trên \textbf{8 tổ hợp} môi trường để chắc chắn lược đồ chạy được ở máy của người dùng:
+\begin{itemize}[nosep]
+  \item hai hệ quản trị: MariaDB 10.4.34 và MySQL 8.0.46;
+  \item \tb{lower_case_table_names} bằng 0 (Linux, phân biệt hoa thường) và 1 (Windows/XAMPP);
+  \item hai chế độ \tb{sql_mode}: kiểu XAMPP (lỏng) và kiểu mặc định nghiêm ngặt của từng hệ.
+\end{itemize}
+Kết quả ở Mục~\ref{sec:kqkiemthu}. Phần ứng dụng web có bộ kiểm thử riêng (Mục~\ref{sec:webtest}).

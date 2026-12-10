@@ -1,0 +1,253 @@
+{
+ "_ghi_chu": "Nhu cầu theo trục. veh_h dùng cho SUMO = ref_veh_h x k (xe/giờ, mọi loại xe trừ buýt). ref_veh_h = số liệu tài liệu (plans/reports/researcher-hanoi-traffic-calibration.md: Xuân Thủy vào ~14.000 xe/h theo đếm 2014 x0,85; trục khác 50-70% là ước lượng, chưa đo thực). k = hệ số hiệu chỉnh theo từng flow: mạng SUMO (đèn tín hiệu actuated, sublane) chỉ thông qua ~1.500-2.500 xe/h mỗi hướng nút giao nên nhu cầu tài liệu gây tắc cứng (cổng vào chỉ qua <10%); k chọn bằng calibrate.py để đạt tốc độ 6-16 km/h giờ cao điểm, thông lượng cắt >=80%, teleport <1% (xem plans/reports/calibration-run-*.md). Các nút Hồ Tùng Mậu x Phạm Hùng bị khóa cứng (deadlock) nếu flow rẽ cắt nhau nhiều nên htm-phamhung/phamhung-htm để thấp. Chỉnh k rồi chạy: python build-scenario.py --demand-only. Kết quả nhạy với seed/nhu cầu vì mạng chạy gần ngưỡng bão hòa. demand_factor theo hồ sơ: offpeak 0,6 để tốc độ Xuân Thủy >=20 km/h (ở 1,0 chỉ đạt 16,5 km/h).",
+ "profiles": {
+  "peak-am": {
+   "bus_headway_s": 600,
+   "ticket_lambda_per_stop": 3.0,
+   "demand_factor": 1.0
+  },
+  "peak-pm": {
+   "bus_headway_s": 600,
+   "ticket_lambda_per_stop": 2.5,
+   "demand_factor": 1.0
+  },
+  "offpeak": {
+   "bus_headway_s": 900,
+   "ticket_lambda_per_stop": 1.0,
+   "demand_factor": 0.6
+  }
+ },
+ "vtype_mix": {
+  "motorbike": 0.85,
+  "car": 0.12,
+  "truck": 0.012,
+  "other": 0.011
+ },
+ "calibration": {
+  "axes": [
+   "Đường Xuân Thủy",
+   "Đường Cầu Giấy"
+  ],
+  "peak_kmh": [
+   6,
+   16
+  ],
+  "offpeak_min_kmh": 20,
+  "teleport_max_pct": 1.0,
+  "mix_tol_pct": 3.0,
+  "cut": {
+   "edge": "1572140481#1",
+   "flow": "xuan-thuy-in"
+  },
+  "warmup_s": 900,
+  "window_s": 900
+ },
+ "flows": [
+  {
+   "id": "xuan-thuy-in",
+   "from": "709290677#0",
+   "via": [
+    "1572140481#1"
+   ],
+   "to": "1585836465#2",
+   "ref_veh_h": {
+    "peak-am": 14000,
+    "peak-pm": 12000,
+    "offpeak": 6300
+   },
+   "k": 0.11
+  },
+  {
+   "id": "xuan-thuy-out",
+   "from": "1325575769#0",
+   "via": [
+    "1572145629"
+   ],
+   "to": "709295445#2",
+   "ref_veh_h": {
+    "peak-am": 8000,
+    "peak-pm": 12000,
+    "offpeak": 3600
+   },
+   "k": 0.17
+  },
+  {
+   "id": "pvd-nam",
+   "from": "1098003233#0",
+   "via": [],
+   "to": "1559049581#0",
+   "ref_veh_h": {
+    "peak-am": 8000,
+    "peak-pm": 6800,
+    "offpeak": 3600
+   },
+   "k": 0.08
+  },
+  {
+   "id": "pvd-bac",
+   "from": "1458914359",
+   "via": [],
+   "to": "1098003243#0",
+   "ref_veh_h": {
+    "peak-am": 7000,
+    "peak-pm": 8500,
+    "offpeak": 3200
+   },
+   "k": 0.1
+  },
+  {
+   "id": "htm-phamhung",
+   "from": "709290677#0",
+   "via": [
+    "640034004#1"
+   ],
+   "to": "1559049581#0",
+   "ref_veh_h": {
+    "peak-am": 5000,
+    "peak-pm": 4200,
+    "offpeak": 2200
+   },
+   "k": 0.02
+  },
+  {
+   "id": "phamhung-htm",
+   "from": "1458914359",
+   "via": [],
+   "to": "709295445#2",
+   "ref_veh_h": {
+    "peak-am": 4000,
+    "peak-pm": 5000,
+    "offpeak": 1800
+   },
+   "k": 0.02
+  },
+  {
+   "id": "huyen-camgiay",
+   "from": "964350830#0",
+   "via": [],
+   "to": "1585836465#2",
+   "ref_veh_h": {
+    "peak-am": 6000,
+    "peak-pm": 5000,
+    "offpeak": 2700
+   },
+   "k": 0.12
+  },
+  {
+   "id": "camgiay-huyen",
+   "from": "1325575769#0",
+   "via": [],
+   "to": "1239628943#0",
+   "ref_veh_h": {
+    "peak-am": 4000,
+    "peak-pm": 5500,
+    "offpeak": 1800
+   },
+   "k": 0.38
+  },
+  {
+   "id": "nps-nam",
+   "from": "162931709#0",
+   "via": [
+    "1572351283#2"
+   ],
+   "to": "1585836465#2",
+   "ref_veh_h": {
+    "peak-am": 5000,
+    "peak-pm": 4200,
+    "offpeak": 2200
+   },
+   "k": 0.12
+  },
+  {
+   "id": "nps-bac",
+   "from": "1325575769#0",
+   "via": [
+    "1572351270#0"
+   ],
+   "to": "162931710#0",
+   "ref_veh_h": {
+    "peak-am": 3500,
+    "peak-pm": 4500,
+    "offpeak": 1600
+   },
+   "k": 0.38
+  },
+  {
+   "id": "tdn-bac",
+   "from": "180131788#0",
+   "via": [
+    "184919490#3"
+   ],
+   "to": "162931710#0",
+   "ref_veh_h": {
+    "peak-am": 4000,
+    "peak-pm": 3400,
+    "offpeak": 1800
+   },
+   "k": 0.12
+  },
+  {
+   "id": "tdn-nam",
+   "from": "162931709#0",
+   "via": [
+    "221159061#0"
+   ],
+   "to": "1585836465#2",
+   "ref_veh_h": {
+    "peak-am": 3000,
+    "peak-pm": 3800,
+    "offpeak": 1400
+   },
+   "k": 0.12
+  },
+  {
+   "id": "ddn-bac",
+   "from": "709788193#0",
+   "via": [],
+   "to": "1098003243#0",
+   "ref_veh_h": {
+    "peak-am": 5000,
+    "peak-pm": 4200,
+    "offpeak": 2200
+   },
+   "k": 0.12
+  },
+  {
+   "id": "bach-bac",
+   "from": "1558988757",
+   "via": [],
+   "to": "162931710#0",
+   "ref_veh_h": {
+    "peak-am": 3000,
+    "peak-pm": 2600,
+    "offpeak": 1300
+   },
+   "k": 0.12
+  },
+  {
+   "id": "hoang-bac",
+   "from": "1298330237#0",
+   "via": [],
+   "to": "1098003243#0",
+   "ref_veh_h": {
+    "peak-am": 3500,
+    "peak-pm": 3000,
+    "offpeak": 1500
+   },
+   "k": 0.12
+  },
+  {
+   "id": "pvd-hoang",
+   "from": "1098003233#0",
+   "via": [],
+   "to": "399421784#6",
+   "ref_veh_h": {
+    "peak-am": 2500,
+    "peak-pm": 3000,
+    "offpeak": 1100
+   },
+   "k": 0.08
+  }
+ ]
+}

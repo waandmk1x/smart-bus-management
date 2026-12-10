@@ -1,0 +1,114 @@
+% Ba bảng vấn đề / nguyên nhân / cách khắc phục của Mục \ref{sec:khokhan}
+\newcommand{\kkdau}{\toprule \textbf{Vấn đề} & \textbf{Nguyên nhân} & \textbf{Cách khắc phục và kết quả}\\ \midrule}
+
+\subsection{Các vấn đề khác của mô phỏng giao thông}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\caption{Vấn đề của mô phỏng giao thông}\label{tab:kkgiaothong}\\ \kkdau \endfirsthead
+\kkdau \endhead \bottomrule \endfoot
+Ùn tắc tích tụ khi giờ cao điểm kéo dài &
+Nhu cầu cao điểm hơi vượt sức chứa bền vững của mạng; số xe trên đường tăng từ khoảng 1\,500 lên 2\,400 sau 35 phút. &
+Đặt trần \tb{SIM_MAX_VEHICLES} = 2\,500, vượt trần thì simulator tự giảm hệ số nhu cầu. Chỉ giảm được một phần: tốc độ vẫn giảm từ 7,8 km/h (15 phút đầu)
+xuống 6,4 km/h (phút 30) và 2,3 km/h (phút 33 của lần chạy cuối). Ghi rõ là hạn chế; muốn ổn định hơn thì hạ hệ số $k$ rồi hiệu chỉnh lại.\\
+Khóa cứng nút giao, teleport cao &
+Các luồng rẽ cắt nhau ở nút Hồ Tùng Mậu -- Phạm Hùng chặn lẫn nhau; xe dồn ứ trên Phạm Văn Đồng. Teleport lên 1,4--2\%. &
+Hạ riêng hệ số của các luồng này (0,02 và 0,08). Teleport giảm còn 0,16--0,36\%.\\
+Tỷ lệ xe máy thấp hơn thực tế &
+Xe buýt chạy đúng tần suất thật trong khi xe tư nhân bị hạ nhu cầu, nên buýt chiếm khoảng 3\% số xe (thực tế khoảng 0,7\%). &
+Giữ tần suất buýt thật vì đó là dữ liệu cơ sở dữ liệu cần; hiệu chỉnh cơ cấu trên xe tư nhân (84,4--86,8\% xe máy, đạt). Tỷ lệ tính trên toàn bộ xe 80,9--81,9\%, chấp nhận không đạt.\\
+Xe buýt xuất bến dồn thành từng đợt &
+Khi giảm quy mô mô phỏng (\tb{SIM_SCALE} $<$ 1), SUMO giảm cả xe buýt và đổi pha xuất bến, các tuyến xuất bến cùng lúc mỗi 600 giây. &
+Bù riêng hệ số của loại xe buýt (\tb{setScale(1/scale)}); thực nghiệm chính chạy \tb{SIM_SCALE} = 1 để xe xuất bến rải đều.\\
+Không dự đoán được giờ xuất bến để lập chuyến trước &
+Chuyến phải có trong \tb{TRIP} trước giờ chạy (gán xe, tài xế), nhưng giờ xuất bến thật do SUMO quyết định. &
+Quan sát giờ xuất bến của từng tuyến trong lúc làm nóng rồi suy ra các chuyến sau; sai lệch đo được $-8$ đến $+5$ giây.
+Xe đang chạy khi hết làm nóng được nhận thành chuyến ngay.\\
+Dashboard ngừng cập nhật sau một ngày chạy &
+Kịch bản SUMO chỉ sinh xe trong 24 giờ mô phỏng; hết giờ, đường không còn xe nhưng chương trình vẫn chạy, dashboard báo ``dữ liệu cũ 60\,811 giây''. &
+Simulator tự thoát khi kịch bản hết xe, Docker khởi động lại một vòng mới (chính sách \tb{restart: unless-stopped}). Cơ chế chỉ kích hoạt sau mỗi 24 giờ.\\
+Lấy dữ liệu bản đồ &
+Máy chủ Overpass của OpenStreetMap thường quá tải khi tải vùng bản đồ. &
+Tập lệnh dựng kịch bản dùng máy chủ nhân bản (mirror); kịch bản dựng một lần rồi lưu lại.\\
+Tuyến buýt bị cắt ngắn &
+Vùng mô phỏng chỉ chứa một đoạn của mỗi tuyến buýt thật. &
+Chấp nhận: chuyến ngắn hơn thực tế, nên số khách trên xe thấp (lần chạy cuối, xe đông nhất 16 khách).\\
+\end{longtable}}
+
+\subsection{Dữ liệu hành khách và lượt quẹt vé}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\caption{Vấn đề của dữ liệu hành khách và quẹt vé}\label{tab:kkquetve}\\ \kkdau \endfirsthead
+\kkdau \endhead \bottomrule \endfoot
+Không có dữ liệu quẹt vé thật &
+Dữ liệu soát vé của đơn vị vận tải không công khai. &
+Sinh giả lập có quy luật: khách lên theo Poisson, 25\% khách xuống ở mỗi trạm, 3\% quên quẹt xuống; vé đủ loại (liên tuyến, theo tuyến,
+hết hạn, hết lượt, bị khóa) để mọi mã kết quả đều xuất hiện.\\
+Lượt \tb{tap_out} cuối đến sau khi chuyến đã kết thúc &
+Từ lúc phát đến lúc ghi vào cơ sở dữ liệu mất vài giây qua Kafka và Spark; nếu chuyến chuyển \tb{completed} ngay khi xe về bến thì trigger đã chốt vé,
+lượt quẹt xuống thật bị từ chối. &
+Simulator chờ 30 giây sau khi xe về bến mới đặt \tb{completed}. Lần chạy cuối: 0 lượt \tb{NOT_IN_TRANSIT}.\\
+Lượt quẹt của cùng một vé đến sai thứ tự &
+Nếu chủ đề Kafka có nhiều phân vùng, lượt lên và lượt xuống của cùng vé có thể được Spark ghi đảo thứ tự. &
+Chủ đề \tb{bus.ticket.scan} dùng một phân vùng (khoảng 2--3 tin/giây, dư sức), giữ đúng thứ tự phát.\\
+Mã vé bị dùng lại khi vé còn đang trên xe &
+Bộ sinh vé trả mã của khách quên quẹt về kho ngay khi xe về bến, trong khi vé vẫn \tb{in_transit} đến lúc chuyến kết thúc; khách mới dùng mã đó bị từ chối \tb{ALREADY_IN_TRANSIT}. &
+Giữ mã của khách quên quẹt thêm 60 giây (30 giây chờ kết thúc chuyến + 30 giây dự phòng) rồi mới cho dùng lại. Lần chạy cuối: 0 lượt \tb{ALREADY_IN_TRANSIT}.\\
+Khách quên quẹt xuống làm lệch số khách &
+Không có cảm biến cửa, số khách trên xe chỉ giảm khi có lượt \tb{tap_out}. &
+Trigger chốt các vé còn \tb{in_transit} khi chuyến \tb{completed} (kết quả \tb{AUTO_CLOSED}) và đặt số khách về 0; simulator đặt lại số khách lúc xe xuất bến.
+Lần chạy cuối: 75 lượt \tb{AUTO_CLOSED}, tổng số khách trên xe đúng bằng 523 vé \tb{in_transit}.\\
+Quẹt lên chuyến đã kết thúc hoặc không tồn tại &
+Phát hiện khi rà soát mã: thủ tục vẫn nhận lượt lên chuyến \tb{completed}; mã chuyến lạ gây lỗi khóa ngoại và lượt quẹt mất khỏi lịch sử. &
+Thêm kết quả \tb{TRIP_CLOSED}; chuyến không tồn tại thì ghi lịch sử với \tb{trip_id} NULL và kết quả \tb{TRIP_NOT_FOUND}. Có phép thử riêng cho cả hai.\\
+Tin quẹt vé bị gửi lặp &
+Spark ghi theo kiểu ``ít nhất một lần'': lô lỗi được phát lại sau khi khởi động lại. &
+\tb{UNIQUE (ticket_id, trip_id, scan_type, scanned_at)}; thủ tục nhận ra lượt gửi lại và trả kết quả cũ, không trừ lượt, không cộng khách lần hai.\\
+Vé lượt cạn dần &
+3\,000 vé lượt, mỗi mã chỉ quẹt được một lần. &
+Đủ cho vài ngày chạy; chạy dài hơn thì xóa dữ liệu và nạp lại (\tb{docker compose down -v}).\\
+\end{longtable}}
+
+\subsection{Hạ tầng và đường ống dữ liệu}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\caption{Vấn đề của hạ tầng và đường ống dữ liệu}\label{tab:kkhatang}\\ \kkdau \endfirsthead
+\kkdau \endhead \bottomrule \endfoot
+Máy tính xách tay hết RAM, máy ảo Docker đóng băng &
+Máy 16 GB chạy cùng lúc 5 dịch vụ và các ứng dụng khác; hệ điều hành phải nén 6,8 GB bộ nhớ, máy ảo Docker đứng hình từng đợt, một lần chạy 30 phút bị treo gần trọn. &
+Hạ trần bộ nhớ cả hệ thống từ khoảng 6,4 GB xuống 4 GB (Spark 1 GB, Kafka 384 MB, bộ đệm MariaDB 128 MB); simulator bỏ ``nợ thời gian'' khi bị trễ quá 10 giây
+thay vì chạy dồn; lần nghiệm thu cuối chuyển sang máy chủ riêng. RAM thực dùng khoảng 1,6 GB.\\
+Spark không kịp chu kỳ 2 giây &
+Bản đầu xử lý dữ liệu giao thông bằng hai truy vấn cửa sổ thời gian có watermark: p95 2,3--2,9 giây ở 10\,000 tin/giây. &
+Gộp thành một truy vấn đọc Kafka một lần, cộng dồn theo lô, ghép cửa sổ trượt 10 giây trên driver. Lần chạy cuối p95 0,52--0,71 giây.\\
+Lô Spark đầu tiên rất chậm &
+JVM khởi động nguội: lô đầu mất 5--30 giây, cảnh báo ``batch is falling behind''. &
+Khởi động Spark trước, simulator làm nóng 900 giây mô phỏng mới phát dữ liệu; số đo nghiệm thu chỉ lấy sau giai đoạn này.\\
+Cơ sở dữ liệu mất kết nối &
+Khởi động lại, quá tải hoặc lỗi mạng. &
+Simulator ngắt mạch 30 giây và xếp hàng các lệnh cập nhật chuyến; Spark để truy vấn GPS và quẹt vé dừng, khởi động lại từ checkpoint và phát lại lô.
+Thử dừng cơ sở dữ liệu 75 giây: SUMO và Kafka vẫn chạy, khi có lại kết nối 122 chuyến trong cơ sở dữ liệu khớp 122 xe trong mô phỏng.\\
+Khóa chết khi ghi đồng thời &
+Spark và simulator cùng ghi \tb{BUS_STATE}, \tb{TRIP}, \tb{TICKET} (lỗi 1213, 1205). &
+Tự thử lại lệnh bị khóa chết; ghi theo thứ tự \tb{bus_id} để giảm tranh chấp khóa.\\
+Một dòng hỏng làm hỏng cả lô &
+Lô GPS chèn nhiều dòng một lệnh; một dòng vi phạm khóa ngoại hoặc \tb{CHECK} làm cả lệnh lỗi. &
+Lô lỗi dữ liệu được chia đôi dần đến từng dòng; dòng hỏng ghi nhật ký rồi bỏ, các dòng khác vẫn vào.\\
+Kafka không xóa dữ liệu cũ &
+Đặt giữ dữ liệu 1 giờ nhưng Kafka chỉ xóa đoạn nhật ký đã đóng, mà đoạn mặc định 7 ngày mới đóng; ổ đĩa đầy dần. &
+Đặt \tb{segment.ms} = 10 phút để đoạn được đóng và xóa đúng hạn; trong cơ sở dữ liệu, sự kiện \tb{ev_retention} dọn \tb{TICKET_SCAN} sau 7 ngày, \tb{GPS_LOG} sau 3 ngày.\\
+Lệch đồng hồ &
+Thời gian trong tin là giờ thật; tin có giờ sai làm sai độ trễ và cửa sổ thời gian. &
+Bắt buộc mô phỏng chạy đúng tốc độ thực; Spark loại tin giao thông lệch ngoài khoảng $[-10$ phút, $+1$ phút$]$ và tin GPS, quẹt vé có giờ ở tương lai quá 1 phút.\\
+``Xe ma'' trên bản đồ &
+Đoạn đường hết xe thì không còn tin nào, dòng \tb{TRAFFIC_STATUS} giữ số xe cũ. &
+Mỗi 10 giây đặt về 0 các đoạn không được cập nhật quá 15 giây.\\
+Bản đồ GPS trên web vẽ ``đường chim bay'' &
+200 điểm GPS mới nhất thuộc hàng trăm chuyến khác nhau nhưng bị nối thành một đường, có đoạn nối dài 2,7 km. &
+Gom điểm theo chuyến, mỗi xe một màu, thêm bộ lọc theo xe. Kiểm tra với dữ liệu thật: 200 điểm tách thành 137 vệt, đoạn nối dài nhất 0,12 km.\\
+Công cụ đo bỏ sót số liệu Spark &
+Nhật ký lấy qua SSH có mã điều khiển màn hình ở đầu dòng, công cụ không nhận ra dòng số đo. &
+Sửa công cụ để tìm dòng số đo ở bất kỳ vị trí nào; đo lại được thời gian của hơn 3\,000 lô.\\
+\end{longtable}}
+
+\subsection{Những điểm chưa khắc phục được}
+Ba tiêu chí nghiệm thu không đạt đều thuộc về độ sát thực của mô phỏng giao thông: lưu lượng tuyệt đối thấp, ùn tắc tích tụ khi giờ cao điểm kéo dài,
+và tỷ lệ xe máy tính trên toàn bộ xe. Chúng không ảnh hưởng tới kết luận về cơ sở dữ liệu, vì cơ sở dữ liệu vẫn nhận khoảng 2\,300 tin/giây với độ trễ
+vài giây và không vi phạm ràng buộc nào. Muốn khắc phục triệt để cần một mô hình xe máy sát hơn (hoặc phần mềm mô phỏng khác) và số đếm giao thông mới
+cho từng trục; các hạn chế về phía cơ sở dữ liệu nêu ở Bảng~\ref{tab:dexuat}.
