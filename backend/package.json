@@ -4,10 +4,14 @@
   "description": "Backend API for Smart Bus Management system using Node.js, Express, and MySQL",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "create-user": "node create-user.js"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
-    "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.1",
     "mysql2": "^3.11.4"

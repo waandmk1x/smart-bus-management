@@ -1,0 +1,89 @@
+\chapter{Thiết kế cơ sở dữ liệu}
+\section{Hệ quản trị và nguyên tắc thiết kế}\label{sec:nguyentac}
+\begin{itemize}
+  \item \textbf{Hệ quản trị:} MariaDB 10.4 (cùng phiên bản với XAMPP của nhóm), đồng thời tương thích MySQL 8.0.
+  \item \textbf{Bộ ký tự và engine:} cơ sở dữ liệu \tb{smart_bus_db} tạo với \tb{utf8mb4} / \tb{utf8mb4_unicode_ci} để lưu đủ tiếng Việt;
+        các bảng dùng engine mặc định InnoDB (hỗ trợ khóa ngoại, giao dịch, khóa dòng).
+  \item \textbf{Cấu trúc file \tb{schema.sql}:} Phần 1 tạo 20 bảng cùng khóa chính và ràng buộc \tb{CHECK}; Phần 2 thêm 32 khóa ngoại
+        bằng \tb{ALTER TABLE} (tạo bảng trước, ràng buộc sau nên không phụ thuộc thứ tự tạo bảng); Phần 3 tạo 2 hàm và 4 thủ tục lưu trữ;
+        Phần 4 tạo trigger \tb{trg_trip_completed_reset_bus}.
+  \item \textbf{Quy ước đặt tên:} tên bảng chữ HOA (\tb{BUS_STATE}), tên cột chữ thường dạng \tb{snake_case}; khóa chính \tb{INT AUTO_INCREMENT}
+        (riêng \tb{GPS_LOG.gps_id} là \tb{BIGINT}); trạng thái dùng \tb{ENUM} (cơ bản là \tb{'active','inactive'}; \tb{TRIP} thêm \tb{'completed'},
+        \tb{TICKET} thêm \tb{'in_transit'}); thời điểm dùng \tb{DATETIME}.
+  \item \textbf{Tách ``lịch sử'' khỏi ``hiện tại'':} bảng lịch sử (\tb{GPS_LOG}, \tb{TICKET_SCAN}) chỉ thêm dòng mới;
+        bảng trạng thái hiện tại (\tb{BUS_STATE}, \tb{TRAFFIC_STATUS}) mỗi xe, mỗi đoạn đường chỉ một dòng được ghi đè.
+        Nhờ vậy bản đồ thời gian thực đọc vài trăm dòng thay vì quét hàng triệu dòng lịch sử.
+  \item \textbf{Một nguồn cho lượt khách lên/xuống:} mọi lượt lên (\tb{tap_in}) và xuống (\tb{tap_out}) nằm trong \tb{TICKET_SCAN}.
+        Số khách tức thời (\tb{BUS_STATE.passenger_count}) được cộng/trừ ngay trong giao dịch quẹt vé, còn dự báo độ đông tính lại từ chính lịch sử quẹt,
+        nên không cần bảng đếm khách riêng hay thiết bị đếm ở cửa xe.
+\end{itemize}
+
+\section{Tổng quan 20 bảng theo 6 phân hệ}
+Bảng~\ref{tab:tongquan} liệt kê 20 bảng theo 6 phân hệ; mô tả chi tiết từng bảng ở các mục~\ref{sec:b12}, \ref{sec:b34}
+và \ref{sec:b56}, từ điển cột ở Phụ lục A.
+\begin{table}[H]\centering\small
+\caption{20 bảng theo 6 phân hệ}\label{tab:tongquan}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.9cm}X@{}}
+\toprule \textbf{Phân hệ} & \textbf{Bảng} & \textbf{Vai trò chung}\\ \midrule
+1. Người dùng và nhân sự (3 bảng) & \tb{APP_USER}, \tb{PASSENGER}, \tb{DRIVER} & Danh tính: tài khoản và phân quyền, hồ sơ hành khách, hồ sơ tài xế.\\
+2. Phương tiện và hạ tầng đường bộ (6 bảng) & \tb{BUS}, \tb{ROAD}, \tb{SEGMENT}, \tb{STOP}, \tb{ROUTE}, \tb{ROUTE_STOP} & Danh mục nền: xe, mạng đường (đường chia thành đoạn), trạm dừng, tuyến và lộ trình trạm theo chiều.\\
+3. Lập lịch và điều hành chuyến xe (2 bảng) & \tb{SCHEDULE}, \tb{TRIP} & Kế hoạch (lịch chạy cố định) và thực hiện (chuyến thực tế). \tb{TRIP} là trục kết nối nhiều bảng khác.\\
+4. Bán vé và soát vé (2 bảng) & \tb{TICKET}, \tb{TICKET_SCAN} & Vé điện tử (mã QR, lượt, hiệu lực, giảm giá, liên tuyến hoặc theo tuyến) và lịch sử quẹt vé lên/xuống trên xe, cũng là nguồn đếm khách.\\
+5. Giám sát thời gian thực và dự đoán độ đông (4 bảng) & \tb{GPS_LOG}, \tb{BUS_STATE}, \tb{TRAFFIC_STATUS}, \tb{CROWD_FORECAST} & Dữ liệu phát sinh liên tục: vết GPS, vị trí và số khách tức thời, ùn tắc từng đoạn đường, dự báo độ đông.\\
+6. Phản hồi, bảo dưỡng và sự cố (3 bảng) & \tb{REVIEW}, \tb{MAINTENANCE}, \tb{INCIDENT} & Chất lượng dịch vụ, bảo dưỡng xe và sự cố vận hành.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Quan hệ giữa các bảng}
+Hình~\ref{fig:phanhe} cho thấy các phụ thuộc chính giữa 6 phân hệ (mũi tên đi từ bảng con tới bảng cha, kèm cột khóa ngoại).
+Phân hệ 2 và 1 là danh mục gốc; \tb{TRIP} (phân hệ 3) nối danh mục với dữ liệu vận hành; phân hệ 4, 5, 6 phát sinh theo chuyến.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth, font=\small,
+  ph/.style={draw, rounded corners=3pt, thick, align=center, inner sep=4pt, text width=4.3cm},
+  fk/.style={->, thick, gray!60!black},
+  lab/.style={font=\scriptsize\ttfamily, fill=white, inner sep=1.5pt}]
+\node[ph, fill=blue!10]   (p1) at (2.3,6.4)  {\textbf{1. Người dùng, nhân sự}\\[2pt]{\scriptsize\tb{APP_USER}, \tb{PASSENGER}, \tb{DRIVER}}};
+\node[ph, fill=green!12]  (p2) at (12.5,6.4) {\textbf{2. Phương tiện, hạ tầng}\\[2pt]{\scriptsize\tb{BUS}, \tb{ROAD}, \tb{SEGMENT}, \tb{STOP}, \tb{ROUTE}, \tb{ROUTE_STOP}}};
+\node[ph, fill=orange!15] (p3) at (7.4,3.4)  {\textbf{3. Lập lịch, điều hành}\\[2pt]{\scriptsize\tb{SCHEDULE}, \tb{TRIP}}};
+\node[ph, fill=yellow!22] (p4) at (2.3,0.0)  {\textbf{4. Bán vé, soát vé}\\[2pt]{\scriptsize\tb{TICKET}, \tb{TICKET_SCAN}}};
+\node[ph, fill=red!10]    (p5) at (7.4,0.0)  {\textbf{5. Giám sát thời gian thực}\\[2pt]{\scriptsize\tb{GPS_LOG}, \tb{BUS_STATE}, \tb{TRAFFIC_STATUS}, \tb{CROWD_FORECAST}}};
+\node[ph, fill=gray!15]   (p6) at (12.5,0.0) {\textbf{6. Phản hồi, bảo dưỡng, sự cố}\\[2pt]{\scriptsize\tb{REVIEW}, \tb{MAINTENANCE}, \tb{INCIDENT}}};
+\draw[fk] (p3) -- node[lab]{\tb{driver_id}} (p1);
+\draw[fk] (p3) -- node[lab]{\tb{route_id, bus_id}} (p2);
+\draw[fk] (p4) -- node[lab]{\tb{trip_id}} (p3);
+\draw[fk] (p5) -- node[lab]{\tb{trip_id}} (p3);
+\draw[fk] (p6) -- node[lab]{\tb{trip_id}} (p3);
+\end{tikzpicture}
+\caption{Phụ thuộc chính giữa 6 phân hệ. Các tham chiếu trực tiếp còn lại từ phân hệ 4, 5, 6 tới phân hệ 1, 2 (ví dụ \tb{TICKET.route_id}, \tb{TICKET_SCAN.stop_id}, \tb{GPS_LOG.bus_id}, \tb{REVIEW.user_id}) không vẽ để tránh rối; xem Bảng~\ref{tab:fk}}\label{fig:phanhe}
+\end{figure}
+
+Bảng~\ref{tab:fk} liệt kê đủ 32 khóa ngoại, gom theo bảng cha. Không khai báo \tb{ON DELETE}/\tb{ON UPDATE} nên dùng mặc định
+của InnoDB: từ chối xóa hoặc sửa bản ghi cha khi còn bản ghi con. Có ba quan hệ một--một: \tb{PASSENGER}--\tb{APP_USER}
+(\tb{user_id} duy nhất), \tb{BUS_STATE}--\tb{BUS} và \tb{TRAFFIC_STATUS}--\tb{SEGMENT} (khóa chính đồng thời là khóa ngoại).
+Quan hệ nhiều--nhiều \tb{ROUTE}--\tb{STOP} đi qua bảng liên kết \tb{ROUTE_STOP}.
+\begin{table}[H]\centering\small
+\caption{32 khóa ngoại theo bảng cha}\label{tab:fk}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}X@{}}
+\toprule \textbf{Bảng cha} & \textbf{Bảng con (cột khóa ngoại)}\\ \midrule
+\tb{APP_USER} & \tb{PASSENGER} (\tb{user_id}), \tb{REVIEW} (\tb{user_id})\\
+\tb{ROAD} & \tb{SEGMENT} (\tb{road_id})\\
+\tb{SEGMENT} & \tb{STOP}, \tb{BUS_STATE}, \tb{TRAFFIC_STATUS} (cùng \tb{segment_id})\\
+\tb{STOP} & \tb{ROUTE_STOP}, \tb{TICKET_SCAN}, \tb{CROWD_FORECAST} (\tb{stop_id}), \tb{BUS_STATE} (\tb{next_stop_id})\\
+\tb{ROUTE} & \tb{ROUTE_STOP}, \tb{SCHEDULE}, \tb{TRIP}, \tb{TICKET}, \tb{INCIDENT} (cùng \tb{route_id})\\
+\tb{BUS} & \tb{SCHEDULE}, \tb{TRIP}, \tb{TICKET_SCAN}, \tb{GPS_LOG}, \tb{BUS_STATE}, \tb{MAINTENANCE}, \tb{INCIDENT} (cùng \tb{bus_id})\\
+\tb{DRIVER} & \tb{SCHEDULE}, \tb{TRIP} (cùng \tb{driver_id})\\
+\tb{PASSENGER} & \tb{TICKET} (\tb{passenger_id})\\
+\tb{TRIP} & \tb{TICKET_SCAN}, \tb{GPS_LOG}, \tb{BUS_STATE}, \tb{CROWD_FORECAST}, \tb{REVIEW}, \tb{INCIDENT} (cùng \tb{trip_id})\\
+\tb{TICKET} & \tb{TICKET_SCAN} (\tb{ticket_id})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hình~\ref{fig:erd} là sơ đồ quan hệ thực thể sinh tự động từ \tb{schema.sql} (đủ 20 bảng, 32 khóa ngoại).
+Mỗi bảng chỉ ghi khóa chính (PK), khóa ngoại (FK), cột duy nhất (UK) và cột trạng thái; nhãn trên đường nối là cột khóa ngoại.
+Ký hiệu chân chim: vạch kép là đúng một, vòng tròn là có thể không có, chân chim là nhiều. Danh sách cột đầy đủ ở Phụ lục.
+\afterpage{\begin{landscape}\centering
+\includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{erd-20-bang.pdf}
+\captionof{figure}{Sơ đồ quan hệ thực thể (ERD) của 20 bảng}\label{fig:erd}
+\end{landscape}}

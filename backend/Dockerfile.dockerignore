@@ -1,0 +1,6 @@
+# Ngữ cảnh build là cả repo: chỉ cho đúng những file image cần (không lọt .env, node_modules, docs...)
+*
+!backend/package.json
+!backend/package-lock.json
+!backend/*.js
+!frontend/

@@ -75,15 +75,39 @@ smart-bus-management/
 ├── .gitignore
 ├── README.md
 ├── database/
-│   ├── schema.sql
-│   └── data.sql
-├── backend/
+│   ├── schema.sql                  (20 bảng, 32 khóa ngoại, 2 hàm, 4 thủ tục, trigger chốt vé khi chuyến completed)
+│   ├── data.sql                    (dữ liệu mẫu, import sau schema.sql)
+│   └── realtime-load-test.sql      (bộ test thủ tục, trigger, ràng buộc + đo tải)
+├── realtime/                       (mô phỏng SUMO + Kafka + Spark + dashboard, xem realtime/README.md)
+├── docs/bao-cao-csdl/              (khung báo cáo LaTeX tập trung vào CSDL; biên dịch: xelatex bao-cao-csdl.tex, chạy 2 lần; có sẵn bao-cao-csdl.pdf)
+├── backend/                        (API Express cho app quản lý; phục vụ luôn frontend/ cùng origin)
 │   ├── .env.example
 │   ├── .env (Tạo riêng trên máy cá nhân của mình)
 │   ├── package.json
-│   └── server.js
+│   ├── server.js                   (khởi động, thẻ số liệu, đổi lỗi DB thành 400/409)
+│   ├── auth.js                     (đăng nhập APP_USER, mật khẩu scrypt, cookie phiên ký HMAC)
+│   ├── resources.js                (10 tab -> bảng/cột của schema 20 bảng, quyền từng vai trò)
+│   ├── crud-router.js              (GET/POST/PUT/DELETE chung cho 10 tab; POST /api/scans gọi thủ tục quẹt vé)
+│   ├── create-user.js              (tạo/đặt lại mật khẩu tài khoản)
+│   ├── test/                       (test tích hợp với CSDL thật: api, quẹt vé tap_in/tap_out, helper dùng chung)
+│   └── Dockerfile
 └── frontend/
     ├── index.html
     ├── login.html
     ├── style.css
     └── app.js
+
+## \*) Chạy app quản lý (backend + frontend)
+
+```bash
+cd backend
+cp .env.example .env        # điền DB_* và SESSION_SECRET (chuỗi ngẫu nhiên >= 32 ký tự)
+npm install
+node create-user.js admin admin "Họ tên"   # nhập mật khẩu (ẩn, >= 10 ký tự)
+npm start                   # mở http://localhost:8888 (KHÔNG mở file html trực tiếp: cookie phiên cần cùng origin)
+```
+
+- Tài khoản mẫu trong `data.sql` chỉ có hash giả nên không đăng nhập được; tạo tài khoản bằng `create-user.js`.
+- Quyền: `admin` toàn quyền; `moderator` xem/thêm/sửa, quẹt vé thử; `passenger` chỉ xem các tab công khai và gửi đánh giá của chính mình. Lượt quẹt vé không ai sửa/xóa được. Server kiểm quyền, không dựa vào giao diện.
+- Test: nạp `schema.sql` + `data.sql` vào DB thử tên có chữ `test` (đổi `smart_bus_db` thành `smart_bus_test` bằng sed), rồi `DB_NAME=smart_bus_test npm test`.
+- Bản đang chạy: https://smartbus-admin.lethuc.io.vn (service `app` trong `realtime/docker-compose.yml`, xem `realtime/README.md`).

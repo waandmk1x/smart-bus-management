@@ -19,3 +19,13 @@ desktop.ini
 dist/
 build/
 .cache/
+
+# LaTeX (docs/bao-cao-csdl): chỉ giữ .tex và bản PDF cuối
+*.aux
+*.toc
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk

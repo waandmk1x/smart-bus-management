@@ -1,0 +1,846 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-01T00:02:41.887945+07:00 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="/tmp/tmp2hhpwlmo/caugiay.osm.xml"/>
+    </input>
+
+    <output>
+        <output-file value="/app/scenario/net.net.xml.gz"/>
+        <output.street-names value="true"/>
+        <ptstop-output value="/app/scenario/bus-stops.add.xml"/>
+        <ptline-output value="/tmp/tmp2hhpwlmo/ptlines.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <processing>
+        <geometry.remove value="true"/>
+        <roundabouts.guess value="true"/>
+        <edges.join value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.discard-simple value="true"/>
+        <tls.join value="true"/>
+        <tls.guess-signals value="true"/>
+        <tls.default-type value="actuated"/>
+    </tls_building>
+
+    <ramp_guessing>
+        <ramps.guess value="true"/>
+    </ramp_guessing>
+
+    <edge_removal>
+        <keep-edges.by-type value="highway.motorway,highway.motorway_link,highway.trunk,highway.trunk_link,highway.primary,highway.primary_link,highway.secondary,highway.secondary_link,highway.tertiary,highway.tertiary_link,highway.residential,highway.unclassified,highway.living_street"/>
+        <keep-edges.components value="1"/>
+        <remove-edges.isolated value="true"/>
+    </edge_removal>
+
+    <junctions>
+        <junctions.join value="true"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<ptLines xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/ptlines_file.xsd">
+    <ptLine id="12726061" name="Đại học Mỏ - Cầu Giấy - Trần Khánh Dư" line="09A" type="bus" vClass="bus" color="156,221,49" completeness="0.00" missingBefore="29" missingAfter="3"/>
+    <ptLine id="12744117" name="Mai Động - Đại học Tài nguyên và Môi trường Hà Nội" line="05" type="bus" vClass="bus" color="156,221,49" completeness="0.13" missingBefore="26" missingAfter="7">
+        <route edges="1558988757 1558988760#0 1558988762#2 1558988765#1 945783761#0 945783761#1 945783761#3 961685424#0 961661885 1563950532#0 1563950534#1 1563950535#1 1563950536#1 116432097#5 704705861 1563945037#1 1563945039#1 1568403939#0 399421784#5 399421784#6"/>
+        <busStop id="8236303281" name="Qua đối diện Viện Huyết học và truyền máu Trung ương 20m - Phạm Văn Bạch"/>
+        <busStop id="8236303297" name="Sân bóng Đồng Bông - Tôn Thất Thuyết (gần ĐH FPT)"/>
+        <busStop id="8236303305" name="Trường ĐH FPT - đường Tôn Thất Thuyết"/>
+        <busStop id="8236303317" name="Cục Đăng Kiểm Việt Nam - đường Nguyễn Hoàng"/>
+        <busStop id="8237141705" name="36 Nguyễn Hoàng"/>
+    </ptLine>
+    <ptLine id="12744118" name="Đại học Tài nguyên và Môi trường Hà Nội - Mai Động" line="05" type="bus" vClass="bus" color="156,221,49" completeness="0.11" missingBefore="7" missingAfter="27">
+        <route edges="1298330237#0 1298330237#3 1298330237#4 709780161 1563945049 1563945052 705175748 1563949826#0 1287590942#0 1563949838#0 1563949839 601519292#3 184919487#0 184919487#2 184919487#4 1568122064#0 1568122064#1 116432101#2 1432239245#0"/>
+        <busStop id="8755733276" name="Vịnh xén hè xe buýt đối diện tòa nhà PT2 - KĐT Phú Mỹ - đường Nguyễn Hoàng"/>
+        <busStop id="8755733277" name="Trước 100m ngã 4 Nguyễn Hoàng - Phạm Hùng (đối diện công ty CP Sông Đà 9)"/>
+        <busStop id="8755733278" name="Bộ Nội vụ, Bộ Tài nguyên Môi trường - 10 Tôn Thất Thuyết"/>
+        <busStop id="8755733279" name="9-11 Phạm Văn Bạch"/>
+    </ptLine>
+    <ptLine id="12756324" name="Mai Động - Sân vận động Quốc gia" line="26" type="bus" vClass="bus" color="156,221,49" completeness="0.21" missingBefore="20" missingAfter="6">
+        <route edges="1325575769#0 1165357407#1 1256457624#0 1314534274 954183008#0 701844725#0 701844725#3 615426395#0 615426395#2 615426395#4 1572145629 1572147127#2 1572147127#2 1240182990 1539929375#0 1568399451 397906315#0 397906315#1 965882632 408822902#11 408822902#14 709295445#0 709295445#2"/>
+        <busStop id="8218246214" name="148-150 Cầu Giấy"/>
+        <busStop id="8766627151" name="Ga Chùa Hà"/>
+        <busStop id="8766627152" name="370 Cầu Giấy"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="11515782291" name="Chợ Xanh"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="5485775799" name="Đối diện Đại học Thương mại - 6 Hồ Tùng Mậu (cột sau)"/>
+    </ptLine>
+    <ptLine id="12756325" name="Sân vận động Quốc gia - Mai Động" line="26" type="bus" vClass="bus" color="156,221,49" completeness="0.24" missingBefore="5" missingAfter="21">
+        <route edges="601888363#0 709290677#0 709290677#2 640034004#1 640034004#11 1539929376 1325575737#0 947077273#0 1239581822#0 1239581822#1 1572140477 1572140481#1 1572140481#1 1572140491#1 1240683351#0 157394813 1573255238#0 776703518#0 776703518#5 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2"/>
+        <busStop id="2545040669" name="Ga Lê Đức Thọ"/>
+        <busStop id="2545040560" name="Số 9 Hồ Tùng Mậu"/>
+        <busStop id="738813535" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="11672588051" name="Siêu thị điện máy PiCo - 173 Xuân Thủy"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="8766627162" name="331 Cầu Giấy"/>
+        <busStop id="11518476666" name="Đối diện tòa nhà Discovery Complex"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+    </ptLine>
+    <ptLine id="12815002" name="Bến xe Mỹ Đình - Bến xe Sơn Tây" line="157" type="bus" vClass="bus" color="17,164,113" completeness="0.02" missingAfter="43">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="12815003" name="Bến xe Sơn Tây - Bến xe Mỹ Đình" line="157" type="bus" vClass="bus" color="17,164,113" completeness="0.05" missingBefore="28" missingAfter="12">
+        <route edges="1458914359 703521534 704705861 704942289 1563948630"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="12822101" name="Bến xe Mỹ Đình - Bến xe Yên Sở" line="16" type="bus" vClass="bus" color="156,221,49" completeness="0.27" missingAfter="22">
+        <route edges="1563948630 1559049579 704959985 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1563724232 221160174 1572140477 1572140481#1 1572140481#1 1572140491#1 1240683351#0 157394813 1573255238#0 776703518#0 776703518#5 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2 704933929#0 704938984 704938983#0 35972313#0 974551789#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813535" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="8766627162" name="331 Cầu Giấy"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+        <busStop id="8813408788" name="Cầu Yên Hòa - Đối diện 1166 đường Láng"/>
+    </ptLine>
+    <ptLine id="12822102" name="Bến xe Yên Sở - Bến xe Mỹ Đình" line="16" type="bus" vClass="bus" color="156,221,49" completeness="0.24" missingBefore="13" missingAfter="6">
+        <busStop id="8218246214" name="148-150 Cầu Giấy"/>
+        <busStop id="8766627151" name="Ga Chùa Hà"/>
+        <busStop id="8766627152" name="370 Cầu Giấy"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="11515782291" name="Chợ Xanh"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="12834879" name="Bến xe Nước Ngầm - Đại học Tài chính - Ngân hàng Hà Nội (CS1)" line="60B" type="bus" vClass="bus" color="156,221,49" completeness="0.09" missingBefore="20" missingAfter="23">
+        <route edges="1458914359 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1240182989 1240344626 1563350749#0 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003243#0"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813730" name="Hè gần hầm chui cho người đi bộ qua đường khu vực cầu Mai Dịch (trước cổng trường ĐHNN 70m)"/>
+        <busStop id="8898755901" name="Tòa nhà Bắc Hà"/>
+    </ptLine>
+    <ptLine id="12845913" name="Đại học Tài chính - Ngân hàng Hà Nội (CS1) - Bến xe Nước Ngầm" line="60B" type="bus" vClass="bus" color="156,221,49" completeness="0.09" missingBefore="8" missingAfter="34">
+        <route edges="1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1563350750#0 858369194 965882631#0 772663726#0 1359074566 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630 1559049579 1559049581#0"/>
+        <busStop id="8900644425" name="126 Phạm Văn Đồng"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+    </ptLine>
+    <ptLine id="12846290" name="Cầu Giấy - Sân bay Nội Bài (điểm đỗ T1)" line="07" type="bus" vClass="bus" color="39,186,255" completeness="0.11" missingBefore="2" missingAfter="23">
+        <route edges="1325575769#0 1165357407#1 420754272#0 36082532#0 1187539403#0 1187539403#3 1240365578#0 957062227#0 957062225#0 958138889#0 842076827 842935944"/>
+        <busStop id="8218246214" name="148-150 Cầu Giấy"/>
+        <busStop id="8218246202" name="Đối diện Trường Cao đẳng Điện tử - Điện lạnh Hà Nội"/>
+        <busStop id="738815754" name="Bảo tàng Dân tộc học Việt Nam - Nguyễn Văn Huyên"/>
+    </ptLine>
+    <ptLine id="12846291" name="Sân bay Nội Bài (điểm đỗ T1) - Cầu Giấy" line="07" type="bus" vClass="bus" color="39,186,255" completeness="0.15" missingBefore="21" missingAfter="2">
+        <route edges="-842935944 954152007 883126622#0 954183038#0 956690100 37447735#0 967878673 136572163#0 136572163#3 967878684 954183040 958138886 958138885 181564349#0 -615426398#3 -615426398#2 -615426398#1 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2"/>
+        <busStop id="4699035099" name="Công viên Nghĩa Đô - 64 Nguyễn Văn Huyên"/>
+        <busStop id="-11522073219" name="33-35 Trần Đăng Ninh"/>
+        <busStop id="11518476666" name="Đối diện tòa nhà Discovery Complex"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+    </ptLine>
+    <ptLine id="12849886" name="Long Biên - Ngã Tư Sở - Cầu Giấy" line="24" type="bus" vClass="bus" color="156,221,49" completeness="0.03" missingBefore="21" missingAfter="7">
+        <route edges="605128435#0 1213248858#0 400124197#0"/>
+        <busStop id="8813408802" name="1178 Đường Láng"/>
+    </ptLine>
+    <ptLine id="12849887" name="Cầu Giấy - Ngã Tư Sở - Long Biên" line="24" type="bus" vClass="bus" color="156,221,49" completeness="0.03" missingAfter="28">
+        <busStop id="8813408788" name="Cầu Yên Hòa - Đối diện 1166 đường Láng"/>
+    </ptLine>
+    <ptLine id="12853752" name="Hoàng Liệt - Mỹ Đình" line="104" type="bus" vClass="bus" color="118,192,77" completeness="0.15" missingBefore="17" missingAfter="11">
+        <route edges="1558988757 1558988760#0 1558988762#2 1558988765#1 945783761#0 945783761#1 945783761#3 961685424#0 961661885 1563950532#0 1563950534#1 1563950535#1 1563950536#1 116432097#5 704705861 1563945037#1 1563945039#1 1568403939#0 399421784#5 399421784#6"/>
+        <busStop id="8236303281" name="Qua đối diện Viện Huyết học và truyền máu Trung ương 20m - Phạm Văn Bạch"/>
+        <busStop id="8236303297" name="Sân bóng Đồng Bông - Tôn Thất Thuyết (gần ĐH FPT)"/>
+        <busStop id="8236303305" name="Trường ĐH FPT - đường Tôn Thất Thuyết"/>
+        <busStop id="8236303317" name="Cục Đăng Kiểm Việt Nam - đường Nguyễn Hoàng"/>
+        <busStop id="8237141705" name="36 Nguyễn Hoàng"/>
+    </ptLine>
+    <ptLine id="12857158" name="Mỹ Đình - Hoàng Liệt" line="104" type="bus" vClass="bus" color="118,192,77" completeness="0.13" missingBefore="18" missingAfter="9">
+        <route edges="1298330237#0 1298330237#3 1298330237#4 709780161 1563945049 1563945052 705175748 1563949826#0 1287590942#0 1563949838#0 1563949839 601519292#3 184919487#0 184919487#2 184919487#4 1568122064#0 1568122064#1 116432101#2 1432239245#0"/>
+        <busStop id="8755733276" name="Vịnh xén hè xe buýt đối diện tòa nhà PT2 - KĐT Phú Mỹ - đường Nguyễn Hoàng"/>
+        <busStop id="8755733277" name="Trước 100m ngã 4 Nguyễn Hoàng - Phạm Hùng (đối diện công ty CP Sông Đà 9)"/>
+        <busStop id="8755733278" name="Bộ Nội vụ, Bộ Tài nguyên Môi trường - 10 Tôn Thất Thuyết"/>
+        <busStop id="8755733279" name="9-11 Phạm Văn Bạch"/>
+    </ptLine>
+    <ptLine id="12864936" name="KĐT Pháp Vân, Tứ Hiệp - Công Viên Nước Hồ Tây" line="60A" type="bus" vClass="bus" color="156,221,49" completeness="0.06" missingBefore="23" missingAfter="21">
+        <route edges="1458914359 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1240182989 1240344626 1563350749#0 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003243#0"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813730" name="Hè gần hầm chui cho người đi bộ qua đường khu vực cầu Mai Dịch (trước cổng trường ĐHNN 70m)"/>
+    </ptLine>
+    <ptLine id="12868384" name="Công Viên Nước Hồ Tây - KĐT Pháp Vân, Tứ Hiệp" line="60A" type="bus" vClass="bus" color="156,221,49" completeness="0.07" missingBefore="11" missingAfter="30">
+        <route edges="1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1563350750#0 858369194 965882631#0 772663726#0 1359074566 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630 1559049579 1559049581#0"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+    </ptLine>
+    <ptLine id="12870761" name="Công viên Nghĩa Đô - Khánh Hà (Thường Tín)" line="12" type="bus" vClass="bus" color="156,221,49" completeness="0.02" missingAfter="44">
+        <route edges="956690100 956690101#0 686200075#0 37447736#0"/>
+        <busStop id="8856191317" name="Công viên Nghĩa Đô"/>
+    </ptLine>
+    <ptLine id="12872025" name="Khánh Hà (Thường Tín) - Công viên Nghĩa Đô" line="12" type="bus" vClass="bus" color="156,221,49" completeness="0.02" missingBefore="30" missingAfter="17">
+        <route edges="180131788#0 37447737#0 957062227#0 956690100"/>
+        <busStop id="8856191317@12872025" name="Công viên Nghĩa Đô"/>
+    </ptLine>
+    <ptLine id="12886475" name="Hoài Đức - Công viên Nghĩa Đô" line="97" type="bus" vClass="bus" color="118,192,77" completeness="0.29" missingBefore="20" missingAfter="4">
+        <route edges="1298330237#0 1298330237#3 1298330237#4 709780161 1563945049 1563945052 705175748 1563737752 1563737756 -1563954632#2 -1563954634#0 -570591936#0 -1563954637#0 -601900551#0 -1563954640#1 -1563954640#0 -1563958083#1 -1563954645#1 -1563954645#0 -1563954642#0 -1571237443 601921049 1571259914 1571257893#0 1573336017#0 1573336018 -958138882 -157394824#19 -157394824#15 -157394824#11 -157394824#9 -157394824#7 -157394824#5 -157394824#2 37863217#0 37863217#2 37863217#3 37863217#5 37863217#6 37863217#8 1226381524#0 221159061#0 221159061#3 958138885 967878671 967878672 330357141 954183040 1117521890#0 184919490#1 184919490#2 184919490#3 184919490#7 958138888#0 958138888#1 -157338919#7 -157338919#5 -157338919#3 -157338919#2 -157338919#1 -157338919#0 -967878675#1 -1210694697#3 954183038#0 956690100"/>
+        <busStop id="8755733276" name="Vịnh xén hè xe buýt đối diện tòa nhà PT2 - KĐT Phú Mỹ - đường Nguyễn Hoàng"/>
+        <busStop id="8755733277" name="Trước 100m ngã 4 Nguyễn Hoàng - Phạm Hùng (đối diện công ty CP Sông Đà 9)"/>
+        <busStop id="-8865361293" name="Đối diện Chi cục Thi hành án quận Cầu Giấy"/>
+        <busStop id="-8865361294" name="Đối diện Trường Trung học cơ sở Cầu Giấy"/>
+        <busStop id="-8865361295" name="Trước nhà 29 Trương Công Giai"/>
+        <busStop id="8865361296" name="Qua ngõ 38 Trần Quý Kiên 30m"/>
+        <busStop id="8865361297" name="171-173 Trần Đăng Ninh"/>
+        <busStop id="8865361298" name="B5 Làng Quốc tế Thăng Long"/>
+        <busStop id="-8865361300" name="Giữa nhà 181 Tô Hiệu (Đối diện Trung học cơ sở Nghĩa Tân)"/>
+        <busStop id="8856191317@12872025" name="Công viên Nghĩa Đô"/>
+    </ptLine>
+    <ptLine id="12886476" name="Công viên Nghĩa Đô - Hoài Đức" line="97" type="bus" vClass="bus" color="118,192,77" completeness="0.35" missingAfter="22">
+        <route edges="956690100 956690101#0 1240365578#0 957062227#0 957062225#0 1210694697#0 967878675#0 157338919#0 157338919#1 157338919#2 157338919#3 157338919#4 157338919#6 958138891#0 1240365576#0 958138884#0 958138884#1 -1226381524#1 -37863217#8 -37863217#7 -37863217#5 -37863217#4 -37863217#2 -37863217#1 157394824#0 157394824#3 157394824#6 157394824#8 157394824#10 157394824#12 157394824#16 1573336020#0 687669333 1131469494 1573336610#0 1571260992#0 1571259918 1571237443 295514386 1563954642#1 1563954645#1 1563958083#0 1563958083#2 1563954640#1 1563954639#0 601900551#1 1563954637#1 570591936#1 1563954634#1 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 600510444 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 1563945037#1 1563945039#1 1568403939#0 399421784#5 399421784#6"/>
+        <busStop id="8856191317" name="Công viên Nghĩa Đô"/>
+        <busStop id="8865361299" name="Trường Trung học cơ sở Nghĩa Tân - Đối diện 179 Tô Hiệu"/>
+        <busStop id="-8865361302" name="Trung tâm thể dục thể thao quận Cầu Giấy"/>
+        <busStop id="8865361303" name="Trước nhà 20 Trương Công Giai"/>
+        <busStop id="8865361304" name="Qua trường Trung học cơ sở Cầu Giấy 50m"/>
+        <busStop id="8865361305" name="Chi cục Thi hành án quận Cầu Giấy"/>
+        <busStop id="8865361306" name="Qua ngõ 86 Duy Tân 30m"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+        <busStop id="8236303317" name="Cục Đăng Kiểm Việt Nam - đường Nguyễn Hoàng"/>
+        <busStop id="8237141705" name="36 Nguyễn Hoàng"/>
+    </ptLine>
+    <ptLine id="12921723" name="Trần Khánh Dư - Công viên Thống Nhất - Bến xe Mỹ Đình" line="09B" type="bus" vClass="bus" color="156,221,49" completeness="0.28" missingBefore="13" missingAfter="10">
+        <route edges="1325575769#0 1165357407#1 1256457624#0 1314534274 954183008#0 701844725#0 701844725#3 615426395#0 615426395#2 615426395#4 1572145629 1572147127#2 1572147127#2 1240182990 1539929375#0 1568399451 772663726#0 1359074566 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630"/>
+        <busStop id="8218246214" name="148-150 Cầu Giấy"/>
+        <busStop id="8766627151" name="Ga Chùa Hà"/>
+        <busStop id="8766627152" name="370 Cầu Giấy"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="11515782291" name="Chợ Xanh"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+    </ptLine>
+    <ptLine id="12921963" name="Bến xe Mỹ Đình - Công viên Thống Nhất - Trần Khánh Dư" line="09B" type="bus" vClass="bus" color="156,221,49" completeness="0.31" missingAfter="20">
+        <route edges="1563948630 1559049579 704959985 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1563724232 221160174 1572140477 1572140481#1 1572140481#1 1572140491#1 1240683351#0 157394813 1573255238#0 776703518#0 776703518#5 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813535" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="11672588051" name="Siêu thị điện máy PiCo - 173 Xuân Thủy"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="8766627162" name="331 Cầu Giấy"/>
+        <busStop id="11518476666" name="Đối diện tòa nhà Discovery Complex"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+    </ptLine>
+    <ptLine id="12925243" name="Bến xe Yên Nghĩa - Bến xe Nam Thăng Long" line="27" type="bus" vClass="bus" color="39,186,255" completeness="0.14" missingBefore="23" missingAfter="15">
+        <route edges="1325575769#0 1165357407#1 1256457624#0 1314534274 954183008#0 701844725#0 701844725#3 615426395#0 615426395#2 615426395#4 1572145629 1572147127#2 1572147127#2 1568403654 1240344626 1563350749#0 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003243#0"/>
+        <busStop id="8218246214" name="148-150 Cầu Giấy"/>
+        <busStop id="8766627151" name="Ga Chùa Hà"/>
+        <busStop id="8766627152" name="370 Cầu Giấy"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="8898755901" name="Tòa nhà Bắc Hà"/>
+    </ptLine>
+    <ptLine id="12926933" name="Bến xe Nam Thăng Long - Bến xe Yên Nghĩa" line="27" type="bus" vClass="bus" color="39,186,255" completeness="0.14" missingBefore="3" missingAfter="34">
+        <route edges="1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1563350750#0 858369194 965882631#0 772663726#0 947077273#0 1239581822#0 1239581822#1 1572140477 1572140481#1 1572140481#1 1572140491#1 1240683351#0 157394813 1573255238#0 776703518#0 776703518#5 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2"/>
+        <busStop id="8900644425" name="126 Phạm Văn Đồng"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="738813535" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="8766627162" name="331 Cầu Giấy"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+    </ptLine>
+    <ptLine id="12928807" name="Bến xe Giáp Bát - Tân Lập" line="29" type="bus" vClass="bus" color="156,221,49" completeness="0.09" missingBefore="23" missingAfter="18">
+        <route edges="1458914359 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1568399451 397906315#0 397906315#1 965882632 408822902#11 408822902#14 709295445#0 709295445#2"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="13254325489" name="32 Hồ Tùng Mậu"/>
+        <busStop id="5485775798" name="Ga Lê Đức Thọ"/>
+    </ptLine>
+    <ptLine id="12940938" name="Tân Lập - Bến xe Giáp Bát" line="29" type="bus" vClass="bus" color="156,221,49" completeness="0.10" missingBefore="17" missingAfter="20">
+        <route edges="709290678#0 709290677#0 709290677#2 640034004#1 640034004#11 1539929376 1325575737#0 1359074566 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630 1559049579 1559049581#0"/>
+        <busStop id="2545040669" name="Ga Lê Đức Thọ"/>
+        <busStop id="2545040560" name="Số 9 Hồ Tùng Mậu"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+    </ptLine>
+    <ptLine id="12969815" name="Trần Khánh Dư - Nhổn" line="49" type="bus" vClass="bus" color="156,221,49" completeness="0.17" missingBefore="12" missingAfter="18">
+        <route edges="1325575769#0 1165357407#1 1256457624#0 1314534274 954183008#0 701844725#0 701844725#3 615426395#0 615426395#2 615426395#4 1572145629 1572147127#2 1240182990 1539929375#0 1568399451 397906315#0 397906315#1 965882632 408822902#11 408822902#14 709295445#0 709295445#2"/>
+        <busStop id="8218246214" name="148-150 Cầu Giấy"/>
+        <busStop id="8766627151" name="Ga Chùa Hà"/>
+        <busStop id="8766627152" name="370 Cầu Giấy"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="5485775799" name="Đối diện Đại học Thương mại - 6 Hồ Tùng Mậu (cột sau)"/>
+    </ptLine>
+    <ptLine id="12978619" name="Nhổn - Trần Khánh Dư" line="49" type="bus" vClass="bus" color="156,221,49" completeness="0.22" missingBefore="10" missingAfter="19">
+        <route edges="709290678#0 709290677#0 709290677#2 640034004#1 640034004#11 1539929376 1325575737#0 947077273#0 1239581822#0 1239581822#1 1572140477 1572140481#1 1572140481#1 1572140491#1 1240683351#0 157394813 1573255238#0 776703518#0 776703518#5 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2"/>
+        <busStop id="2545040669" name="Ga Lê Đức Thọ"/>
+        <busStop id="2545040560" name="Số 9 Hồ Tùng Mậu"/>
+        <busStop id="738813535" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="11672588051" name="Siêu thị điện máy PiCo - 173 Xuân Thủy"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="8766627162" name="331 Cầu Giấy"/>
+        <busStop id="11518476666" name="Đối diện tòa nhà Discovery Complex"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+    </ptLine>
+    <ptLine id="12994669" name="Mỹ Đình - Nội Bài" line="109" type="bus" vClass="bus" color="39,186,255" completeness="0.14" missingAfter="30">
+        <route edges="1563948630 1559049579 704959985 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1240182989 1240344626 1563350749#0 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003243#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813730" name="Hè gần hầm chui cho người đi bộ qua đường khu vực cầu Mai Dịch (trước cổng trường ĐHNN 70m)"/>
+        <busStop id="8898755901" name="Tòa nhà Bắc Hà"/>
+    </ptLine>
+    <ptLine id="12996764" name="Nội Bài - Mỹ Đình" line="109" type="bus" vClass="bus" color="39,186,255" completeness="0.19" missingBefore="20" missingAfter="2">
+        <route edges="1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1563350750#0 858369194 965882631#0 772663726#0 1359074566 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630"/>
+        <busStop id="8900644425" name="126 Phạm Văn Đồng"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="12997261" name="Công viên Nước Hồ Tây - Cổ Nhuế (Học viện Cảnh sát)" line="13" type="bus" vClass="bus" color="118,192,77" completeness="0.21" missingBefore="10" missingAfter="9">
+        <route edges="964350830#0 954183037#0 954183037#1-AddedOnRampEdge 954183037#1 883126622#0 1210694697#0 967878675#0 157338919#0 157338919#1 157338919#2 157338919#3 157338919#4 157338919#6 1292780147#0 1292780147#5 1292780147#6 1292780147#9 1292780147#12 1292780148#0 1292780148#1 1292780148#3 810684489#0 810684489#2 1098003231#0 1098003238#0 1098003237 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1563350750#0 858369194 1568458037 965882632 408822902#11 408822902#14 709295445#0 709295445#2"/>
+        <busStop id="8865361299" name="Trường Trung học cơ sở Nghĩa Tân - Đối diện 179 Tô Hiệu"/>
+        <busStop id="8934749282" name="Trường Trung cấp Tư thục Kinh tế Công nghệ Nguyễn Bình Khiêm - Số 6 Trần Quốc Hoàn"/>
+        <busStop id="8934749280" name="Câu lạc bộ rèn luyện sức khỏe Công đoàn Bộ ngoại Giao - Đối diện 77 Trần Quốc Hoàn"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="5485775799" name="Đối diện Đại học Thương mại - 6 Hồ Tùng Mậu (cột sau)"/>
+    </ptLine>
+    <ptLine id="13004750" name="Duyên Thái - Bến xe Mỹ Đình" line="21B" type="bus" vClass="bus" color="156,221,49" completeness="0.05" missingBefore="35" missingAfter="4">
+        <route edges="1458914359 703521534 704705861 704942289 1563948630"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="13004751" name="Bến xe Mỹ Đình - Duyên Thái" line="21B" type="bus" vClass="bus" color="156,221,49" completeness="0.02" missingAfter="40">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="13012866" name="Bến xe Mỹ Đình - Hòa Lạc - Xuân Mai" line="88" type="bus" vClass="bus" color="39,186,255" completeness="0.02" missingAfter="61">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="13013860" name="Xuân Mai - Hòa Lạc - Bến xe Mỹ Đình" line="88" type="bus" vClass="bus" color="39,186,255" completeness="0.03" missingBefore="51" missingAfter="6">
+        <route edges="1458914359 703521534 704705861 704942289 1563948630"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="13025124" name="Bến xe Nước Ngầm - Đông Ngạc - Đại học Mỏ" line="28" type="bus" vClass="bus" color="156,221,49" completeness="0.14" missingBefore="14" missingAfter="17">
+        <route edges="1325575769#0 1165357407#1 1256457624#0 1314534274 954183008#0 701844725#0 701844725#3 615426398#0 615426398#2 615426398#3 37447734#0 967878672 184919488#0 184919488#1 600054866#0 -136572164#5 -136572164#4 -136572164#3 157338919#0 157338919#1 157338919#2 157338919#3 157338919#4 157338919#6 -221158908#11 -221158908#3 -221158908#2 -221158908#1 -221158908#0 1506408949#0"/>
+        <busStop id="8218246214" name="148-150 Cầu Giấy"/>
+        <busStop id="8766627151" name="Ga Chùa Hà"/>
+        <busStop id="11522073217" name="32-34 Trần Đăng Ninh"/>
+        <busStop id="8865361299" name="Trường Trung học cơ sở Nghĩa Tân - Đối diện 179 Tô Hiệu"/>
+        <busStop id="-8954351032" name="Đối diện Ký túc xá trường Đảng Nguyễn Ái Quốc"/>
+    </ptLine>
+    <ptLine id="13025125" name="Đại học Mỏ - Đông Ngạc - Bến xe Nước Ngầm" line="28" type="bus" vClass="bus" color="156,221,49" completeness="0.12" missingBefore="8" missingAfter="29">
+        <route edges="615426398#0 615426398#2 615426398#3 -967878674#3 -967878674#1 -967878674#0 -1226379263 -136572164#5 -136572164#4 -136572164#3 157338919#0 157338919#1 157338919#2 157338919#3 157338919#4 157338919#6 -221158908#11 -221158908#3 -221158908#2 -221158908#1 -221158908#0 1506408949#0"/>
+        <busStop id="-8954351045" name="Bãi đỗ xe Dịch Vọng"/>
+        <busStop id="8865361300" name="Giữa nhà 181 Tô Hiệu (Đối diện Trung học cơ sở Nghĩa Tân)"/>
+        <busStop id="11522073219" name="33-35 Trần Đăng Ninh"/>
+        <busStop id="11518476666" name="Đối diện tòa nhà Discovery Complex"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+    </ptLine>
+    <ptLine id="13088554" name="Đô Nghĩa - Cầu Giấy" line="105" type="bus" vClass="bus" color="118,192,77" completeness="0.03" missingBefore="23" missingAfter="16">
+        <route edges="-1292662269#8 163053434#0"/>
+        <busStop id="8950695178" name="Đối diện 369 Nguyễn Khang"/>
+    </ptLine>
+    <ptLine id="13091438" name="Cầu Giấy - Đô Nghĩa" line="105" type="bus" vClass="bus" color="118,192,77" completeness="0.03" missingAfter="37">
+        <route edges="704933929#0 704938984 704938983#0 -687373726#1 1292662269#0"/>
+        <busStop id="8813408788" name="Cầu Yên Hòa - Đối diện 1166 đường Láng"/>
+    </ptLine>
+    <ptLine id="13106487" name="Bến xe Mỹ Đình - Hương Sơn" line="103A" type="bus" vClass="bus" color="39,186,255" completeness="0.01" missingAfter="89">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="13106488" name="Hương Sơn - Bến xe Mỹ Đình" line="103A" type="bus" vClass="bus" color="39,186,255" completeness="0.02" missingBefore="80" missingAfter="12">
+        <route edges="1458914359 703521534 704705861 704942289 1563948630"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="13113492" name="Mỹ Đình - Núi Đôi" line="56A" type="bus" vClass="bus" color="39,186,255" completeness="0.07" missingBefore="30" missingAfter="8">
+        <route edges="709290678#0 709290677#0 709290677#2 640034004#1 640034004#11 1539929376 1325575737#0 947077273#0 947077259#0 1240182989 1240344626 1563350749#0 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003243#0"/>
+        <busStop id="2545040669" name="Ga Lê Đức Thọ"/>
+        <busStop id="738813730" name="Hè gần hầm chui cho người đi bộ qua đường khu vực cầu Mai Dịch (trước cổng trường ĐHNN 70m)"/>
+        <busStop id="8898755901" name="Tòa nhà Bắc Hà"/>
+    </ptLine>
+    <ptLine id="13113493" name="Núi Đôi - Mỹ Đình" line="56A" type="bus" vClass="bus" color="39,186,255" completeness="0.07" missingBefore="32" missingAfter="6">
+        <route edges="1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1563350750#0 858369194 1568458037 965882632 408822902#11 408822902#14 709295445#0 709295445#2"/>
+        <busStop id="5485775799" name="Đối diện Đại học Thương mại - 6 Hồ Tùng Mậu (cột sau)"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="8900644425" name="126 Phạm Văn Đồng"/>
+    </ptLine>
+    <ptLine id="13113495" name="Bến xe Mỹ Đình - Xuân Khanh" line="74" type="bus" vClass="bus" color="156,221,49" completeness="0.02" missingAfter="59">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="13113496" name="Xuân Khanh - Bến xe Mỹ Đình" line="74" type="bus" vClass="bus" color="156,221,49" completeness="0.04" missingBefore="55">
+        <route edges="1458914359 703521534 704705861 704942289 1563948630"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="13509466" name="Mỹ Đình (Hàm Nghi) - Khu đô thị Ocean Park" line="E03" type="bus" vClass="bus" color="156,221,49" completeness="0.05" missingBefore="4" missingAfter="36">
+        <route edges="1298330237#0 1298330237#3 1298330237#4 709780161 1563945049 1563945052 704942289 1563948630 1559049579 1559049581#0"/>
+        <busStop id="8755733276" name="Vịnh xén hè xe buýt đối diện tòa nhà PT2 - KĐT Phú Mỹ - đường Nguyễn Hoàng"/>
+        <busStop id="8755733277" name="Trước 100m ngã 4 Nguyễn Hoàng - Phạm Hùng (đối diện công ty CP Sông Đà 9)"/>
+    </ptLine>
+    <ptLine id="13509467" name="Khu đô thị Ocean Park - Mỹ Đình (Hàm Nghi)" line="E03" type="bus" vClass="bus" color="156,221,49" completeness="0.05" missingBefore="27" missingAfter="14">
+        <route edges="1458914359 703521534 1563949826#0 116432097#5 704705861 1563945037#1 1563945039#1 1568403939#0 399421784#5 399421784#6"/>
+        <busStop id="8236303317" name="Cục Đăng Kiểm Việt Nam - đường Nguyễn Hoàng"/>
+        <busStop id="8237141705" name="36 Nguyễn Hoàng"/>
+    </ptLine>
+    <ptLine id="13534191" name="Long Biên - Cầu Giấy - Khu đô thị Smart City" line="E05" type="bus" vClass="bus" color="156,221,49" completeness="0.21" missingBefore="9" missingAfter="18">
+        <route edges="1325575769#0 1165357407#1 1256457624#0 1314534274 954183008#0 701844725#0 701844725#3 615426395#0 615426395#2 615426395#4 1572145629 1572147127#2 1572147127#2 1240182990 1539929375#0 1568399451 772663726#0 1359074566 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630 1559049579 1559049581#0"/>
+        <busStop id="8218246214" name="148-150 Cầu Giấy"/>
+        <busStop id="8766627151" name="Ga Chùa Hà"/>
+        <busStop id="8766627152" name="370 Cầu Giấy"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+    </ptLine>
+    <ptLine id="13534192" name="Khu đô thị Smart City - Cầu Giấy - Long Biên" line="E05" type="bus" vClass="bus" color="156,221,49" completeness="0.22" missingBefore="11" missingAfter="17">
+        <route edges="1458914359 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1563724232 221160174 1572140477 1572140481#1 1572140481#1 1572140491#1 1240683351#0 157394813 1573255238#0 776703518#0 776703518#5 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2"/>
+        <busStop id="8813408786" name="Đối diện Bến xe khách Mỹ Đình (cột sau)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813535" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="11672588051" name="Siêu thị điện máy PiCo - 173 Xuân Thủy"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="8766627162" name="331 Cầu Giấy"/>
+        <busStop id="11518476666" name="Đối diện tòa nhà Discovery Complex"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+    </ptLine>
+    <ptLine id="13556165" name="Cầu Diễn - Khu đô thị Linh Đàm" line="84" type="bus" vClass="bus" color="118,192,77" completeness="0.11" missingBefore="6" missingAfter="28">
+        <route edges="1218677283#0 -954882996#1 -600552173#0 -1012665686#3 -600100481#1 1563945049 1563945052 704942289 1563948630 1559049579 1559049581#0"/>
+        <busStop id="-9342635852" name="Qua UBND phường Mỹ Đình 1"/>
+        <busStop id="-9342635853" name="Trường Tiểu học Mỹ Đình 2"/>
+        <busStop id="8755733277" name="Trước 100m ngã 4 Nguyễn Hoàng - Phạm Hùng (đối diện công ty CP Sông Đà 9)"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="13556166" name="Khu đô thị Linh Đàm - Cầu Diễn" line="84" type="bus" vClass="bus" color="118,192,77" completeness="0.12" missingBefore="24" missingAfter="6">
+        <route edges="1458914359 703521534 1563949826#0 116432097#5 704705861 1563945037#1 1563945039#1 1563945049 621097375#0 -159957041 1119187735#0 600552173#1 -1218677283#4"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8236303317" name="Cục Đăng Kiểm Việt Nam - đường Nguyễn Hoàng"/>
+        <busStop id="9342635877" name="Qua UBND phường Mỹ Đình 1"/>
+        <busStop id="-8838269688" name="Trường Trung học cơ sở-Trung học phổ thông Trần Quốc Tuấn"/>
+    </ptLine>
+    <ptLine id="13578721" name="Bến xe Mỹ Đình - Khu đô thị Ocean Park" line="E01" type="bus" vClass="bus" color="156,221,49" completeness="0.03" missingAfter="33">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="13578722" name="Khu đô thị Ocean Park - Bến xe Mỹ Đình" line="E01" type="bus" vClass="bus" color="156,221,49" completeness="0.06" missingBefore="29" missingAfter="3">
+        <route edges="1458914359 703521534 704705861 704942289 1563948630"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+    </ptLine>
+    <ptLine id="14125256" name="Nam Thăng Long - Khu đô thị Times City" line="E08" type="bus" vClass="bus" color="156,221,49" completeness="0.03" missingBefore="1" missingAfter="30">
+        <route edges="-842935944 954152007 883126622#0 954183038#0 956690100 956690101#0 686200075#0 37447736#0"/>
+        <busStop id="4699035099" name="Công viên Nghĩa Đô - 64 Nguyễn Văn Huyên"/>
+    </ptLine>
+    <ptLine id="14125372" name="Khu đô thị Times City - Nam Thăng Long" line="E08" type="bus" vClass="bus" color="156,221,49" completeness="0.03" missingBefore="16" missingAfter="13">
+        <route edges="180131788#0 37447737#0 957062227#0 957062225#0 958138889#0 842076827 842935944"/>
+        <busStop id="738815754" name="Bảo tàng Dân tộc học Việt Nam - Nguyễn Văn Huyên"/>
+    </ptLine>
+    <ptLine id="14745461" name="Bến xe Giáp Bát - Nhổn" line="32" type="bus" vClass="bus" color="39,186,255" completeness="0.16" missingBefore="14" missingAfter="17">
+        <route edges="1325575769#0 1165357407#1 1256457624#0 1314534274 954183008#0 701844725#0 701844725#3 615426395#0 615426395#2 615426395#4 1572147127#2 1572147127#2 1240182990 1539929375#0 1568399451 397906315#0 397906315#1 965882632 408822902#11 408822902#14 709295445#0 709295445#2"/>
+        <busStop id="8218246214" name="148-150 Cầu Giấy"/>
+        <busStop id="8766627151" name="Ga Chùa Hà"/>
+        <busStop id="8766627152" name="370 Cầu Giấy"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="5485775798" name="Ga Lê Đức Thọ"/>
+    </ptLine>
+    <ptLine id="14745594" name="Nhổn - Bến xe Giáp Bát" line="32" type="bus" vClass="bus" color="39,186,255" completeness="0.18" missingBefore="7" missingAfter="21">
+        <route edges="709290678#0 709290677#0 709290677#2 640034004#1 640034004#11 1539929376 1325575737#0 947077273#0 1239581822#0 1239581822#1 157394813 1573255238#0 776703518#0 776703518#5 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2"/>
+        <busStop id="2545040669" name="Ga Lê Đức Thọ"/>
+        <busStop id="2545040560" name="Số 9 Hồ Tùng Mậu"/>
+        <busStop id="738813535@14745594" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="8766627162" name="331 Cầu Giấy"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+    </ptLine>
+    <ptLine id="16278371" name="Bến xe Mỹ Đình - Hồng Quang - Hương Sơn" line="103B" type="bus" vClass="bus" color="39,186,255" completeness="0.01" missingAfter="92">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="17024185" name="Cổ Nhuế (Học viện Cảnh sát) - Công viên nước Hồ Tây" line="13" type="bus" vClass="bus" color="118,192,77" completeness="0.25" missingBefore="8" missingAfter="10">
+        <route edges="709290678#0 709290677#0 709290677#2 640034004#1 640034004#11 1539929376 1325575737#0 947077273#0 947077259#0 1240182989 1240344626 1563350749#0 954183015#0 -810684489#9 -810684489#1 -1292780148#4 -1292780148#2 -1292780148#0 -1292780147#13 -1292780147#11 -1292780147#8 -1292780147#5 -1292780147#4 -157338919#7 -157338919#5 -157338919#3 -157338919#2 -157338919#1 -157338919#0 -967878675#1 -1210694697#3 958138889#0 883126623#0 883126623#0-AddedOffRampEdge 883126623#2 842935946#0"/>
+        <busStop id="738815378" name="Đại học Thương Mại - Hồ Tùng Mậu (cột sau)"/>
+        <busStop id="2545040560" name="Số 9 Hồ Tùng Mậu"/>
+        <busStop id="738813730" name="Hè gần hầm chui cho người đi bộ qua đường khu vực cầu Mai Dịch (trước cổng trường ĐHNN 70m)"/>
+        <busStop id="-8934749250" name="81 Trần Quốc Hoàn"/>
+        <busStop id="-8934749256" name="Cột điện giữa nhà 19-21 Trần Quốc Hoàn"/>
+        <busStop id="-8865361300" name="Giữa nhà 181 Tô Hiệu (Đối diện Trung học cơ sở Nghĩa Tân)"/>
+    </ptLine>
+    <ptLine id="17035851" name="Khu đô thị Gamuda - Bến xe Mỹ Đình" line="30" type="bus" vClass="bus" color="156,221,49" completeness="0.06" missingBefore="31" missingAfter="2">
+        <route edges="1458914359 703521534 704705861 1563948630"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+    </ptLine>
+    <ptLine id="17036128" name="Bến xe Mỹ Đình - Khu đô thị Gamuda" line="30" type="bus" vClass="bus" color="156,221,49" completeness="0.03" missingAfter="33">
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="17036129" name="Cụm Công nghiệp Thanh Oai - Xuân Đỉnh" line="33" type="bus" vClass="bus" color="156,221,49" completeness="0.07" missingBefore="29" missingAfter="11">
+        <route edges="1458914359 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1240182989 1240344626 1563350749#0 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003240#0"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="8898755901" name="Tòa nhà Bắc Hà"/>
+    </ptLine>
+    <ptLine id="17038652" name="Xuân Đỉnh - Cụm công nghiệp Thanh Oai" line="33" type="bus" vClass="bus" color="156,221,49" completeness="0.09" missingBefore="10" missingAfter="29">
+        <route edges="1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1178012523 1361646387 1562107304 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630 1559049579 1559049581#0"/>
+        <busStop id="8900644425" name="126 Phạm Văn Đồng"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="7298159285@17038652" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+    </ptLine>
+    <ptLine id="17038653" name="Bến xe Mỹ Đình - Bến xe Gia Lâm" line="34" type="bus" vClass="bus" color="156,221,49" completeness="0.31" missingAfter="20">
+        <route edges="1563948630 1559049579 704959985 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1563724232 221160174 157394813 1573255238#0 776703518#0 776703518#5 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813535@17038653" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="11672588051" name="Siêu thị điện máy PiCo - 173 Xuân Thủy"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="8766627162" name="331 Cầu Giấy"/>
+        <busStop id="11518476666" name="Đối diện tòa nhà Discovery Complex"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+    </ptLine>
+    <ptLine id="17038654" name="Bến xe Gia Lâm - Bến xe Mỹ Đình" line="34" type="bus" vClass="bus" color="156,221,49" completeness="0.32" missingBefore="19">
+        <route edges="1325575769#0 1165357407#1 1256457624#0 1314534274 954183008#0 701844725#0 701844725#3 615426395#0 615426395#2 615426395#4 1572147127#2 1572147127#2 1240182990 1539929375#0 1568399451 772663726#0 1359074566 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630"/>
+        <busStop id="8218246214" name="148-150 Cầu Giấy"/>
+        <busStop id="8766627151" name="Ga Chùa Hà"/>
+        <busStop id="8766627152" name="370 Cầu Giấy"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="11515782291@17038654" name="Chợ Xanh"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="17038656" name="Trần Khánh Dư - Nam Thăng Long" line="35A" type="bus" vClass="bus" color="39,186,255" completeness="0.11" missingBefore="25" missingAfter="8">
+        <route edges="1458914359 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1240182989 1240344626 1563350749#0 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003243#0"/>
+        <busStop id="8813408786" name="Đối diện Bến xe khách Mỹ Đình (cột sau)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813730" name="Hè gần hầm chui cho người đi bộ qua đường khu vực cầu Mai Dịch (trước cổng trường ĐHNN 70m)"/>
+        <busStop id="8898755901" name="Tòa nhà Bắc Hà"/>
+    </ptLine>
+    <ptLine id="17038657" name="Nam Thăng Long - Trần Khánh Dư" line="35A" type="bus" vClass="bus" color="39,186,255" completeness="0.11" missingBefore="6" missingAfter="26">
+        <route edges="1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1178012523 1361646387 1562107304 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630 1559049579 1559049581#0"/>
+        <busStop id="8900644425" name="126 Phạm Văn Đồng"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="7298159285@17038652" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+    </ptLine>
+    <ptLine id="17038831" name="Tân Xuân - Mai Động" line="38" type="bus" vClass="bus" color="156,221,49" completeness="0.05" missingBefore="9" missingAfter="28">
+        <route edges="842935947#0 954183037#0 954183037#1-AddedOnRampEdge 954183037#1 883126622#0 954183038#0 956690100 956690101#0 686200075#0 37447736#0"/>
+        <busStop id="7294698386" name="247-249 Hoàng Quốc Việt"/>
+        <busStop id="4699035099" name="Công viên Nghĩa Đô - 64 Nguyễn Văn Huyên"/>
+    </ptLine>
+    <ptLine id="17038832" name="Mai Động - Tân Xuân" line="38" type="bus" vClass="bus" color="156,221,49" completeness="0.03" missingBefore="24" missingAfter="13">
+        <route edges="180131788#0 37447737#0 957062227#0 957062225#0 958138889#0 883126623#0 883126623#0-AddedOffRampEdge 883126623#2 1239628943#0"/>
+        <busStop id="738815754" name="Bảo tàng Dân tộc học Việt Nam - Nguyễn Văn Huyên"/>
+    </ptLine>
+    <ptLine id="17038834" name="Công viên Nghĩa Đô - Mai Động" line="39" type="bus" vClass="bus" color="156,221,49" completeness="0.17" missingAfter="38">
+        <route edges="956690100 37447735#0 967878673 136572163#0 136572163#3 967878684 954183040 1117521890#0 184919490#1 184919490#2 184919490#3 184919490#7 1573604661 1572351283#2 1572351296 1572351294#0 1572145629 1572147127#2 1572147127#2 1240182990 1539929375#0 1568399451 772663726#0 1359074566 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630 1559049579 1559049581#0"/>
+        <busStop id="8856191317" name="Công viên Nghĩa Đô"/>
+        <busStop id="8865361298" name="B5 Làng Quốc tế Thăng Long"/>
+        <busStop id="11524039235" name="Cổng vào KTX Học viện Báo chí tuyên truyền"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="11515782291" name="Chợ Xanh"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+    </ptLine>
+    <ptLine id="17038967" name="Mai Động - Công viên Nghĩa Đô" line="39" type="bus" vClass="bus" color="156,221,49" completeness="0.16" missingBefore="41" missingAfter="1">
+        <route edges="1458914359 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1563724232 221160174 1572140477 1572140481#1 1572140481#1 1572140491#1 1240683351#0 1572351270#0 148202856#2 148202856#3 221159206#0 958138884#0 958138884#1 221159061#0 221159061#3 958138885 967878671 967878672 184919488#0 184919488#1 -967878673 420754266#1 1240365578#0 957062227#0 956690100"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813535" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="11672588051" name="Siêu thị điện máy PiCo - 173 Xuân Thủy"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="11524139305" name="Nhà văn hóa quận Cầu Giấy"/>
+        <busStop id="8865361297" name="171-173 Trần Đăng Ninh"/>
+        <busStop id="8856191317@12872025" name="Công viên Nghĩa Đô"/>
+    </ptLine>
+    <ptLine id="17040414" name="Bến xe Mỹ Đình - Thị trấn Đông Anh" line="46" type="bus" vClass="bus" color="yellow" completeness="0.16" missingAfter="26">
+        <route edges="1563948630 1559049579 704959985 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1240182989 1240344626 1563350749#0 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003243#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813730" name="Hè gần hầm chui cho người đi bộ qua đường khu vực cầu Mai Dịch (trước cổng trường ĐHNN 70m)"/>
+        <busStop id="8898755901" name="Tòa nhà Bắc Hà"/>
+    </ptLine>
+    <ptLine id="17040415" name="Thị trấn Đông Anh - Bến xe Mỹ Đình" line="46" type="bus" vClass="bus" color="yellow" completeness="0.15" missingBefore="24" missingAfter="5">
+        <route edges="1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1178012523 1361646387 1562107304 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630"/>
+        <busStop id="8900644425" name="126 Phạm Văn Đồng"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="7298159285@17038652" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="17044791" name="Bến Xe Gia Lâm - Trần Vỹ (Học viện Tư Pháp)" line="51" type="bus" vClass="bus" color="39,186,255" completeness="0.29" missingBefore="19" missingAfter="8">
+        <route edges="1558988757 1558988760#0 1558988762#2 1558988765#1 945783761#0 945783761#1 945783761#3 116432102#0 116432102#2 116432102#4 1241275766 1573509761#0 1573510759 1131469493#1 1131469493#4 709804808#0 157394813 1573255238#0 615426395#4 1572145629 1572147127#2 1572147127#2 1240182990 1539929375#0 1568399451 397906315#0 397906315#1 965882632 408822902#11 408822902#14 1567488939 1566423766 1240683350"/>
+        <busStop id="8236303281" name="Qua đối diện Viện Huyết học và truyền máu Trung ương 20m - Phạm Văn Bạch"/>
+        <busStop id="4914822621" name="Qua vòng xuyến ngã tư Trần Thái Tông - Tôn Thất Thuyết 70m"/>
+        <busStop id="8895739838" name="Đối diện 89 Trần Thái Tông"/>
+        <busStop id="8895739839" name="Đối diện 64 Trần Thái Tông"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="11515782291" name="Chợ Xanh"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="5485775799" name="Đối diện Đại học Thương mại - 6 Hồ Tùng Mậu (cột sau)"/>
+        <busStop id="11527354915" name="58 Trần Vỹ"/>
+        <busStop id="11527354916" name="Học viện Tư pháp - Tuyến 51"/>
+        <busStop id="13254325489" name="32 Hồ Tùng Mậu"/>
+    </ptLine>
+    <ptLine id="17044792" name="Trần Vỹ (Học viện Tư pháp) - Bến xe Gia Lâm" line="51" type="bus" vClass="bus" color="39,186,255" completeness="0.26" missingAfter="31">
+        <route edges="1240683350 1567491155#2 1388028724#0 709290678#0 709290677#0 709290677#2 640034004#1 640034004#11 1539929376 1325575737#0 947077273#0 1239581822#0 1239581822#1 1572140477 1572140481#1 1572140481#1 1572140491#1 1572345745 709804809#0 157394825#0 157394825#5 157394825#8 709816348 1573510764#0 1573506782#1 1131469490#1 1131469490#3 961661885 945783768#0 184919487#0 184919487#2 184919487#4 1568122064#0 1568122064#1 116432101#2 1432239245#0"/>
+        <busStop id="11527354916@17044792" name="Học viện Tư pháp - Tuyến 51"/>
+        <busStop id="11527354917" name="Cạnh nhà tang lễ Cầu Giấy"/>
+        <busStop id="738815378" name="Đại học Thương Mại - Hồ Tùng Mậu (cột sau)"/>
+        <busStop id="2545040560" name="Số 9 Hồ Tùng Mậu"/>
+        <busStop id="738813535" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="11672588051" name="Siêu thị điện máy PiCo - 173 Xuân Thủy"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="8895529060" name="70 Trần Thái Tông"/>
+        <busStop id="8895529061" name="79 Trần Thái Tông"/>
+        <busStop id="8895529062" name="Qua ngã tư Duy Tân - Trần Thái Tông 200m"/>
+        <busStop id="8755733279" name="9-11 Phạm Văn Bạch"/>
+    </ptLine>
+    <ptLine id="17045095" name="Bến xe Mỹ Đình - Kim Hoa (Mê Linh)" line="53B" type="bus" vClass="bus" color="39,186,255" completeness="0.17" missingBefore="23" missingAfter="1">
+        <route edges="1563948630 1559049579 704959985 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1240182989 1240344626 1563350749#0 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003243#0"/>
+        <busStop id="8898755901" name="Tòa nhà Bắc Hà"/>
+        <busStop id="738813730" name="Hè gần hầm chui cho người đi bộ qua đường khu vực cầu Mai Dịch (trước cổng trường ĐHNN 70m)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="17045096" name="Kim Hoa (Mê Linh) - Bến xe Mỹ Đình" line="53B" type="bus" vClass="bus" color="39,186,255" completeness="0.18" missingBefore="22" missingAfter="1">
+        <route edges="1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1178012523 1361646387 1562107304 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630"/>
+        <busStop id="8900644425" name="126 Phạm Văn Đồng"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="7298159285@17038652" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="17052103" name="Công viên Cầu Giấy - Dục Tú (Đông Anh)" line="61" type="bus" vClass="bus" color="yellow" completeness="0.14" missingAfter="44">
+        <route edges="1205147387#0 156898469#0 1573336020#0 687669333 1131469494 1573336610#0 1573510764#0 1573506782#1 1131469490#1 1131469490#3 961661885 1563950532#0 1563950534#1 1563950535#1 1563950536#1 116432097#5 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1240182989 1240344626 1563350749#0 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003243#0"/>
+        <busStop id="10047445271" name="Công viên Cầu Giấy"/>
+        <busStop id="8895529062" name="Qua ngã tư Duy Tân - Trần Thái Tông 200m"/>
+        <busStop id="8236303297" name="Sân bóng Đồng Bông - Tôn Thất Thuyết (gần ĐH FPT)"/>
+        <busStop id="8236303305" name="Trường ĐH FPT - đường Tôn Thất Thuyết"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813730" name="Hè gần hầm chui cho người đi bộ qua đường khu vực cầu Mai Dịch (trước cổng trường ĐHNN 70m)"/>
+        <busStop id="8898755901" name="Tòa nhà Bắc Hà"/>
+    </ptLine>
+    <ptLine id="17052104" name="Dục Tú (Đông Anh) - Công viên Cầu Giấy" line="61" type="bus" vClass="bus" color="yellow" completeness="0.14" missingBefore="42" missingAfter="2">
+        <route edges="1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1178012523 1361646387 1562107304 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 705175748 1563949826#0 1287590942#0 1563949838#0 1563949839 601519292#3 184919487#0 184919487#2 184919487#4 945783769 945783761#0 945783761#1 945783761#3 116432102#0 116432102#2 116432102#4 1573336030 1573336018 -958138882 -156898469#2 -1205147387#1"/>
+        <busStop id="8900644425" name="126 Phạm Văn Đồng"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="7298159285@17038652" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+        <busStop id="8755733278" name="Bộ Nội vụ, Bộ Tài nguyên Môi trường - 10 Tôn Thất Thuyết"/>
+        <busStop id="4914822621" name="Qua vòng xuyến ngã tư Trần Thái Tông - Tôn Thất Thuyết 70m"/>
+        <busStop id="-10047445271" name="Công viên Cầu Giấy"/>
+    </ptLine>
+    <ptLine id="17055199" name="Bến xe Mỹ Đình - Phố Nỉ" line="64" type="bus" vClass="bus" color="yellow" completeness="0.09" missingAfter="42">
+        <route edges="1563948630 1559049579 704959985 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1240182989 1240344626 1563350749#0 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003243#0"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813730" name="Hè gần hầm chui cho người đi bộ qua đường khu vực cầu Mai Dịch (trước cổng trường ĐHNN 70m)"/>
+        <busStop id="8898755901" name="Tòa nhà Bắc Hà"/>
+    </ptLine>
+    <ptLine id="17055343" name="Phố Nỉ - Bến Xe Mỹ Đình" line="64" type="bus" vClass="bus" color="yellow" completeness="0.11" missingBefore="39" missingAfter="1">
+        <route edges="1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1178012523 1361646387 1562107304 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630"/>
+        <busStop id="8900644425" name="126 Phạm Văn Đồng"/>
+        <busStop id="8829926852" name="9 Phạm Văn Đồng"/>
+        <busStop id="7298159285@17038652" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="17058838" name="Công viên Nghĩa Đô - Khu đô thị Thanh Hà" line="85" type="bus" vClass="bus" color="118,192,77" completeness="0.08" missingAfter="33">
+        <route edges="967878684 954183040 958138886 958138885 181564349#0 -615426398#3 -615426398#2 -615426398#1 -601578052#15 -601578052#13 -601578052#6 -601578052#3 -601578052#2 -1205148105#4 -1205147387#1 -1241122650#1 -1205146902#2 106049739#0 106049739#2 106049739#4 -1110149612#1 -1110149612#0 -157031808 1467790157 709788192#0 709788192#1 956690100 37447735#0 967878673 136572163#0 136572163#3"/>
+        <busStop id="-11522073219" name="33-35 Trần Đăng Ninh"/>
+        <busStop id="-11536511312" name="Đối diện nhà số 5 N08A KĐT Dịch Vọng"/>
+        <busStop id="11536511313" name="Đối diện trường Mầm non VietKids - KĐT Dịch Vọng"/>
+    </ptLine>
+    <ptLine id="17059213" name="Khu đô thị Thanh Hà - Công viện Nghĩa Đô" line="85" type="bus" vClass="bus" color="118,192,77" completeness="0.14" missingBefore="18" missingAfter="12">
+        <route edges="709788193#0 709788193#1 157031808 1110149612#0 1110149612#1 -106049739#4 -106049739#3 -106049739#1 1205146902#0 1241122650#0 1205147387#0 156898469#0 -157394824#19 -157394824#15 -157394824#11 -157394824#9 -157394824#7 -157394824#5 -157394824#2 776703518#0 776703518#5 615426398#0 615426398#2 615426398#3 37447734#0 967878672 184919488#0 184919488#1 -967878673 420754266#1 1240365578#0 957062227#0 956690100"/>
+        <busStop id="-11536511330" name="Trường Mầm non VietKid - KĐT Dịch Vọng"/>
+        <busStop id="11536511331" name="Nhà NƠ.04B1 Đường Thành Thái"/>
+        <busStop id="-8865361295" name="Trước nhà 29 Trương Công Giai"/>
+        <busStop id="11522073217" name="32-34 Trần Đăng Ninh"/>
+        <busStop id="8856191317@12872025" name="Công viên Nghĩa Đô"/>
+    </ptLine>
+    <ptLine id="17059215" name="Bến xe Mỹ Đình - Quốc Oai - Xuân Mai" line="87" type="bus" vClass="bus" color="39,186,255" completeness="0.02" missingBefore="44" missingAfter="2">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="17059216" name="Xuân Mai - Quốc Oai - Bến xe Mỹ Đình" line="87" type="bus" vClass="bus" color="39,186,255" completeness="0.04" missingBefore="38" missingAfter="9">
+        <route edges="1458914359 703521534 704705861"/>
+        <busStop id="8813408786" name="Đối diện Bến xe khách Mỹ Đình (cột sau)"/>
+        <busStop id="6695986187@17059216" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="17069130" name="Hương Sơn - Hồng Quang - Bến xe Mỹ Đình" line="103B" type="bus" vClass="bus" color="39,186,255" completeness="0.02" missingBefore="89" missingAfter="4">
+        <route edges="1563948630 1458914359 703521534 704705861"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="17079741" name="Nam Thăng Long – KĐT Vincom Long Biên" line="142" type="bus" vClass="bus" color="17,164,113" completeness="0.03" missingBefore="2" missingAfter="28">
+        <route edges="-842935944 954152007 883126622#0 954183038#0 956690100 956690101#0 686200075#0 37447736#0"/>
+        <busStop id="4699035099" name="Công viên Nghĩa Đô - 64 Nguyễn Văn Huyên"/>
+    </ptLine>
+    <ptLine id="17079742" name="KĐT Vincom Long Biên - Nam Thăng Long" line="142" type="bus" vClass="bus" color="17,164,113" completeness="0.03" missingBefore="22" missingAfter="6">
+        <route edges="180131788#0 37447737#0 957062227#0 957062225#0 958138889#0 842076827 842935944"/>
+        <busStop id="738815754" name="Bảo tàng Dân tộc học Việt Nam - Nguyễn Văn Huyên"/>
+    </ptLine>
+    <ptLine id="17079746" name="Đại học Mỏ - Trần Khánh Dư" line="144" type="bus" vClass="bus" color="17,164,113" completeness="0.03" missingBefore="10" missingAfter="27">
+        <busStop id="7294698386" name="247-249 Hoàng Quốc Việt"/>
+    </ptLine>
+    <ptLine id="17305011" name="Khu đô thị Gamuda - Bến xe Mỹ Đình (cuối tuần)" line="30CT" type="bus" vClass="bus" color="156,221,49" completeness="0.06" missingBefore="33" missingAfter="1">
+        <route edges="1458914359 703521534 704705861 704942289 1563948630"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="17305012" name="Bến xe Mỹ Đình - Khu đô thị Gamuda (cuối tuần)" line="30CT" type="bus" vClass="bus" color="156,221,49" completeness="0.03" missingBefore="33" missingAfter="1">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="18179662" name="Bến xe Mỹ Đình - Trung Hà" line="70A" type="bus" vClass="bus" completeness="0.05" missingAfter="69">
+        <route edges="1563948630 1559049579 704959985 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1568399451 397906315#0 397906315#1 965882632 408822902#11 408822902#14 709295445#0 709295445#2"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="5485775798" name="Ga Lê Đức Thọ"/>
+    </ptLine>
+    <ptLine id="18179663" name="Trung Hà - Bến xe Mỹ Đình" line="70A" type="bus" vClass="bus" completeness="0.06" missingBefore="66" missingAfter="2">
+        <route edges="709290678#0 709290677#0 709290677#2 640034004#1 640034004#11 349947555 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630"/>
+        <busStop id="2545040669" name="Ga Lê Đức Thọ"/>
+        <busStop id="2545040560" name="Số 9 Hồ Tùng Mậu"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="18179665" name="Bến xe Mỹ Đình - Phú Cường" line="70B" type="bus" vClass="bus" completeness="0.05" missingAfter="78">
+        <route edges="1563948630 1559049579 704959985 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1568399451 397906315#0 397906315#1 965882632 408822902#11 408822902#14 709295445#0 709295445#2"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="5485775798" name="Ga Lê Đức Thọ"/>
+    </ptLine>
+    <ptLine id="18179666" name="Phú Cường - Bến xe Mỹ Đình" line="70B" type="bus" vClass="bus" completeness="0.05" missingBefore="64" missingAfter="11">
+        <route edges="709290678#0 709290677#0 709290677#2 640034004#1 640034004#11 349947555 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 1563948630"/>
+        <busStop id="2545040669" name="Ga Lê Đức Thọ"/>
+        <busStop id="2545040560" name="Số 9 Hồ Tùng Mậu"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="18179668" name="Công viên Nghĩa Đô - Đại học Quốc gia Hà Nội (Hòa Lạc)" line="71" type="bus" vClass="bus" color="156,221,49" completeness="0.19" missingAfter="39">
+        <route edges="956690100 956690101#0 771257039#0 771257039#2 771257039#4 1187539398#0 1187539398#2 1187539398#3 1187539398#3-AddedOffRampEdge 420754271#0 954183008#0 701844725#0 701844725#3 615426395#0 615426395#2 615426395#4 1572145629 1572147127#2 1572147127#2 1240182990 1539929375#0 1568399451 772663726#0 1359074566 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630 1559049579 1559049581#0"/>
+        <busStop id="8856191317" name="Công viên Nghĩa Đô"/>
+        <busStop id="11680376019" name="Trường Cao đẳng Điện tử - Điện lạnh Hà Nội"/>
+        <busStop id="8766627151" name="Ga Chùa Hà"/>
+        <busStop id="8766627152" name="370 Cầu Giấy"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="11515782291" name="Chợ Xanh"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="18179669" name="Đại học Quốc gia Hà Nội (Hòa Lạc) - Công viên Nghĩa Đô" line="71" type="bus" vClass="bus" color="156,221,49" completeness="0.23" missingBefore="5" missingAfter="28">
+        <route edges="1458914359 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1563724232 221160174 1572140477 1572140481#1 1572140481#1 1572140491#1 1240683351#0 157394813 1573255238#0 776703518#0 776703518#5 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2 1325575769#0 1165357407#1 420754272#0 36082532#0 1187539403#0 1187539403#3 1240365578#0 957062227#0 956690100"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813535" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="11672588051" name="Siêu thị điện máy PiCo - 173 Xuân Thủy"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="8766627162" name="331 Cầu Giấy"/>
+        <busStop id="11518476666" name="Đối diện tòa nhà Discovery Complex"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+        <busStop id="8218246202" name="Đối diện Trường Cao đẳng Điện tử - Điện lạnh Hà Nội"/>
+        <busStop id="8856191317@12872025" name="Công viên Nghĩa Đô"/>
+    </ptLine>
+    <ptLine id="18179671" name="Bến xe Mỹ Đình - Tế Tiêu" line="78" type="bus" vClass="bus" completeness="0.01" missingAfter="68">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="18179672" name="Tế Tiêu - Bến xe Mỹ Đình" line="78" type="bus" vClass="bus" completeness="0.03" missingBefore="71">
+        <route edges="1458914359 703521534 704705861 704942289 1563948630"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="18182908" name="Bến xe Mỹ Đình - Bến xe Quế Võ" line="212" type="bus" vClass="bus" completeness="0.04" missingAfter="24">
+        <route edges="1563948630 1559049579 704959985 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1550482028 953158818 1359074565#0 947077259#0 1240182989 1240344626 954183015#0 1098003231#0 1098003238#0 1098003236#0 965521318#0 965521318#3 1098003241 1098003243#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="18182909" name="Bến xe Quế Võ - Bến xe Mỹ Đình" line="212" type="bus" vClass="bus" completeness="0.02" missingAfter="41">
+        <route edges="1563948630 1098003233#0 721496143#0 1098003245 1098003234#0 1098003234#1 965882630#1 1240344627#0 1240344627#3 1563350750#0 858369194 965882631#0 772663726#0 1359074566 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="18182917" name="Bến xe Mỹ Đình - Bến xe Trực Ninh" line="215A" type="bus" vClass="bus" completeness="0.50" missingAfter="1">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="18182918" name="Bến xe Trực Ninh - Bến xe Mỹ Đình" line="215A" type="bus" vClass="bus" completeness="0.50" missingBefore="1">
+        <route edges="1458914359 703521534 704705861 704942289 1563948630"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="19368148" name="Bến xe Mỹ Đình - Cao Bồ - Bến xe Trực Ninh" line="215B" type="bus" vClass="bus" completeness="0.50" missingAfter="1">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="19368149" name="Bến xe Trực Ninh - Cao Bồ - Bến xe Mỹ Đình" line="215B" type="bus" vClass="bus" completeness="0.50" missingBefore="1">
+        <route edges="1458914359 703521534 704705861 704942289 1563948630"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="19472495" name="Yên Phụ - Yên Phụ (chiều đi)" line="E11" type="bus" vClass="bus" color="156,221,49" completeness="0.03" missingBefore="16" missingAfter="20">
+        <route edges="180131788#0 37447737#0 957062227#0 957062225#0 958138889#0 842076827 842935944"/>
+        <busStop id="738815754" name="Bảo tàng Dân tộc học Việt Nam - Nguyễn Văn Huyên"/>
+    </ptLine>
+    <ptLine id="19472496" name="Yên Phụ - Yên Phụ (chiều về)" line="E11" type="bus" vClass="bus" color="156,221,49" completeness="0.09" missingBefore="22" missingAfter="21">
+        <route edges="964350830#0 954183037#0 954183037#1-AddedOnRampEdge 954183037#1 883126622#0 954183038#0 956690100 37447735#0 967878673 136572163#0 136572163#3 967878684 954183040 958138886 958138885 181564349#0 -615426398#3 -615426398#2 -615426398#1 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2"/>
+        <busStop id="4699035099" name="Công viên Nghĩa Đô - 64 Nguyễn Văn Huyên"/>
+        <busStop id="-11522073219" name="33-35 Trần Đăng Ninh"/>
+        <busStop id="11518476666" name="Đối diện tòa nhà Discovery Complex"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+    </ptLine>
+    <ptLine id="20274242" name="Bến xe Mỹ Đình - Bến xe Sơn Tây" line="157TC" type="bus" vClass="bus" color="17,164,113" completeness="0.02" missingAfter="44">
+        <route edges="1563948630 1559049579 1559049581#0"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="20274243" name="Bến xe Sơn Tây - Bến xe Mỹ Đình" line="157TC" type="bus" vClass="bus" color="17,164,113" completeness="0.05" missingBefore="40">
+        <route edges="1458914359 703521534 704942289 1563948630"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="21101998" name="Trần Khánh Dư - Công viên Thống Nhất - Bến xe Mỹ Đình (cuối tuần)" line="09BCT" type="bus" vClass="bus" color="156,221,49" completeness="0.27" missingBefore="23" missingAfter="1">
+        <route edges="1325575769#0 1165357407#1 1256457624#0 1314534274 954183008#0 701844725#0 701844725#3 615426395#0 615426395#2 615426395#4 1572145629 1572147127#2 1572147127#2 1240182990 1539929375#0 1568399451 772663726#0 1359074566 1325575738 1563727878 1563727880 1563727881#1 1563727885 1563729130#1 1563729132 1337871555#0 704942289 1563948630"/>
+        <busStop id="8218246214" name="148-150 Cầu Giấy"/>
+        <busStop id="8766627151" name="Ga Chùa Hà"/>
+        <busStop id="8766627152" name="370 Cầu Giấy"/>
+        <busStop id="8766627153" name="Học viện Báo chí và Tuyên truyền - 36 Xuân Thủy"/>
+        <busStop id="11515782291" name="Chợ Xanh"/>
+        <busStop id="8766627154" name="144 Xuân Thủy"/>
+        <busStop id="7298159285" name="Bệnh viện Đa khoa Y học cổ truyền - 6 Phạm Hùng"/>
+        <busStop id="8813408803" name="Đối diện Bưu cục Thăng Long"/>
+        <busStop id="6695986187@12815003" name="Bến xe Mỹ Đình"/>
+    </ptLine>
+    <ptLine id="21101999" name="Bến xe Mỹ Đình - Công viên Thống Nhất - Trần Khánh Dư (cuối tuần)" line="09BCT" type="bus" vClass="bus" color="156,221,49" completeness="0.30" missingAfter="19">
+        <route edges="1563948630 1559049579 704959985 703521534 1563737752 1563737756 1563737761 1563737764 1563737768 1563737771 1563724232 221160174 1572140477 1572140481#1 1572140481#1 1572140491#1 1240683351#0 157394813 1573255238#0 776703518#0 776703518#5 615426402#0 615426402#2 615426402#4 704938980#0 704938980#0-AddedOffRampEdge 704938980#5 1585836465#0 1585836465#2"/>
+        <busStop id="6695986187" name="Bến xe Mỹ Đình"/>
+        <busStop id="7617390960" name="Đối diện Bến xe khách Mỹ Đình - Phạm Hùng (cột trước)"/>
+        <busStop id="8813408787" name="Đối diện Bệnh viện đa khoa y học cổ truyền - Phạm Hùng"/>
+        <busStop id="738813535" name="Tòa nhà Indochina Tower - Đối diện ĐHQG Hà Nội"/>
+        <busStop id="738815665" name="79 Xuân Thủy (Đối diện Học viện Báo chí và Tuyên truyền)"/>
+        <busStop id="8766627162" name="331 Cầu Giấy"/>
+        <busStop id="11518476666" name="Đối diện tòa nhà Discovery Complex"/>
+        <busStop id="4914822521" name="165 Cầu Giấy - Bưu điện Cầu Giấy"/>
+    </ptLine>
+</ptLines>

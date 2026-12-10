@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <title>Giao thông và xe buýt thời gian thực - Cầu Giấy, Xuân Thủy</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/dashboard-map.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <header class="glass topbar">
+    <div class="brand">
+      <span class="logo">🚌</span>
+      <div><h1>Smart Bus Live</h1><small>Cầu Giấy – Xuân Thủy, Hà Nội</small></div>
+    </div>
+    <div class="top-right">
+      <span id="clock" class="clock">--:--:--</span>
+      <span id="status" class="badge"><i></i><b>Đang tải</b></span>
+      <button id="toggle" type="button" title="Ẩn/hiện bảng số liệu" aria-label="Ẩn hoặc hiện bảng số liệu">☰</button>
+    </div>
+  </header>
+
+  <aside id="panel" class="glass panel">
+    <div id="kpis" class="kpis"></div>
+
+    <section>
+      <h2>Mức ùn tắc của đoạn đường</h2>
+      <div id="level-bar" class="stack-bar"></div>
+      <div id="level-legend" class="chips"></div>
+    </section>
+    <section>
+      <h2>5 đoạn ùn tắc nhất</h2>
+      <ol id="top-congested" class="rank"></ol>
+    </section>
+    <section>
+      <h2>Khách lên xe theo tuyến <small>5 phút</small></h2>
+      <ul id="top-routes" class="bars"></ul>
+    </section>
+    <section>
+      <h2>Kết quả quẹt vé <small>5 phút</small></h2>
+      <div id="scans" class="chips"></div>
+    </section>
+  </aside>
+
+  <div class="glass legend-box">
+    <div><b>Đường</b><span id="legend-road"></span></div>
+    <div><b>Xe buýt</b><span id="legend-bus"></span></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin=""></script>
+  <script src="/dashboard-config.js"></script>
+  <script src="/dashboard-map.js"></script>
+  <script src="/dashboard-panel.js"></script>
+  <script src="/dashboard.js"></script>
+</body>
+</html>

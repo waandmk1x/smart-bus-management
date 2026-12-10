@@ -1,0 +1,80 @@
+\chapter{Giới thiệu}
+\section{Bối cảnh và mục tiêu}
+Vận tải hành khách công cộng bằng xe buýt cần quản lý đồng thời nhiều loại dữ liệu: danh mục xe, tuyến và trạm; lịch chạy
+và chuyến thực tế; vé và lượt soát vé; vị trí xe và tình trạng giao thông; lượng khách trên xe. Đề tài xây dựng cơ sở dữ liệu
+và trang web phục vụ các thao tác quản lý hệ thống xe buýt thông minh.
+Ở các thành phố lớn như Hà Nội, xe buýt là phương tiện công cộng chủ lực nhưng hành khách vẫn thường phải đoán giờ xe đến,
+không biết xe sắp tới còn chỗ hay đã đầy; phía nhà điều hành thì khó nắm được tức thời xe nào đang chạy, chậm ở đâu,
+tuyến nào quá tải vào giờ nào. Việc chuyển sang vé điện tử và gắn thiết bị định vị trên xe tạo ra rất nhiều dữ liệu mỗi giây,
+và dữ liệu này chỉ có ích khi được lưu trong một cơ sở dữ liệu thiết kế chặt chẽ: đúng nghiệp vụ, không trùng lặp,
+tự chặn dữ liệu sai và đủ nhanh để vừa ghi liên tục vừa phục vụ bản đồ thời gian thực.
+
+Nhóm chọn đề tài này vì nó đòi hỏi vận dụng đầy đủ kiến thức của môn học (mô hình hóa thực thể, chuẩn hóa, ràng buộc toàn vẹn,
+giao dịch, thủ tục lưu trữ, trigger, phân quyền) trên một bài toán gần với thực tế. Khu vực áp dụng thử là hành lang
+Cầu Giấy -- Xuân Thủy (Hà Nội), nơi tập trung nhiều trường đại học và thường ùn tắc giờ cao điểm; mạng đường lấy từ
+OpenStreetMap, giao thông được mô phỏng bằng SUMO để có luồng dữ liệu liên tục như hệ thống thật.
+
+Mục tiêu của đề tài:
+\begin{itemize}
+  \item Thiết kế cơ sở dữ liệu quan hệ gồm \textbf{20 bảng} chia thành \textbf{6 phân hệ}, bao phủ từ danh mục (xe, tuyến, trạm)
+        đến vận hành, bán vé, giám sát thời gian thực và dự báo độ đông.
+  \item Cài đặt \textbf{2 hàm, 4 thủ tục lưu trữ và 1 trigger} để xử lý nghiệp vụ ngay trong cơ sở dữ liệu: nhận tín hiệu GPS,
+        soát vé khi khách lên (\tb{tap_in}) và xuống xe (\tb{tap_out}), tự chốt vé khi chuyến kết thúc, dự báo độ đông.
+  \item Theo dõi lượt khách lên, xuống chỉ bằng lượt quẹt vé (bảng \tb{TICKET_SCAN}), không cần camera hay cảm biến cửa.
+  \item Xây dựng \textbf{ứng dụng web quản lý} có đăng nhập và phân quyền ba vai trò (quản trị viên, điều hành, hành khách).
+  \item Kiểm chứng cơ sở dữ liệu bằng dữ liệu mô phỏng giao thông thời gian thực khu vực Cầu Giấy -- Xuân Thủy (Hà Nội).
+\end{itemize}
+
+\section{Phạm vi}
+Báo cáo tập trung vào cơ sở dữ liệu: cấu trúc bảng, vai trò từng bảng, quan hệ, ràng buộc, hàm, thủ tục và trigger, cách dữ liệu
+thời gian thực đi vào các bảng, và kết quả kiểm thử. Ứng dụng web (\tb{backend/}, \tb{frontend/}) được trình bày ở Chương~\ref{chap:web}:
+kiến trúc, đăng nhập, phân quyền và cách các màn hình dùng cơ sở dữ liệu.
+
+\section{Bố cục báo cáo}
+Chương 2 phân tích tác nhân và yêu cầu. Chương 3 trình bày thiết kế cơ sở dữ liệu (nội dung chính). Chương 4 mô tả ứng dụng web quản lý.
+Chương 5 nêu môi trường cài đặt, kết quả kiểm chứng, quá trình thực nghiệm mô phỏng thời gian thực cùng các khó khăn gặp phải và cách khắc phục. Chương 6 là kết luận và hướng phát triển. Phụ lục A là từ điển dữ liệu
+chi tiết, phụ lục B hướng dẫn nạp cơ sở dữ liệu.
+
+\chapter{Phân tích yêu cầu}
+\section{Tác nhân}
+Cột \tb{APP_USER.role} của cơ sở dữ liệu có 3 vai trò; ứng dụng web phân quyền đúng theo cột này (chi tiết ở Bảng~\ref{tab:quyenweb}).
+Ngoài ra có hai tác nhân không phải người dùng, ghi dữ liệu vào cơ sở dữ liệu qua các thủ tục lưu trữ.
+\begin{table}[H]\centering\small
+\caption{Tác nhân của hệ thống}\label{tab:tacnhan}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule \textbf{Tác nhân} & \textbf{Vai trò và việc chính}\\ \midrule
+Quản trị viên (\tb{admin}) & Toàn quyền trên ứng dụng web: xem, thêm, sửa, xóa danh mục (xe, tuyến, trạm, tài xế), lịch chạy, chuyến, vé, lượt GPS, đánh giá.\\
+Điều hành (\tb{moderator}) & Xem, thêm, sửa (không xóa); điều hành chuyến (đặt chuyến \tb{completed}), quẹt vé thử trên web, theo dõi bản đồ GPS.\\
+Hành khách (\tb{passenger}) & Xem các thông tin công khai (xe, tuyến, trạm, lịch, chuyến, GPS, đánh giá) và gửi đánh giá chuyến đi của chính mình.\\
+Thiết bị trên xe & Gửi tín hiệu GPS; đầu đọc vé gửi lượt quẹt khi khách lên (\tb{tap_in}) và khi khách xuống (\tb{tap_out}) kèm trạm đang dừng.\\
+Hệ thống mô phỏng (SUMO, Kafka, Spark) & Phát và nạp dữ liệu giao thông, GPS và lượt quẹt vé thay cho thiết bị thật.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Yêu cầu chức năng theo phân hệ}
+\begin{table}[H]\centering\small
+\caption{Yêu cầu chức năng và bảng liên quan}\label{tab:yeucau}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule \textbf{Phân hệ} & \textbf{Yêu cầu} & \textbf{Bảng} \\ \midrule
+1. Người dùng, nhân sự & Đăng nhập, phân quyền; hồ sơ hành khách (kể cả khách vãng lai); hồ sơ tài xế, hạn giấy phép lái xe. & \tb{APP_USER}, \tb{PASSENGER}, \tb{DRIVER}\\
+2. Phương tiện, hạ tầng & Quản lý xe và sức chứa; mạng đường (đường, đoạn đường); trạm dừng; tuyến buýt và thứ tự trạm theo từng chiều. & \tb{BUS}, \tb{ROAD}, \tb{SEGMENT}, \tb{STOP}, \tb{ROUTE}, \tb{ROUTE_STOP}\\
+3. Lập lịch, điều hành & Lịch chạy cố định; theo dõi chuyến thực tế so với kế hoạch; kết thúc chuyến. & \tb{SCHEDULE}, \tb{TRIP}\\
+4. Bán vé, soát vé & Phát hành vé điện tử (lượt, ngày, tháng) có giảm giá; vé liên tuyến hoặc vé theo một tuyến; quẹt vé khi lên và khi xuống xe, kiểm tra đúng tuyến, tính cước theo chặng; lưu lịch sử quẹt. & \tb{TICKET}, \tb{TICKET_SCAN}\\
+5. Giám sát thời gian thực & Lưu vết GPS; vị trí và số khách tức thời của từng xe; tình trạng ùn tắc từng đoạn đường; dự báo độ đông theo trạm. & \tb{GPS_LOG}, \tb{BUS_STATE}, \tb{TRAFFIC_STATUS}, \tb{CROWD_FORECAST}\\
+6. Phản hồi, bảo dưỡng, sự cố & Đánh giá chuyến đi; nhật ký bảo dưỡng xe; ghi nhận sự cố vận hành. & \tb{REVIEW}, \tb{MAINTENANCE}, \tb{INCIDENT}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Yêu cầu phi chức năng}
+\begin{itemize}
+  \item \textbf{Thời gian thực:} dữ liệu giao thông và vị trí xe trong cơ sở dữ liệu trễ vài giây so với sự kiện; số khách tức thời trên bản đồ
+        đọc từ một dòng \tb{BUS_STATE} của mỗi xe.
+  \item \textbf{Toàn vẹn dữ liệu:} khóa ngoại, ràng buộc \tb{CHECK} và \tb{UNIQUE} chặn dữ liệu sai ngay ở tầng cơ sở dữ liệu.
+  \item \textbf{Chịu được gửi lại dữ liệu:} hệ thống nhận tin theo cơ chế ``ít nhất một lần'', nên cùng một gói tin có thể đến hai lần
+        mà không được cộng khách hoặc trừ lượt vé hai lần.
+  \item \textbf{Không để vé kẹt:} khách quên quẹt khi xuống thì vé phải được tự mở khóa khi chuyến kết thúc.
+  \item \textbf{Tương thích:} chạy trên MariaDB 10.4 (XAMPP của nhóm) và MySQL 8.0.
+  \item \textbf{Bảo mật:} mật khẩu chỉ lưu dạng băm; phân quyền kiểm ở máy chủ; tài khoản cơ sở dữ liệu của từng thành phần chỉ có quyền tối thiểu cần dùng.
+\end{itemize}
