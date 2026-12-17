@@ -733,13 +733,72 @@ END //
 -- PHẦN 4: TRIGGER
 -- ============================================================================
 
--- Chuyến chuyển sang 'completed' (xe về bến cuối): chốt vé quên tap_out và đưa số khách trên xe về 0 trước chuyến kế tiếp
+-- 1. Chuyến chuyển sang 'completed' (xe về bến cuối): chốt vé quên tap_out và đưa số khách trên xe về 0 trước chuyến kế tiếp
 CREATE TRIGGER trg_trip_completed_reset_bus
 AFTER UPDATE ON TRIP
 FOR EACH ROW
 BEGIN
     IF NEW.status = 'completed' AND OLD.status <> 'completed' THEN
         CALL sp_close_unclosed_tap_ins(NEW.trip_id);
+    END IF;
+END //
+
+-- 2. Trigger khi THÊM MỚI sự cố
+CREATE TRIGGER trg_incident_sync_trip_insert
+BEFORE INSERT ON Incident
+FOR EACH ROW
+BEGIN
+    DECLARE v_bus_id INT;
+    DECLARE v_route_id INT;
+
+    IF NEW.trip_id IS NOT NULL THEN
+        SELECT bus_id, route_id
+        INTO v_bus_id, v_route_id
+        FROM Trip
+        WHERE trip_id = NEW.trip_id;
+
+        -- Tự động điền nếu người dùng bỏ trống bus_id hoặc route_id
+        IF NEW.bus_id IS NULL THEN
+            SET NEW.bus_id = v_bus_id;
+        END IF;
+        IF NEW.route_id IS NULL THEN
+            SET NEW.route_id = v_route_id;
+        END IF;
+
+        -- Chặn nếu cố tình truyền sai xe hoặc sai tuyến của chuyến đó
+        IF NEW.bus_id <> v_bus_id OR NEW.route_id <> v_route_id THEN
+            SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Lỗi nhất quán: bus_id hoặc route_id không khớp với chuyến (trip_id) trong bảng Trip.';
+        END IF;
+    END IF;
+END //
+
+-- 3. Trigger khi CẬP NHẬT sự cố
+CREATE TRIGGER trg_incident_sync_trip_update
+BEFORE UPDATE ON Incident
+FOR EACH ROW
+BEGIN
+    DECLARE v_bus_id INT;
+    DECLARE v_route_id INT;
+
+    IF NEW.trip_id IS NOT NULL THEN
+        SELECT bus_id, route_id
+        INTO v_bus_id, v_route_id
+        FROM Trip
+        WHERE trip_id = NEW.trip_id;
+
+        -- Nếu đổi sang trip_id mới mà không truyền lại xe/tuyến, tự cập nhật theo trip mới
+        IF NEW.bus_id IS NULL THEN
+            SET NEW.bus_id = v_bus_id;
+        END IF;
+        IF NEW.route_id IS NULL THEN
+            SET NEW.route_id = v_route_id;
+        END IF;
+
+        IF NEW.bus_id <> v_bus_id OR NEW.route_id <> v_route_id THEN
+            SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Lỗi nhất quán: bus_id hoặc route_id không khớp với chuyến (trip_id) trong bảng Trip.';
+        END IF;
     END IF;
 END //
 
